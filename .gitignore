@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+dist/
+querydesk-backend/node_modules/
+querydesk-backend/.env
+querydesk-backend/uploads/*
+!querydesk-backend/uploads/.gitkeep
