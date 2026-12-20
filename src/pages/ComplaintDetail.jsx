@@ -19,7 +19,11 @@ export default function ComplaintDetail() {
   const [c, setC] = useState(null);
   const [staff, setStaff] = useState([]);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [ovPriority, setOvPriority] = useState("");
+  const [ovScore, setOvScore] = useState("");
+  const [ovReason, setOvReason] = useState("");
 
   useEffect(() => {
     let on = true;
@@ -49,6 +53,43 @@ export default function ComplaintDetail() {
 
   const addComment = async (data) => setC(await api.addComment(c.id, user, data));
 
+  const submitOverride = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const updated = await api.overrideScore(c.id, user, {
+        priority: ovPriority || c.priority,
+        score: ovScore === "" ? null : Number(ovScore),
+        reason: ovReason.trim(),
+      });
+      setC(updated);
+      setOvReason("");
+      setOvScore("");
+      setNotice("Manual override applied and logged for audit replay.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const clearOverride = async () => {
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const updated = await api.overrideScore(c.id, user, { clear: true, reason: "Cleared from complaint detail" });
+      setC(updated);
+      setNotice("Manual override cleared and logged.");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   if (error && !c) {
     return (
       <>
@@ -71,6 +112,7 @@ export default function ComplaintDetail() {
       </PageHeader>
 
       {error && <div className="alert alert-error">{error}</div>}
+      {notice && <div className="alert alert-success">{notice}</div>}
 
       <div className="detail-grid">
         <div className="detail-main">
@@ -79,6 +121,9 @@ export default function ComplaintDetail() {
               <StatusBadge status={c.status} />
               <PriorityBadge priority={c.priority} />
               <CategoryBadge category={c.category} />
+              {c.group && <span className="badge badge-group">{c.group}</span>}
+              {canManage && c.safety_flagged && <span className="badge badge-safety">Safety Override</span>}
+              {canManage && c.hdps?.needs_review && <span className="badge badge-review">Needs Review</span>}
             </div>
             <h2>Description</h2>
             <p className="description">{c.description}</p>
@@ -105,6 +150,33 @@ export default function ComplaintDetail() {
               </>
             )}
           </div>
+
+          {canManage && c.hdps && (
+            <div className="card">
+              <div className="card-head">
+                <h2>HDPS Evidence &amp; Score Breakdown</h2>
+                {c.cluster_id && (
+                  <Link to={`/clusters?id=${c.cluster_id}`} className="ref">
+                    Cluster CL-{1000 + c.cluster_id}
+                  </Link>
+                )}
+              </div>
+              {c.hdps.needs_review && c.hdps.review_reason && (
+                <div className="alert alert-warning">{c.hdps.review_reason}</div>
+              )}
+              <p className="evidence-text" style={{ marginBottom: 14 }}>{c.hdps.explanation}</p>
+              <div className="metric-grid">
+                <div className="metric-box"><span>Reports (n)</span><strong>{c.hdps.n}</strong></div>
+                <div className="metric-box"><span>Effective (n<sub>eff</sub>)</span><strong>{Number(c.hdps.n_eff).toFixed(2)}</strong></div>
+                <div className="metric-box"><span>Baseline (b<sub>g</sub>)</span><strong>{Number(c.hdps.b_g).toFixed(2)}</strong></div>
+                <div className="metric-box"><span>Calibrated (n<sub>cal</sub>)</span><strong>{Number(c.hdps.n_cal).toFixed(2)}</strong></div>
+                <div className="metric-box"><span>Confidence (c)</span><strong>{Number(c.hdps.evidence_confidence).toFixed(2)}</strong></div>
+                <div className="metric-box"><span>Combined impact (i)</span><strong>{Number(c.hdps.impact_score).toFixed(2)}</strong></div>
+                <div className="metric-box"><span>Base score (B)</span><strong>{Number(c.hdps.base_score).toFixed(3)}</strong></div>
+                <div className="metric-box"><span>Aged score P(t)</span><strong>{Number(c.hdps.aged_score).toFixed(3)}</strong></div>
+              </div>
+            </div>
+          )}
 
           <div className="card">
             <div className="card-head"><h2>Communication</h2></div>
@@ -139,6 +211,37 @@ export default function ComplaintDetail() {
                   {STATUSES.map((s) => <option key={s}>{s}</option>)}
                 </select>
               </div>
+            </div>
+          )}
+
+          {canManage && (
+            <div className="card">
+              <h2>Human oversight override</h2>
+              {c.score_override?.active && (
+                <div className="alert alert-warning" style={{ fontSize: "0.82rem" }}>
+                  Active override by <strong>{c.score_override.by_name}</strong>: {c.score_override.reason}
+                  <button type="button" className="btn btn-outline btn-xs" style={{ marginTop: 8, display: "block" }} onClick={clearOverride} disabled={busy}>
+                    Clear override
+                  </button>
+                </div>
+              )}
+              <form onSubmit={submitOverride}>
+                <div className="field">
+                  <label htmlFor="ov-p">Override priority</label>
+                  <select id="ov-p" value={ovPriority || c.priority} onChange={(e) => setOvPriority(e.target.value)}>
+                    {PRIORITIES.map((p) => <option key={p}>{p}</option>)}
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="ov-s">Override base score (optional)</label>
+                  <input id="ov-s" type="number" step="0.01" min="0" max="2" placeholder="Keep computed" value={ovScore} onChange={(e) => setOvScore(e.target.value)} />
+                </div>
+                <div className="field">
+                  <label htmlFor="ov-r">Reason (logged)</label>
+                  <input id="ov-r" placeholder="Why override?" value={ovReason} onChange={(e) => setOvReason(e.target.value)} required />
+                </div>
+                <button className="btn btn-block" disabled={busy}>Log override</button>
+              </form>
             </div>
           )}
 

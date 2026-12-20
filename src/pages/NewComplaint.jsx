@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import Icon from "../components/Icon.jsx";
 import { PriorityBadge, CategoryBadge } from "../components/Badges.jsx";
-import { CATEGORIES, PRIORITIES, fmtSize } from "../utils/helpers.js";
+import { CATEGORIES, GROUPS, PRIORITIES, fmtSize } from "../utils/helpers.js";
 
 const MAX_FILES = 5;
 const MAX_MB = isMock ? 1 : 5;
@@ -17,6 +17,7 @@ export default function NewComplaint() {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Auto");
   const [priority, setPriority] = useState("Auto");
+  const [group, setGroup] = useState("Auto");
   const [files, setFiles] = useState([]);
   const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -41,10 +42,10 @@ export default function NewComplaint() {
     setLoading(true);
     try {
       const created = await api.createComplaint(user, {
-        title: title.trim(), description: description.trim(), category, priority, files,
+        title: title.trim(), description: description.trim(), category, priority, group, files,
       });
       setResult(created);
-      setTitle(""); setDescription(""); setCategory("Auto"); setPriority("Auto"); setFiles([]);
+      setTitle(""); setDescription(""); setCategory("Auto"); setPriority("Auto"); setGroup("Auto"); setFiles([]);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -68,13 +69,18 @@ export default function NewComplaint() {
           <div className="success-meta">
             <span>Category <CategoryBadge category={result.category} /></span>
             <span>Priority <PriorityBadge priority={result.priority} /></span>
+            {result.group && <span>Group <strong>{result.group}</strong></span>}
             <span>Attachments <strong>{result.attachment_count ?? 0}</strong></span>
           </div>
-          {result.similar_complaint && (
+          {result.similar_complaint ? (
             <div className="alert alert-warning">
               A similar open complaint already exists: <strong>{result.similar_complaint.ref}</strong> {result.similar_complaint.title}
             </div>
-          )}
+          ) : result.possible_duplicate ? (
+            <div className="alert alert-warning">
+              A similar issue in this area may already be under review by staff. Your complaint is recorded individually so you will receive your own updates.
+            </div>
+          ) : null}
           <Link className="btn" to={`/complaints/${result.id}`}>Track this complaint</Link>
         </div>
       )}
@@ -87,7 +93,7 @@ export default function NewComplaint() {
           <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Brief summary of the issue" maxLength={120} required />
         </div>
 
-        <div className="form-row">
+        <div className="form-row-3">
           <div className="field">
             <label htmlFor="category">Category</label>
             <select id="category" value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -100,6 +106,13 @@ export default function NewComplaint() {
             <select id="priority" value={priority} onChange={(e) => setPriority(e.target.value)}>
               <option value="Auto">Auto-detect</option>
               {PRIORITIES.map((p) => <option key={p}>{p}</option>)}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="group">Area / Group</label>
+            <select id="group" value={group} onChange={(e) => setGroup(e.target.value)}>
+              <option value="Auto">Auto-detect</option>
+              {GROUPS.map((g) => <option key={g}>{g}</option>)}
             </select>
           </div>
         </div>

@@ -1,6 +1,20 @@
 export const STATUSES = ["Open", "Assigned", "In Progress", "Resolved", "Closed"];
 export const PRIORITIES = ["Low", "Medium", "High", "Critical"];
 export const CATEGORIES = ["Hostel", "Mess", "Lab", "Transport", "Academic", "Infrastructure", "Other"];
+export const GROUPS = [
+  "Hostel Block A",
+  "Hostel Block B",
+  "Hostel Block C",
+  "Mess Hall",
+  "Lab Complex",
+  "Library",
+  "Main Block",
+  "Academic Block",
+  "Transport",
+  "Campus Grounds",
+  "General",
+];
+export const CLUSTER_STATUSES = ["pending", "confirmed", "split"];
 
 // Target resolution time in hours for each priority (used for SLA tracking)
 export const SLA_HOURS = { Critical: 8, High: 24, Medium: 72, Low: 120 };

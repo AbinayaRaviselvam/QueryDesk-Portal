@@ -9,6 +9,8 @@ import NewComplaint from "./pages/NewComplaint.jsx";
 import Complaints from "./pages/Complaints.jsx";
 import ComplaintDetail from "./pages/ComplaintDetail.jsx";
 import Analytics from "./pages/Analytics.jsx";
+import Queue from "./pages/Queue.jsx";
+import Clusters from "./pages/Clusters.jsx";
 import Resources from "./pages/Resources.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
@@ -32,6 +34,11 @@ export default function App() {
             <Route path="/complaints/new" element={user?.role === "staff" ? <Navigate to="/" replace /> : <NewComplaint />} />
             <Route path="/complaints/:id" element={<ComplaintDetail />} />
             <Route path="/resources" element={<Resources />} />
+          </Route>
+
+          <Route element={<ProtectedRoute roles={["staff", "admin"]} />}>
+            <Route path="/queue" element={<Queue />} />
+            <Route path="/clusters" element={<Clusters />} />
           </Route>
 
           <Route element={<ProtectedRoute role="admin" />}>

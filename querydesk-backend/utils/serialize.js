@@ -30,7 +30,45 @@ const serializeAttachment = (cid, a) => ({
   url: `/attachments/${cid}/${a.filename}?t=${signAttachment(cid, a.filename)}`,
 });
 
+export function serializeHdps(h) {
+  if (!h) return null;
+  return {
+    n: h.n ?? 1,
+    mean_rho: h.meanRho ?? 0,
+    n_eff: h.nEff ?? 1,
+    group: h.group || "General",
+    b_g: h.bG ?? 1,
+    y_g: h.yG ?? null,
+    m_g: h.mG ?? 0,
+    y_bar: h.yBar ?? 1,
+    cold_start: h.coldStart ?? true,
+    n_cal: h.nCal ?? 1,
+    i_crowd: h.iCrowd ?? 0,
+    i_scope: h.iScope ?? 0.25,
+    evidence_confidence: h.evidenceConfidence ?? 0.3333,
+    impact_score: h.impactScore ?? 0.25,
+    impact_contribution: h.impactContribution ?? 0.075,
+    base_score: h.baseScore ?? 0.5,
+    aged_score: h.agedScore ?? 0.5,
+    priority_level: h.priorityLevel || "Medium",
+    sla_hours: h.slaHours ?? 72,
+    safety_flagged: Boolean(h.safetyFlagged),
+    needs_review: Boolean(h.needsReview),
+    review_reason: h.reviewReason || null,
+    explanation: h.explanation || "",
+    copy_scores: (h.copyScores || []).map((cs) => ({
+      a: cs.a,
+      b: cs.b,
+      sim: cs.sim,
+      time_diff_hours: cs.timeDiffHours,
+      score: cs.score,
+    })),
+    scored_at: iso(h.scoredAt),
+  };
+}
+
 export function serializeComplaint(c, viewer, { detail = false } = {}) {
+  const isStaffView = viewer.role === "admin" || viewer.role === "staff";
   const comments = (c.comments || []).filter((m) => !m.internal || viewer.role !== "user");
   const out = {
     id: c._id,
@@ -40,6 +78,7 @@ export function serializeComplaint(c, viewer, { detail = false } = {}) {
     category: c.category,
     priority: c.priority,
     status: c.status,
+    group: c.group || "General",
     user_id: idOf(c.user),
     requester_name: c.user?.name ?? null,
     assigned_to: idOf(c.assignedTo),
@@ -51,6 +90,25 @@ export function serializeComplaint(c, viewer, { detail = false } = {}) {
     attachment_count: (c.attachments || []).length,
     comment_count: comments.length,
   };
+
+  // Privacy (Section 6): never expose linked-cluster details, other reporters, or copy scores to regular users.
+  if (isStaffView) {
+    out.cluster_id = c.clusterId ?? null;
+    out.safety_flagged = Boolean(c.safetyFlagged);
+    out.scope_impact = c.scopeImpact ?? 0.25;
+    out.hdps = serializeHdps(c.hdps);
+    out.score_override = c.scoreOverride?.active
+      ? {
+          active: true,
+          priority: c.scoreOverride.priority || null,
+          score: c.scoreOverride.score ?? null,
+          reason: c.scoreOverride.reason || "",
+          by_name: c.scoreOverride.byName || null,
+          at: iso(c.scoreOverride.at),
+        }
+      : { active: false };
+  }
+
   if (detail) {
     out.comments = comments.map((m) => ({
       id: m._id,

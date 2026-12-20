@@ -19,11 +19,48 @@ function DurationBars({ rows }) {
 
 export default function Analytics() {
   const [data, setData] = useState(null);
+  const [propensity, setPropensity] = useState(null);
+  const [auditCount, setAuditCount] = useState(null);
   const [error, setError] = useState("");
+  const [exportErr, setExportErr] = useState("");
 
   useEffect(() => {
     api.getAnalytics().then(setData).catch((e) => setError(e.message));
+    api.getPropensity().then(setPropensity).catch(() => {});
+    api.getAuditLogs({ limit: 500 }).then((r) => setAuditCount(r.count)).catch(() => {});
   }, []);
+
+  const exportCsv = async () => {
+    setExportErr("");
+    try {
+      const csv = await api.downloadAuditLogsCsv();
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "querydesk-hdps-audit-log.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setExportErr(e.message);
+    }
+  };
+
+  const exportJson = async () => {
+    setExportErr("");
+    try {
+      const res = await api.getAuditLogs({ limit: 2000 });
+      const blob = new Blob([JSON.stringify(res, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "querydesk-hdps-audit-log.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setExportErr(e.message);
+    }
+  };
 
   if (error) return <div className="alert alert-error">{error}</div>;
   if (!data) return <div className="spinner">Loading analytics...</div>;
@@ -91,6 +128,49 @@ export default function Analytics() {
           </table>
         </div>
       </div>
+
+      {propensity && (
+        <div className="card spaced">
+          <div className="card-head">
+            <div>
+              <h2>Reporting-propensity calibration (b<sub>g</sub>) &amp; replay audit</h2>
+              <p className="muted tiny">
+                Verified problems: {propensity.total_verified_problems} · Campus mean ȳ = {Number(propensity.y_bar).toFixed(2)} · Prior strength k = {propensity.prior_k} · τ = {propensity.config?.tau_hours}h · k<sub>c</sub> = {propensity.config?.confidence_kc} · d<sub>max</sub> = {propensity.config?.d_max}
+                {auditCount !== null ? ` · Logged audit events: ${auditCount}` : ""}
+              </p>
+            </div>
+            <div className="action-row">
+              <button type="button" className="btn btn-outline btn-xs" onClick={exportCsv}>Export Audit CSV</button>
+              <button type="button" className="btn btn-outline btn-xs" onClick={exportJson}>Export Audit JSON</button>
+            </div>
+          </div>
+          {exportErr && <div className="alert alert-error">{exportErr}</div>}
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Group</th><th>Verified problems (m<sub>g</sub>)</th><th>Observed mean (y<sub>g</sub>)</th><th>Shrunk baseline (b<sub>g</sub>)</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                {propensity.groups.map((g) => (
+                  <tr key={g.group}>
+                    <td><strong>{g.group}</strong></td>
+                    <td>{g.m_g}</td>
+                    <td>{g.y_g === null ? "-" : Number(g.y_g).toFixed(2)}</td>
+                    <td><strong>{Number(g.b_g).toFixed(2)}</strong></td>
+                    <td>
+                      {g.cold_start ? (
+                        <span className="badge badge-open">Cold start (uses ȳ)</span>
+                      ) : (
+                        <span className="badge badge-resolved">Calibrated</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </>
   );
 }

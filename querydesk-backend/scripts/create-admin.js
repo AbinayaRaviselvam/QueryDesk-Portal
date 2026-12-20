@@ -16,6 +16,7 @@ if (password.length < 6) { console.error("Password must be at least 6 characters
 
 const email = emailRaw.toLowerCase().trim();
 await mongoose.connect(env.MONGO_URI);
+console.log("Connected to:", mongoose.connection.host, "/", mongoose.connection.name);
 
 const existing = await User.findOne({ email });
 if (existing) {

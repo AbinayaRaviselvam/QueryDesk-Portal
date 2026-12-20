@@ -54,11 +54,50 @@ const realApi = {
     form.append("description", data.description);
     form.append("category", data.category || "Auto");
     form.append("priority", data.priority || "Auto");
+    form.append("group", data.group || "Auto");
     (data.files || []).forEach((f) => form.append("files", f));
     return request("/complaints", { method: "POST", body: form });
   },
   updateComplaint: (id, _user, patch) => request(`/complaints/${id}`, { method: "PATCH", body: patch }),
+  overrideScore: (id, _user, data) => request(`/complaints/${id}/override`, { method: "POST", body: data }),
   addComment: (id, _user, data) => request(`/complaints/${id}/comments`, { method: "POST", body: data }),
+
+  getQueue: (params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "" && v !== "All") qs.set(k, String(v));
+    });
+    const q = qs.toString();
+    return request(`/complaints/queue${q ? `?${q}` : ""}`);
+  },
+  getClusters: (params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "" && v !== "All" && v !== "all") qs.set(k, String(v));
+    });
+    const q = qs.toString();
+    return request(`/clusters${q ? `?${q}` : ""}`);
+  },
+  getCluster: (id) => request(`/clusters/${id}`),
+  confirmCluster: (id, _user, data = {}) => request(`/clusters/${id}/confirm`, { method: "POST", body: data }),
+  splitCluster: (id, _user, data) => request(`/clusters/${id}/split`, { method: "POST", body: data }),
+  getPropensity: () => request("/hdps/propensity"),
+  getAuditLogs: (params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "" && v !== "All") qs.set(k, String(v));
+    });
+    const q = qs.toString();
+    return request(`/hdps/audit-logs${q ? `?${q}` : ""}`);
+  },
+  downloadAuditLogsCsv: async () => {
+    const token = getToken();
+    const res = await fetch(`${BASE_URL}/hdps/audit-logs?format=csv&limit=2000`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error(`Export failed (${res.status})`);
+    return res.text();
+  },
 
   getStaff: () => request("/staff"),
   getAnalytics: () => request("/analytics"),

@@ -1,13 +1,16 @@
 // Runs without a MongoDB server: checks routing, auth guards, validation, error format and the NLP rules.
+import assert from "node:assert/strict";
+import os from "node:os";
+import path from "node:path";
+import mongoose from "mongoose";
+import jwt from "jsonwebtoken";
+
 process.env.MONGO_URI = "mongodb://127.0.0.1:1/none";
 process.env.JWT_SECRET = "test-secret";
-process.env.UPLOAD_DIR = "/tmp/qd-test-uploads";
+process.env.UPLOAD_DIR = path.join(os.tmpdir(), "qd-test-uploads");
 process.env.NODE_ENV = "production"; // silence morgan
 process.env.ROLE_EMAIL_DOMAINS = "student.tce.edu:user,staff.tce.edu:staff,admin.tce.edu:admin";
 
-import assert from "node:assert/strict";
-import mongoose from "mongoose";
-import jwt from "jsonwebtoken";
 mongoose.set("bufferCommands", false); // DB calls fail immediately instead of hanging
 
 const { default: app } = await import("../app.js");
@@ -85,6 +88,96 @@ await check("serializer: hides internal comments from users, matches README shap
   assert.equal(asUser.assigned_to, null);
   assert.match(asUser.attachments[0].url, /^\/attachments\/7\/f\.png\?t=/);
   assert.equal(serializeComplaint(c, { role: "user", _id: 1 }).comments, undefined);
+});
+
+await check("HDPS routes require auth", async () => {
+  assert.equal((await call("/complaints/queue")).status, 401);
+  assert.equal((await call("/clusters")).status, 401);
+  assert.equal((await call("/hdps/propensity")).status, 401);
+  assert.equal((await call("/hdps/audit-logs")).status, 401);
+  assert.equal((await call("/complaints/1/override", json("POST", { priority: "High", reason: "test" }))).status, 401);
+});
+
+await check("HDPS copy discount: identical simultaneous reports -> n_eff = 1, independent -> n_eff = n", async () => {
+  const { computeCopyScores } = await import("../utils/hdps.js");
+  const now = new Date("2026-01-01T10:00:00Z");
+  const flood = [
+    { _id: 1, title: "WiFi slow in block A", description: "internet very slow third floor", createdAt: now },
+    { _id: 2, title: "WiFi slow in block A", description: "internet very slow third floor", createdAt: now },
+    { _id: 3, title: "WiFi slow in block A", description: "internet very slow third floor", createdAt: now },
+  ];
+  const rFlood = computeCopyScores(flood, 24);
+  assert.equal(rFlood.meanRho, 1);
+  assert.equal(rFlood.nEff, 1);
+
+  const indep = [
+    { _id: 1, title: "Projector broken", description: "hdmi cable missing classroom", createdAt: now },
+    { _id: 2, title: "Water leakage", description: "bathroom ceiling dripping hostel", createdAt: now },
+    { _id: 3, title: "Bus delay", description: "route twelve late morning", createdAt: now },
+  ];
+  const rIndep = computeCopyScores(indep, 24);
+  assert.equal(rIndep.meanRho, 0);
+  assert.equal(rIndep.nEff, 3);
+});
+
+await check("HDPS propensity calibration: cold start, shrinkage, and high-propensity normalization", async () => {
+  const { computePropensity, computeCalibratedImpact } = await import("../utils/hdps.js");
+  const stats = { yBar: 2.0, byGroup: { "Hostel Block A": { mG: 5, yG: 6.0 } } };
+
+  const cold = computePropensity("Library", stats, 5);
+  assert.equal(cold.coldStart, true);
+  assert.equal(cold.bG, 2.0);
+
+  const shrunk = computePropensity("Hostel Block A", stats, 5);
+  assert.equal(shrunk.coldStart, false);
+  assert.equal(shrunk.bG, 4.0); // (5*6 + 5*2) / 10
+
+  // Normal cluster for high-propensity group -> n_cal = 1, i_crowd = 0
+  const normal = computeCalibratedImpact({ nEff: 4.0, bG: 4.0, iScope: 0.2, dMax: 16, kC: 2 });
+  assert.equal(normal.nCal, 1);
+  assert.equal(normal.iCrowd, 0);
+
+  // Unusually large cluster -> high i_crowd
+  const large = computeCalibratedImpact({ nEff: 16.0, bG: 2.0, iScope: 0.2, dMax: 16, kC: 2 });
+  assert.equal(large.nCal, 8);
+  assert.equal(large.iCrowd, 0.75); // log2(8)/log2(16)
+});
+
+await check("HDPS review routing & safety override never lowered by low confidence", async () => {
+  const { scoreComplaintInCluster } = await import("../utils/hdps.js");
+  const now = new Date("2026-01-01T12:00:00Z");
+  const complaint = {
+    _id: 99, title: "Electric shock hazard", description: "Exposed wire near kitchen",
+    category: "Mess", priority: "Critical", group: "Mess Hall",
+    safetyFlagged: true, scopeImpact: 0.4, createdAt: now,
+  };
+  // Low nEff with high calibrated impact -> needsReview true, but priority stays Critical!
+  const stats = { yBar: 0.25, byGroup: {} };
+  const s = scoreComplaintInCluster({ complaint, reports: [complaint], groupStats: stats, now });
+  assert.equal(s.safetyFlagged, true);
+  assert.equal(s.priorityLevel, "Critical");
+  assert.ok(s.baseScore >= 0.85);
+  assert.equal(s.needsReview, true);
+  assert.match(s.explanation, /1 report/);
+  assert.match(s.explanation, /Safety override active/);
+});
+
+await check("Privacy: serializer strips cluster/HDPS/copy scores from regular users", async () => {
+  const c = {
+    _id: 8, title: "t", description: "d", category: "Hostel", priority: "High", status: "Open",
+    group: "Hostel Block C", clusterId: 12, safetyFlagged: false, scopeImpact: 0.4,
+    hdps: { n: 3, nEff: 2.5, meanRho: 0.1, bG: 1.2, nCal: 2.08, evidenceConfidence: 0.55, explanation: "secret", copyScores: [{ a: 8, b: 9, score: 0.9 }] },
+    user: { _id: 1, name: "Demo User" }, assignedTo: null,
+    createdAt: new Date(), updatedAt: new Date(), resolvedAt: null,
+    attachments: [], comments: [], history: [],
+  };
+  const asUser = serializeComplaint(c, { role: "user", _id: 1 });
+  const asStaff = serializeComplaint(c, { role: "staff", _id: 3 });
+  assert.equal(asUser.cluster_id, undefined);
+  assert.equal(asUser.hdps, undefined);
+  assert.equal(asStaff.cluster_id, 12);
+  assert.equal(asStaff.hdps.n, 3);
+  assert.equal(asStaff.hdps.copy_scores.length, 1);
 });
 
 server.close();

@@ -6,9 +6,10 @@ import { User } from "../models/User.js";
 import { nextId } from "../models/Counter.js";
 import { AppError } from "../middleware/error.js";
 import { removeFiles } from "../config/upload.js";
-import { classify, similarity } from "../utils/nlp.js";
+import { classify, detectGroup, estimateScopeImpact, isSafetyFlagged } from "../utils/nlp.js";
 import { serializeComplaint, visibilityFilter } from "../utils/serialize.js";
-import { STATUSES, PRIORITIES, CATEGORIES, DONE_STATUSES, isDone } from "../utils/constants.js";
+import { STATUSES, PRIORITIES, CATEGORIES, GROUPS, isDone } from "../utils/constants.js";
+import { assignComplaintToCluster, logAudit, recomputeCluster } from "../services/clusterService.js";
 
 const POPULATE = [
   { path: "user", select: "name" },
@@ -48,7 +49,7 @@ export async function getComplaint(req, res) {
   res.json(await detail(await findVisible(req.params.id, req.user), req.user));
 }
 
-// POST /complaints  (multipart: title, description, category, priority, files[])
+// POST /complaints  (multipart: title, description, category, priority, group, files[])
 export async function createComplaint(req, res) {
   const files = req.files || [];
   try {
@@ -60,18 +61,16 @@ export async function createComplaint(req, res) {
     if (description.length > 5000) throw new AppError(400, "Description must be 5000 characters or fewer");
     if (body.category && body.category !== "Auto" && !CATEGORIES.includes(body.category)) throw new AppError(400, "Invalid category");
     if (body.priority && body.priority !== "Auto" && !PRIORITIES.includes(body.priority)) throw new AppError(400, "Invalid priority");
+    if (body.group && body.group !== "Auto" && !GROUPS.includes(body.group)) throw new AppError(400, "Invalid group");
 
-    const detected = classify(`${title} ${description}`);
+    const combinedText = `${title} ${description}`;
+    const detected = classify(combinedText);
     const category = body.category && body.category !== "Auto" ? body.category : detected.category;
     const priority = body.priority && body.priority !== "Auto" ? body.priority : detected.priority;
-
-    // Duplicate hint: an unresolved complaint in the same category with similar wording.
-    const candidates = await Complaint.find({ category, status: { $nin: DONE_STATUSES } })
-      .select("title description")
-      .sort({ createdAt: -1 })
-      .limit(200)
-      .lean();
-    const match = candidates.find((o) => similarity(`${title} ${description}`, `${o.title} ${o.description}`) >= 0.5);
+    const detectedGroup = detectGroup(combinedText, category);
+    const group = body.group && body.group !== "Auto" ? body.group : detectedGroup;
+    const safetyFlagged = isSafetyFlagged(combinedText, priority);
+    const scopeImpact = estimateScopeImpact(combinedText, category);
 
     const id = await nextId("complaints");
     const complaint = await Complaint.create({
@@ -80,16 +79,28 @@ export async function createComplaint(req, res) {
       description,
       category,
       priority,
+      group,
+      safetyFlagged,
+      scopeImpact,
       user: req.user._id,
       attachments: files.map((f) => ({ filename: f.filename, name: f.originalname, size: f.size, type: f.mimetype })),
       history: [{ label: "Complaint submitted", by: req.user.name }],
     });
-    await complaint.populate(POPULATE);
+
+    // Link into duplicate cluster (or create a new one) & compute propensity-calibrated HDPS score
+    const { matchedComplaint } = await assignComplaintToCluster(complaint, req.user);
+    const fresh = await Complaint.findById(complaint._id).populate(POPULATE);
+    const isStaffView = req.user.role === "admin" || req.user.role === "staff";
 
     res.status(201).json({
-      ...serializeComplaint(complaint, req.user),
-      detected,
-      similar_complaint: match ? { id: match._id, ref: `QD-${1000 + match._id}`, title: match.title } : null,
+      ...serializeComplaint(fresh, req.user),
+      detected: { ...detected, group: detectedGroup, safety_flagged: safetyFlagged },
+      // Privacy (Section 6): do not expose another requester's complaint ref/title to regular users.
+      possible_duplicate: Boolean(matchedComplaint),
+      similar_complaint:
+        isStaffView && matchedComplaint
+          ? { id: matchedComplaint._id, ref: `QD-${1000 + matchedComplaint._id}`, title: matchedComplaint.title }
+          : null,
     });
   } catch (err) {
     await removeFiles(files); // don't keep uploads for a complaint that wasn't saved
@@ -141,8 +152,10 @@ async function applyUpdate(req, res) {
     }
   }
 
+  let priorityChanged = null;
   if (priority !== undefined && priority !== c.priority) {
     if (role !== "admin") throw new AppError(403, "Only administrators can change priority");
+    priorityChanged = { from: c.priority, to: priority };
     c.priority = priority;
     log(`Priority changed to ${priority}`);
   }
@@ -156,7 +169,28 @@ async function applyUpdate(req, res) {
   if (!isDone(c.status)) c.resolvedAt = null;
 
   await c.save();
-  res.json(await detail(c, req.user));
+
+  if (priorityChanged) {
+    await logAudit({
+      eventType: "override",
+      complaintId: c._id,
+      clusterId: c.clusterId ?? null,
+      group: c.group || "General",
+      actor: req.user,
+      payload: {
+        action: "priority_change",
+        previous_priority: priorityChanged.from,
+        new_priority: priorityChanged.to,
+        reason: String(req.body?.reason || "Updated via complaint management").trim(),
+        safety_flagged: Boolean(c.safetyFlagged),
+      },
+    });
+    if (c.clusterId) {
+      await recomputeCluster(c.clusterId, { actor: req.user, reason: "priority_changed", writeAudit: true });
+    }
+  }
+
+  res.json(await detail(await Complaint.findById(c._id), req.user));
 }
 
 // POST /complaints/:id/comments  { text, internal }

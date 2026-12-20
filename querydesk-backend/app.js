@@ -7,6 +7,7 @@ import authRoutes from "./routes/authRoutes.js";
 import complaintRoutes from "./routes/complaintRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import resourceRoutes from "./routes/resourceRoutes.js";
+import clusterRoutes from "./routes/clusterRoutes.js";
 import { downloadAttachment } from "./controllers/complaintController.js";
 import { notFound, errorHandler } from "./middleware/error.js";
 
@@ -26,6 +27,7 @@ app.use("/complaints", complaintRoutes);
 app.get("/attachments/:cid/:filename", downloadAttachment);
 app.use(adminRoutes);     // /staff, /analytics
 app.use(resourceRoutes);  // /resources, /bookings
+app.use(clusterRoutes);   // /clusters, /hdps/propensity, /hdps/audit-logs
 
 app.use(notFound);
 app.use(errorHandler);

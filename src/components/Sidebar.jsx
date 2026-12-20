@@ -18,6 +18,12 @@ export default function Sidebar() {
     { to: "/", label: "Dashboard", icon: "grid", end: true },
     ...(user.role !== "staff" ? [{ to: "/complaints/new", label: "New Complaint", icon: "plus" }] : []),
     { to: "/complaints", label: LIST_LABEL[user.role], icon: "inbox", end: true },
+    ...(user.role === "admin" || user.role === "staff"
+      ? [
+          { to: "/queue", label: "Ranked Queue", icon: "list" },
+          { to: "/clusters", label: "Duplicate Clusters", icon: "git" },
+        ]
+      : []),
     ...(user.role === "admin"
       ? [
           { to: "/analytics", label: "Analytics", icon: "chart" },

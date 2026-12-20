@@ -23,6 +23,61 @@ const historySchema = new Schema(
   { _id: false }
 );
 
+const copyScoreSchema = new Schema(
+  {
+    a: Number,
+    b: Number,
+    sim: Number,
+    timeDiffHours: Number,
+    score: Number,
+  },
+  { _id: false }
+);
+
+const hdpsSnapshotSchema = new Schema(
+  {
+    n: { type: Number, default: 1 },
+    meanRho: { type: Number, default: 0 },
+    nEff: { type: Number, default: 1 },
+    group: { type: String, default: "General" },
+    bG: { type: Number, default: 1 },
+    yG: { type: Number, default: null },
+    mG: { type: Number, default: 0 },
+    yBar: { type: Number, default: 1 },
+    coldStart: { type: Boolean, default: true },
+    nCal: { type: Number, default: 1 },
+    iCrowd: { type: Number, default: 0 },
+    iScope: { type: Number, default: 0.25 },
+    evidenceConfidence: { type: Number, default: 0.3333 },
+    impactScore: { type: Number, default: 0.25 },
+    impactContribution: { type: Number, default: 0.075 },
+    baseScore: { type: Number, default: 0.5 },
+    agedScore: { type: Number, default: 0.5 },
+    priorityLevel: { type: String, enum: PRIORITIES, default: "Medium" },
+    slaHours: { type: Number, default: 72 },
+    safetyFlagged: { type: Boolean, default: false },
+    needsReview: { type: Boolean, default: false },
+    reviewReason: { type: String, default: null },
+    explanation: { type: String, default: "" },
+    copyScores: [copyScoreSchema],
+    scoredAt: { type: Date, default: null },
+  },
+  { _id: false }
+);
+
+const scoreOverrideSchema = new Schema(
+  {
+    active: { type: Boolean, default: false },
+    priority: { type: String, enum: [...PRIORITIES, null], default: null },
+    score: { type: Number, default: null },
+    reason: { type: String, trim: true, maxlength: 1000, default: "" },
+    byId: { type: Number, ref: "User", default: null },
+    byName: { type: String, default: null },
+    at: { type: Date, default: null },
+  },
+  { _id: false }
+);
+
 const complaintSchema = new Schema(
   {
     _id: Number,
@@ -31,6 +86,12 @@ const complaintSchema = new Schema(
     category: { type: String, enum: CATEGORIES, required: true },
     priority: { type: String, enum: PRIORITIES, required: true },
     status: { type: String, enum: STATUSES, default: "Open" },
+    group: { type: String, default: "General", index: true },
+    clusterId: { type: Number, ref: "DuplicateCluster", default: null, index: true },
+    safetyFlagged: { type: Boolean, default: false, index: true },
+    scopeImpact: { type: Number, default: 0.25, min: 0, max: 1 },
+    hdps: { type: hdpsSnapshotSchema, default: () => ({}) },
+    scoreOverride: { type: scoreOverrideSchema, default: () => ({ active: false }) },
     user: { type: Number, ref: "User", required: true, index: true },
     assignedTo: { type: Number, ref: "User", default: null, index: true },
     attachments: [attachmentSchema],
@@ -43,5 +104,6 @@ const complaintSchema = new Schema(
 
 complaintSchema.index({ createdAt: -1 });
 complaintSchema.index({ category: 1, status: 1 });
+complaintSchema.index({ group: 1, status: 1 });
 
 export const Complaint = mongoose.model("Complaint", complaintSchema);
