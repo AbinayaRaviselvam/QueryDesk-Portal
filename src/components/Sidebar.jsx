@@ -22,6 +22,7 @@ export default function Sidebar() {
       ? [
           { to: "/queue", label: "Ranked Queue", icon: "list" },
           { to: "/clusters", label: "Duplicate Clusters", icon: "git" },
+          { to: "/research", label: "Research Trace", icon: "shield" },
         ]
       : []),
     ...(user.role === "admin"

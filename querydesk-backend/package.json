@@ -12,7 +12,7 @@
     "dev": "nodemon server.js",
     "seed": "node scripts/seed.js",
     "create-admin": "node scripts/create-admin.js",
-    "test": "node test/smoke.test.js"
+    "test": "node test/smoke.test.js && node test/research.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

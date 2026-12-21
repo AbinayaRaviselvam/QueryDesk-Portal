@@ -99,6 +99,47 @@ const realApi = {
     return res.text();
   },
 
+  getResearchTrace: (params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "" && v !== "All") qs.set(k, String(v));
+    });
+    const q = qs.toString();
+    return request(`/hdps/research/trace${q ? `?${q}` : ""}`);
+  },
+  getComplaintResearchTrace: (id, params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "") qs.set(k, String(v));
+    });
+    const q = qs.toString();
+    return request(`/hdps/research/trace/${id}${q ? `?${q}` : ""}`);
+  },
+  runResearchValidation: (body = {}) => request("/hdps/research/validate", { method: "POST", body }),
+  downloadResearchExport: async (format, params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries({ ...params, format }).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "" && v !== "All") qs.set(k, String(v));
+    });
+    const token = getToken();
+    const res = await fetch(`${BASE_URL}/hdps/research/trace?${qs.toString()}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      let msg = `Export failed (${res.status})`;
+      try {
+        const d = await res.json();
+        if (d.detail) msg = d.detail;
+      } catch { /* ignore */ }
+      throw new Error(msg);
+    }
+    const disp = res.headers.get("Content-Disposition") || "";
+    const match = disp.match(/filename="([^"]+)"/);
+    const filename = match ? match[1] : `querydesk-research-trace.${format === "xlsx" ? "xlsx" : format}`;
+    const blob = await res.blob();
+    return { blob, filename, hash: res.headers.get("X-Reproducibility-Hash") || "" };
+  },
+
   getStaff: () => request("/staff"),
   getAnalytics: () => request("/analytics"),
 

@@ -11,6 +11,7 @@ import ComplaintDetail from "./pages/ComplaintDetail.jsx";
 import Analytics from "./pages/Analytics.jsx";
 import Queue from "./pages/Queue.jsx";
 import Clusters from "./pages/Clusters.jsx";
+import ResearchTrace from "./pages/ResearchTrace.jsx";
 import Resources from "./pages/Resources.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
@@ -39,6 +40,7 @@ export default function App() {
           <Route element={<ProtectedRoute roles={["staff", "admin"]} />}>
             <Route path="/queue" element={<Queue />} />
             <Route path="/clusters" element={<Clusters />} />
+            <Route path="/research" element={<ResearchTrace />} />
           </Route>
 
           <Route element={<ProtectedRoute role="admin" />}>

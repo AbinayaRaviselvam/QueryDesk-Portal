@@ -335,3 +335,31 @@
 }
 .modal-card { width: 100%; max-width: 520px; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+/* ---------- Research Calculation Trace & Validation ---------- */
+.research-controls { padding: 14px 16px; }
+.table-compact th, .table-compact td { padding: 9px 10px; font-size: 0.82rem; }
+.provenance-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.badge-prov-actual { background: #e3ecfa; color: #173f85; }
+.badge-prov-estimated { background: #fff3d6; color: #8a5a00; }
+.badge-prov-derived { background: #ece6fb; color: #5b3fb3; }
+.badge-prov-unavailable { background: #eef1f6; color: #5d6a80; border: 1px dashed #b9c4d6; }
+.badge-val-pass { background: #d9f2e3; color: #17673a; }
+.badge-val-warn { background: #fff3d6; color: #8a5a00; }
+.badge-val-fail { background: #fde8e6; color: #9c2a21; }
+
+.step-list { display: flex; flex-direction: column; gap: 14px; }
+.step-card { border-left: 4px solid var(--brand); }
+.step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.step-head h3 { font-size: 0.98rem; margin: 0; }
+.step-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; background: var(--navy-800); color: #fff; }
+.step-output { margin-left: auto; font-size: 0.9rem; color: var(--brand-dark); background: #eef4fe; padding: 3px 10px; border-radius: 8px; }
+.formula-box { background: #f6f8fc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; overflow-x: auto; }
+.formula-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; color: var(--navy-900); }
+.input-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.input-chip { font-weight: 500; }
+.substituted-line { font-size: 0.84rem; margin-bottom: 6px; }
+.substituted-line code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; background: #f4f6fa; padding: 2px 6px; border-radius: 4px; }
+
+.disclosure-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.disclosure-list li { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafd; font-size: 0.85rem; }

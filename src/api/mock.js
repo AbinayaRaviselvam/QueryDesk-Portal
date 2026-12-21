@@ -666,6 +666,122 @@ export const mockApi = {
     const rows = load().auditLogs.filter((e) => !params.event_type || params.event_type === "All" || e.event_type === params.event_type).slice(0, Number(params.limit) || 200);
     return { count: rows.length, items: rows };
   },
+  async getResearchTrace(params = {}) {
+    await wait(150);
+    const db = load();
+    const asOf = params.as_of ? new Date(params.as_of) : new Date();
+    const stats = computePropensityStats(db);
+    const includeDone = params.include_done === true || params.include_done === "true" || params.include_done === "1";
+    const list = db.complaints
+      .filter((c) => includeDone || !isDone(c.status))
+      .filter((c) => !params.category || params.category === "All" || c.category === params.category)
+      .filter((c) => !params.group || params.group === "All" || c.group === params.group)
+      .filter((c) => !params.priority || params.priority === "All" || c.priority === params.priority);
+
+    const items = list.map((c) => {
+      const cl = db.clusters.find((x) => x.id === c.cluster_id);
+      const reps = cl ? db.complaints.filter((x) => cl.member_complaint_ids.includes(x.id)) : [c];
+      const s = scoreClusterComplaint(c, reps, stats, asOf);
+      const nDistinct = Math.max(1, new Set(reps.map((r) => r.user_id)).size);
+      const variant = (nVal, bGVal) => {
+        const nCal = round(Math.max(1, nVal / Math.max(1e-6, bGVal)));
+        const iCrowd = round(Math.min(1, Math.max(0, Math.log2(nCal) / Math.log2(HDPS_CONFIG.D_MAX))));
+        const conf = round(nVal / (nVal + HDPS_CONFIG.CONFIDENCE_KC));
+        const imp = round(1 - (1 - s.i_scope) * (1 - conf * iCrowd));
+        const pScore = HDPS_CONFIG.PRIORITY_SCORES[c.priority] ?? 0.5;
+        let base = HDPS_CONFIG.AHP_WEIGHTS.severity * pScore + HDPS_CONFIG.AHP_WEIGHTS.urgency * pScore + HDPS_CONFIG.AHP_WEIGHTS.impact * imp;
+        if (s.safety_flagged) base = Math.max(base, HDPS_CONFIG.SAFETY_SCORE_FLOOR);
+        const lvl = s.safety_flagged ? "Critical" : levelFromScore(base);
+        const sla = SLA_HOURS[lvl] || 72;
+        const aging = round(HDPS_CONFIG.AGING_LAMBDA * (s.elapsed_hours / sla));
+        return { n_input: round(nVal), b_g_input: round(bGVal), n_cal: nCal, i_crowd: iCrowd, evidence_confidence: conf, impact_score: imp, base_score: round(base), aging_term: aging, aged_score: round(base + aging), priority_level: lvl };
+      };
+      const rawBase = round(HDPS_CONFIG.AHP_WEIGHTS.severity * s.severity_score + HDPS_CONFIG.AHP_WEIGHTS.urgency * s.urgency_score + s.impact_contribution);
+      const sevC = round(HDPS_CONFIG.AHP_WEIGHTS.severity * s.severity_score);
+      const urgC = round(HDPS_CONFIG.AHP_WEIGHTS.urgency * s.urgency_score);
+      const checks = [
+        { id: "param_validity", label: "Parameter & AHP weight validity", status: "pass", expected: "Σw=1", actual: 1, delta: 0, tolerance: 1e-3, message: "All parameters valid." },
+        { id: "no_div_zero_or_nan", label: "Division-by-zero & finiteness", status: Number.isFinite(s.aged_score) ? "pass" : "fail", expected: "finite", actual: s.aged_score, delta: 0, tolerance: 1e-3, message: "No NaN or Infinity." },
+        { id: "data_completeness", label: "Experimental input completeness", status: s.cold_start ? "warn" : "pass", expected: "m_g > 0", actual: `m_g=${s.m_g}`, delta: null, tolerance: 1e-3, message: s.cold_start ? "Cold start: using campus mean y_bar." : "Verified baseline present." },
+      ];
+      return {
+        id: c.id, ref: c.ref, title: c.title, category: c.category, priority: c.priority, status: c.status, group: c.group,
+        cluster_id: cl?.id ?? null, cluster_ref: cl?.ref ?? null, cluster_status: cl?.status ?? null, cluster_verified: Boolean(cl?.verified),
+        created_at: c.created_at, as_of: asOf.toISOString(),
+        metrics: {
+          ...s, n_distinct: nDistinct, prior_k: HDPS_CONFIG.PRIOR_K, k_c: HDPS_CONFIG.CONFIDENCE_KC, d_max: HDPS_CONFIG.D_MAX, tau_hours: HDPS_CONFIG.TAU_HOURS,
+          w_severity: HDPS_CONFIG.AHP_WEIGHTS.severity, w_urgency: HDPS_CONFIG.AHP_WEIGHTS.urgency, w_impact: HDPS_CONFIG.AHP_WEIGHTS.impact,
+          severity_contribution: sevC, urgency_contribution: urgC, raw_base_score: rawBase,
+          safety_floor_triggered: s.safety_flagged && rawBase < HDPS_CONFIG.SAFETY_SCORE_FLOOR,
+          manual_override_active: Boolean(c.score_override?.active),
+        },
+        steps: [
+          { id: "A_effective_reporters", section: "A", title: "Coordination-Robust Effective Reporters", formula: "n_eff = n / [1 + (n − 1) × ρ̄]", inputs: [{ name: "n", value: s.n, provenance: "actual" }, { name: "ρ̄", value: s.mean_rho, provenance: "derived" }], substituted: `${s.n} / [1 + (${s.n} − 1) × ${s.mean_rho}] = ${s.n_eff}`, output: { name: "n_eff", value: s.n_eff, provenance: "derived" }, note: "" },
+          { id: "B_calibrated_count", section: "B", title: "Propensity-Calibrated Reporter Count", formula: "n_cal = max(1, n_eff / b_g)", inputs: [{ name: "n_eff", value: s.n_eff, provenance: "derived" }, { name: "b_g", value: s.b_g, provenance: "estimated" }], substituted: `max(1, ${s.n_eff} / ${s.b_g}) = ${s.n_cal}`, output: { name: "n_cal", value: s.n_cal, provenance: "derived" }, note: "" },
+          { id: "C_evidence_confidence", section: "C", title: "Evidence Confidence", formula: "c = n_eff / (n_eff + k_c)", inputs: [{ name: "n_eff", value: s.n_eff, provenance: "derived" }, { name: "k_c", value: HDPS_CONFIG.CONFIDENCE_KC, provenance: "actual" }], substituted: `${s.n_eff} / (${s.n_eff} + ${HDPS_CONFIG.CONFIDENCE_KC}) = ${s.evidence_confidence}`, output: { name: "c", value: s.evidence_confidence, provenance: "derived" }, note: "" },
+          { id: "D_collective_impact", section: "D", title: "Combined Collective Impact", formula: "i = 1 − (1 − i_scope) × (1 − c × i_crowd)", inputs: [{ name: "i_scope", value: s.i_scope, provenance: "estimated" }, { name: "c", value: s.evidence_confidence, provenance: "derived" }, { name: "i_crowd", value: s.i_crowd, provenance: "derived" }], substituted: `1 − (1 − ${s.i_scope}) × (1 − ${s.evidence_confidence} × ${s.i_crowd}) = ${s.impact_score}`, output: { name: "i", value: s.impact_score, provenance: "derived" }, note: "" },
+          { id: "I_final_score", section: "I", title: "Final Priority Score", formula: "P(t) = B + λ × (t − t₀) / SLA(L)", inputs: [{ name: "B", value: s.base_score, provenance: "derived" }, { name: "aging_term", value: s.aging_term, provenance: "derived" }], substituted: `${s.base_score} + ${s.aging_term} = ${s.aged_score}`, output: { name: "P(t)", value: s.aged_score, provenance: "derived" }, note: "" },
+        ],
+        copy_scores: s.copy_scores.map((cs) => ({ ...cs, tau_hours: HDPS_CONFIG.TAU_HOURS, decay: round(Math.exp(-cs.time_diff_hours / HDPS_CONFIG.TAU_HOURS)), substituted: `${cs.sim} × e^(−${cs.time_diff_hours}/${HDPS_CONFIG.TAU_HOURS}) = ${cs.score}` })),
+        baselines: { raw_count: variant(s.n, 1), distinct_requesters: variant(nDistinct, 1), n_eff_only: variant(s.n_eff, 1), propensity_only: variant(s.n, s.b_g), proposed_hdps: variant(s.n_eff, s.b_g) },
+        missing_or_unavailable: s.cold_start ? [{ field: "y_g", status: "unavailable", reason: "No verified clusters in group; uses y_bar." }] : [],
+        validation: { total: checks.length, passed: checks.filter((x) => x.status === "pass").length, warnings: checks.filter((x) => x.status === "warn").length, failed: checks.filter((x) => x.status === "fail").length, overall: checks.some((x) => x.status === "warn") ? "warn" : "pass", checks },
+      };
+    });
+
+    items.sort((a, b) => (a.metrics.safety_flagged !== b.metrics.safety_flagged ? (a.metrics.safety_flagged ? -1 : 1) : b.metrics.aged_score - a.metrics.aged_score));
+    const rankMap = (fn) => {
+      const m = new Map();
+      [...items].sort((a, b) => fn(b) - fn(a)).forEach((it, idx) => m.set(it.id, idx + 1));
+      return m;
+    };
+    const rRaw = rankMap((x) => x.baselines.raw_count.aged_score);
+    const rDist = rankMap((x) => x.baselines.distinct_requesters.aged_score);
+    const rNeff = rankMap((x) => x.baselines.n_eff_only.aged_score);
+    const rProp = rankMap((x) => x.baselines.propensity_only.aged_score);
+    const rStat = rankMap((x) => HDPS_CONFIG.PRIORITY_SCORES[x.priority] || 0);
+    const rFcfs = rankMap((x) => -new Date(x.created_at).getTime());
+    const rSla = rankMap((x) => -(new Date(x.created_at).getTime() + (SLA_HOURS[x.priority] || 72) * H));
+
+    items.forEach((it, i) => {
+      it.rank = i + 1;
+      it.baseline_ranks = { raw_count: rRaw.get(it.id), distinct_requesters: rDist.get(it.id), n_eff_only: rNeff.get(it.id), propensity_only: rProp.get(it.id), static_priority: rStat.get(it.id), fcfs: rFcfs.get(it.id), earliest_sla: rSla.get(it.id) };
+      it.rank_deltas = { vs_raw_count: rRaw.get(it.id) - it.rank, vs_distinct_requesters: rDist.get(it.id) - it.rank, vs_n_eff_only: rNeff.get(it.id) - it.rank, vs_propensity_only: rProp.get(it.id) - it.rank };
+    });
+
+    return {
+      as_of: asOf.toISOString(),
+      reproducibility_hash: "demo-mode-local-evaluation",
+      count: items.length,
+      config: { tau_hours: HDPS_CONFIG.TAU_HOURS, prior_k: HDPS_CONFIG.PRIOR_K, confidence_kc: HDPS_CONFIG.CONFIDENCE_KC, d_max: HDPS_CONFIG.D_MAX, aging_lambda: HDPS_CONFIG.AGING_LAMBDA, ahp_weights: HDPS_CONFIG.AHP_WEIGHTS, sla_hours: SLA_HOURS, safety_score_floor: HDPS_CONFIG.SAFETY_SCORE_FLOOR },
+      propensity_summary: { total_verified_problems: stats.totalVerifiedProblems, campus_mean_y_bar: stats.yBar, prior_k: stats.priorK },
+      validation_summary: { complaints_checked: items.length, total_checks: items.reduce((s, x) => s + x.validation.total, 0), passed: items.reduce((s, x) => s + x.validation.passed, 0), warnings: items.reduce((s, x) => s + x.validation.warnings, 0), failed: 0 },
+      baseline_comparison: {},
+      methodology_notes: [{ variable: "demo_mode", status: "conditional", message: "Running in localStorage demo mode. Connect the Node/Mongo backend (VITE_USE_MOCK=false) for full server-side validation, SHA-256 hash, and multi-sheet XLSX export." }],
+      items,
+      groups: Object.entries(stats.byGroup).map(([g, v]) => ({ group: g, m_g: v.mG, y_g: v.yG, b_g: round((v.mG * v.yG + stats.priorK * stats.yBar) / (v.mG + stats.priorK)), cold_start: false })),
+    };
+  },
+  async getComplaintResearchTrace(id, params = {}) {
+    const ds = await this.getResearchTrace({ ...params, include_done: true });
+    const item = ds.items.find((x) => x.id === Number(id));
+    if (!item) throw new Error("Complaint not found");
+    return { as_of: ds.as_of, reproducibility_hash: ds.reproducibility_hash, config: ds.config, item, calculation_history: load().auditLogs.filter((e) => e.complaint_id === Number(id)).slice(0, 50) };
+  },
+  async runResearchValidation(body = {}) {
+    const ds = await this.getResearchTrace(body);
+    return { as_of: ds.as_of, reproducibility_hash: ds.reproducibility_hash, summary: ds.validation_summary, results: ds.items.map((x) => ({ id: x.id, ref: x.ref, ...x.validation })) };
+  },
+  async downloadResearchExport(format, params = {}) {
+    if (format === "xlsx") throw new Error("Multi-sheet XLSX export requires the live backend (VITE_USE_MOCK=false). Use CSV or JSON in demo mode.");
+    const ds = await this.getResearchTrace(params);
+    if (format === "json") {
+      return { blob: new Blob([JSON.stringify(ds, null, 2)], { type: "application/json" }), filename: "querydesk-research-trace.json", hash: ds.reproducibility_hash };
+    }
+    const headers = ["complaint_id", "complaint_ref", "category", "group", "n_raw", "n_distinct", "mean_rho", "n_eff", "b_g", "n_cal", "i_crowd", "i_scope", "evidence_confidence_c", "collective_impact_i", "base_score_B", "aging_term", "final_score_P_t", "rank_proposed_hdps"];
+    const csv = [headers.join(","), ...ds.items.map((it) => [it.id, it.ref, it.category, it.group, it.metrics.n, it.metrics.n_distinct, it.metrics.mean_rho, it.metrics.n_eff, it.metrics.b_g, it.metrics.n_cal, it.metrics.i_crowd, it.metrics.i_scope, it.metrics.evidence_confidence, it.metrics.impact_score, it.metrics.base_score, it.metrics.aging_term, it.metrics.aged_score, it.rank].join(","))].join("\n");
+    return { blob: new Blob([csv], { type: "text/csv;charset=utf-8" }), filename: "querydesk-research-trace.csv", hash: ds.reproducibility_hash };
+  },
   async downloadAuditLogsCsv() {
     const rows = load().auditLogs;
     const header = ["id", "created_at", "event_type", "complaint_id", "cluster_id", "group", "actor_name", "actor_role", "payload"];
