@@ -304,3 +304,125 @@ export function buildResearchXlsx(dataset, groups = []) {
     ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, content: s.xml })),
   ]);
 }
+
+function wrapWorkbook(sheets) {
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("\n  ")}
+</Types>`;
+
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+  const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${sheets.map((s, i) => `<sheet name="${xmlEscape(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("\n    ")}
+  </sheets>
+</workbook>`;
+
+  const workbookRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("\n  ")}
+  <Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="2">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+  </fills>
+  <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="2">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+  </cellXfs>
+</styleSheet>`;
+
+  return buildZip([
+    { name: "[Content_Types].xml", content: contentTypes },
+    { name: "_rels/.rels", content: rootRels },
+    { name: "xl/workbook.xml", content: workbook },
+    { name: "xl/_rels/workbook.xml.rels", content: workbookRels },
+    { name: "xl/styles.xml", content: styles },
+    ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, content: s.xml })),
+  ]);
+}
+
+/**
+ * Generate a multi-sheet .xlsx Buffer specifically for Baseline vs Proposed comparison
+ * (per-complaint scores/ranks, rank correlation summary, and configuration metadata).
+ */
+export function buildBaselineComparisonXlsx(dataset) {
+  const compRows = dataset.items.map((it) => ({
+    complaint_id: it.id,
+    complaint_ref: it.ref,
+    title: it.title,
+    category: it.category,
+    group: it.group,
+    priority: it.priority,
+    status: it.status,
+    safety_flagged: it.metrics.safety_flagged,
+    n_raw: it.metrics.n,
+    n_distinct: it.metrics.n_distinct,
+    n_eff: it.metrics.n_eff,
+    b_g: it.metrics.b_g,
+    proposed_hdps_score: it.metrics.aged_score,
+    proposed_hdps_rank: it.rank,
+    raw_count_score: it.baselines.raw_count.aged_score,
+    raw_count_rank: it.baseline_ranks.raw_count,
+    rank_delta_vs_raw: it.rank_deltas.vs_raw_count,
+    distinct_score: it.baselines.distinct_requesters.aged_score,
+    distinct_rank: it.baseline_ranks.distinct_requesters,
+    rank_delta_vs_distinct: it.rank_deltas.vs_distinct_requesters,
+    neff_only_score: it.baselines.n_eff_only.aged_score,
+    neff_only_rank: it.baseline_ranks.n_eff_only,
+    rank_delta_vs_neff_only: it.rank_deltas.vs_n_eff_only,
+    propensity_only_score: it.baselines.propensity_only.aged_score,
+    propensity_only_rank: it.baseline_ranks.propensity_only,
+    rank_delta_vs_prop_only: it.rank_deltas.vs_propensity_only,
+    static_priority_rank: it.baseline_ranks.static_priority,
+    fcfs_rank: it.baseline_ranks.fcfs,
+    earliest_sla_rank: it.baseline_ranks.earliest_sla,
+    reproducibility_hash: dataset.reproducibility_hash,
+  }));
+  const compHeaders = compRows.length ? Object.keys(compRows[0]) : ["complaint_id"];
+
+  const corrRows = Object.entries(dataset.baseline_comparison || {}).map(([key, v]) => ({
+    baseline_key: key,
+    baseline_label: v.label,
+    kendall_tau: v.kendall_tau === null ? "UNAVAILABLE" : v.kendall_tau,
+    spearman_rho: v.spearman_rho === null ? "UNAVAILABLE" : v.spearman_rho,
+  }));
+
+  const metaRows = [
+    { key: "as_of", value: dataset.as_of },
+    { key: "reproducibility_hash_sha256", value: dataset.reproducibility_hash },
+    { key: "complaint_count", value: dataset.count },
+    { key: "total_verified_problems", value: dataset.propensity_summary?.total_verified_problems ?? 0 },
+    { key: "campus_mean_y_bar", value: dataset.propensity_summary?.campus_mean_y_bar ?? 1 },
+    { key: "tau_hours", value: dataset.config?.tau_hours },
+    { key: "prior_k", value: dataset.config?.prior_k },
+    { key: "confidence_kc", value: dataset.config?.confidence_kc },
+    { key: "d_max", value: dataset.config?.d_max },
+    { key: "aging_lambda", value: dataset.config?.aging_lambda },
+  ];
+
+  return wrapWorkbook([
+    { name: "BaselineComparison", xml: buildWorksheetXml(compHeaders, compRows) },
+    { name: "RankCorrelations", xml: buildWorksheetXml(["baseline_key", "baseline_label", "kendall_tau", "spearman_rho"], corrRows) },
+    { name: "Metadata", xml: buildWorksheetXml(["key", "value"], metaRows) },
+  ]);
+}

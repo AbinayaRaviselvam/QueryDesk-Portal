@@ -1,0 +1,1923 @@
+{
+  "as_of": "2026-12-21T14:27:39.593Z",
+  "reproducibility_hash": "a762c381d9f92a5aa3979dfea3b1499ea386676e3aed4406dae0da3a2f7a8cc5",
+  "summary": {
+    "complaints_checked": 13,
+    "total_checks": 169,
+    "passed": 156,
+    "warnings": 13,
+    "failed": 0,
+    "complaints_with_failures": 0,
+    "complaints_with_warnings": 13
+  },
+  "results": [
+    {
+      "id": 8,
+      "ref": "QD-1008",
+      "category": "Academic",
+      "group": "General",
+      "rank": 1,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=24, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.621",
+          "actual": "raw_B=0.621, B=0.621, L=High",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 9.0363,
+          "actual": 9.0363,
+          "delta": 0.000012,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "ref": "QD-1006",
+      "category": "Infrastructure",
+      "group": "General",
+      "rank": 2,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=24, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.621",
+          "actual": "raw_B=0.621, B=0.621, L=High",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 7.578,
+          "actual": 7.578,
+          "delta": 0.000021,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "ref": "QD-1001",
+      "category": "Hostel",
+      "group": "General",
+      "rank": 3,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=24, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.775",
+          "actual": "raw_B=0.775, B=0.775, L=High",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 5.107,
+          "actual": 5.107,
+          "delta": 0.000021,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "ref": "QD-1011",
+      "category": "Mess",
+      "group": "General",
+      "rank": 4,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=24, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.775",
+          "actual": "raw_B=0.775, B=0.775, L=High",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 3.4299,
+          "actual": 3.4299,
+          "delta": 0.000004,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "ref": "QD-1007",
+      "category": "Infrastructure",
+      "group": "General",
+      "rank": 5,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=24, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.621",
+          "actual": "raw_B=0.621, B=0.621, L=High",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 3.3488,
+          "actual": 3.3488,
+          "delta": 0.000012,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "ref": "QD-1012",
+      "category": "Lab",
+      "group": "General",
+      "rank": 6,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=24, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.621",
+          "actual": "raw_B=0.621, B=0.621, L=High",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 3.1516,
+          "actual": 3.1516,
+          "delta": 0.000046,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "ref": "QD-1013",
+      "category": "Hostel",
+      "group": "General",
+      "rank": 7,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=24, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.621",
+          "actual": "raw_B=0.621, B=0.621, L=High",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 3.1435,
+          "actual": 3.1435,
+          "delta": 0.000021,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "ref": "QD-1002",
+      "category": "Mess",
+      "group": "General",
+      "rank": 8,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=72, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.425",
+          "actual": "raw_B=0.425, B=0.425, L=Medium",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 2.2579,
+          "actual": 2.2579,
+          "delta": 0.000018,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "ref": "QD-1003",
+      "category": "Lab",
+      "group": "General",
+      "rank": 9,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=72, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.425",
+          "actual": "raw_B=0.425, B=0.425, L=Medium",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 2.0148,
+          "actual": 2.0148,
+          "delta": 0.000026,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "ref": "QD-1005",
+      "category": "Academic",
+      "group": "General",
+      "rank": 10,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=72, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.425",
+          "actual": "raw_B=0.425, B=0.425, L=Medium",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 1.5287,
+          "actual": 1.5287,
+          "delta": 0.000015,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "ref": "QD-1009",
+      "category": "Hostel",
+      "group": "General",
+      "rank": 11,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=120, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.215",
+          "actual": "raw_B=0.215, B=0.215, L=Low",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 1.4897,
+          "actual": 1.4897,
+          "delta": 0.000029,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "ref": "QD-1004",
+      "category": "Transport",
+      "group": "General",
+      "rank": 12,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=120, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.215",
+          "actual": "raw_B=0.215, B=0.215, L=Low",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 0.9939,
+          "actual": 0.9939,
+          "delta": 0.000004,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "ref": "QD-1010",
+      "category": "Lab",
+      "group": "General",
+      "rank": 13,
+      "overall": "warn",
+      "passed": 12,
+      "warnings": 1,
+      "failed": 0,
+      "checks": [
+        {
+          "id": "param_validity",
+          "label": "Parameter & AHP weight validity",
+          "status": "pass",
+          "expected": "tau>0, k>=0, k_c>0, d_max>=2, lambda>=0, SLA>0, Σw=1",
+          "actual": "tau=24, k=5, k_c=2, d_max=16, λ=0.35, SLA=120, Σw=1",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "All model parameters and AHP weights are valid."
+        },
+        {
+          "id": "no_div_zero_or_nan",
+          "label": "Division-by-zero & finiteness",
+          "status": "pass",
+          "expected": "All denominators > 0 and all metrics finite",
+          "actual": "denomsOk=true, allFinite=true",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "No NaN, Infinity, or zero denominators detected."
+        },
+        {
+          "id": "range_constraints",
+          "label": "Numerical range constraints",
+          "status": "pass",
+          "expected": "All metrics within theoretical bounds",
+          "actual": "Within bounds",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Every intermediate and final value satisfies its theoretical bounds."
+        },
+        {
+          "id": "formula_effective_reporters",
+          "label": "Formula: n_eff = n / [1 + (n−1)ρ̄]",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches formula within tolerance."
+        },
+        {
+          "id": "formula_propensity",
+          "label": "Formula: b_g shrinkage",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Cold start uses campus mean ȳ."
+        },
+        {
+          "id": "formula_calibrated_count",
+          "label": "Formula: n_cal = max(1, n_eff / b_g)",
+          "status": "pass",
+          "expected": 1,
+          "actual": 1,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches calibrated count formula."
+        },
+        {
+          "id": "formula_crowd_impact",
+          "label": "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
+          "status": "pass",
+          "expected": 0,
+          "actual": 0,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches log-normalized crowd impact."
+        },
+        {
+          "id": "formula_evidence_confidence",
+          "label": "Formula: c = n_eff / (n_eff + k_c)",
+          "status": "pass",
+          "expected": 0.3333,
+          "actual": 0.3333,
+          "delta": 0.000033,
+          "tolerance": 0.001,
+          "message": "Matches evidence confidence formula."
+        },
+        {
+          "id": "formula_collective_impact",
+          "label": "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
+          "status": "pass",
+          "expected": 0.25,
+          "actual": 0.25,
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "Matches collective impact formula."
+        },
+        {
+          "id": "formula_ahp_and_safety",
+          "label": "Formula: AHP base score & safety override",
+          "status": "pass",
+          "expected": "raw_B=0.215",
+          "actual": "raw_B=0.215, B=0.215, L=Low",
+          "delta": 0,
+          "tolerance": 0.001,
+          "message": "AHP base score and safety override invariant hold."
+        },
+        {
+          "id": "formula_sla_aging",
+          "label": "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
+          "status": "pass",
+          "expected": 0.8189,
+          "actual": 0.8189,
+          "delta": 0.000004,
+          "tolerance": 0.001,
+          "message": "Matches SLA-relative aging score."
+        },
+        {
+          "id": "reproducibility",
+          "label": "Deterministic reproducibility",
+          "status": "pass",
+          "expected": "Identical outputs on rerun",
+          "actual": "Exact match",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "Exact match across repeated evaluation at the same as_of timestamp."
+        },
+        {
+          "id": "data_completeness",
+          "label": "Experimental input completeness",
+          "status": "warn",
+          "expected": "All cluster & propensity inputs observed",
+          "actual": "4 fallback/unavailable input(s)",
+          "delta": null,
+          "tolerance": 0.001,
+          "message": "clusterId: Complaint is not linked to a DuplicateCluster document; evaluated as a singleton (n=1). | y_g: Group 'General' has m_g = 0 staff-verified clusters; fell back to campus mean y_bar = 1. | y_bar: Zero staff-verified clusters exist campus-wide; defaulted y_bar to 1.0. | scopeImpact: scopeImpact missing on complaint record; defaulted to 0.25."
+        }
+      ]
+    }
+  ],
+  "source_database": {
+    "mongo_uri_masked": "mongodb://127.0.0.1:27017/querydesk",
+    "collections_present": [
+      "bookings",
+      "counters",
+      "users",
+      "resources",
+      "complaints"
+    ],
+    "complaints_total": 13,
+    "open_complaints": 7,
+    "duplicate_clusters_total": 0,
+    "verified_duplicate_clusters": 0,
+    "audit_logs_total": 0,
+    "legacy_missing_fields": {
+      "group": 13,
+      "clusterId": 13,
+      "safetyFlagged": 13,
+      "scopeImpact": 13,
+      "hdpsSnapshot": 13
+    }
+  },
+  "methodology_notes": [
+    {
+      "variable": "severity & urgency",
+      "status": "shared_lookup",
+      "message": "Both severity (w=0.45) and urgency (w=0.25) are derived from the same PRIORITY_SCORES lookup (Low=0.2, Medium=0.5, High=0.78, Critical=1). No separate urgency field or pairwise AHP judgment matrix is stored."
+    },
+    {
+      "variable": "scopeImpact (i_scope)",
+      "status": "estimated",
+      "message": "Estimated from keyword heuristics in utils/nlp.js estimateScopeImpact() (range [0.15, 0.70], default 0.25) rather than a human-annotated impact rating."
+    },
+    {
+      "variable": "y_g (group reporting mean)",
+      "status": "conditional",
+      "message": "Computed exclusively from DuplicateCluster documents with status='confirmed' and verified=true. Groups with m_g = 0 use the campus mean y_bar (cold start); if zero verified clusters exist campus-wide, y_bar defaults to 1.0."
+    },
+    {
+      "variable": "similarity sim(x_a, x_b)",
+      "status": "heuristic",
+      "message": "Computed via overlap coefficient on lowercased words longer than 3 characters (|A ∩ B| / min(|A|, |B|)), with exact-match fallback returning 1.0."
+    },
+    {
+      "variable": "ground_truth_impact",
+      "status": "unavailable",
+      "message": "Expert multi-annotator impact ratings required for H1 (Kendall's tau, NDCG@k) are not stored in QueryDesk complaints yet and are reported as unavailable."
+    }
+  ]
+}
