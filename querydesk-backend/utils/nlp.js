@@ -47,6 +47,7 @@ export function isSafetyFlagged(text, priority) {
 
 export function detectGroup(text, category) {
   const t = String(text || "").toLowerCase();
+  // 1. Specific buildings & facilities first
   if (/block\s*a\b/.test(t)) return "Hostel Block A";
   if (/block\s*b\b/.test(t)) return "Hostel Block B";
   if (/block\s*c\b/.test(t)) return "Hostel Block C";
@@ -54,9 +55,11 @@ export function detectGroup(text, category) {
   if (t.includes("library")) return "Library";
   if (t.includes("lab")) return "Lab Complex";
   if (t.includes("main block") || t.includes("seminar hall") || t.includes("auditorium")) return "Main Block";
-  if (t.includes("gate") || t.includes("road") || t.includes("streetlight") || t.includes("campus")) return "Campus Grounds";
-  if (t.includes("bus") || t.includes("route") || t.includes("transport") || t.includes("van")) return "Transport";
-  if (t.includes("exam") || t.includes("timetable") || t.includes("marks") || t.includes("class") || t.includes("syllabus")) return "Academic Block";
+  // 2. Specific operational services before generic words like "campus"
+  if (/\b(bus|route|transport|van|driver)\b/.test(t)) return "Transport";
+  if (/\b(exam|timetable|marks|class|syllabus|assessment)\b/.test(t)) return "Academic Block";
+  // 3. Generic outdoor / campus-wide terms last
+  if (/\b(gate|road|streetlight|campus)\b/.test(t)) return "Campus Grounds";
 
   const FALLBACK_BY_CATEGORY = {
     Hostel: "Hostel Block A",

@@ -1,0 +1,37 @@
+% Auto-generated IEEE tables from SYNTHETIC 30-seed benchmark (NOT real-world data)
+\begin{table}[t]
+\centering
+\caption{Baseline Comparison on 30-Seed Synthetic Benchmark (Mean over 30 Trials).}
+\label{tab:hdps_baselines}
+\begin{tabular}{lrrrrr}
+\hline
+Method & Flood@20 (\%) & Flood Rank & Indep. Rank & Safety (\%) & C/H SLA (\%) \\
+\hline
+Full HDPS & 0.00 & 92.94 & 41.07 & 100.0 & 100.00 \\
+Raw Count & 4.50 & 69.52 & 39.52 & 100.0 & 100.00 \\
+Distinct & 0.00 & 91.47 & 36.79 & 100.0 & 100.00 \\
+n_eff Only & 0.00 & 93.39 & 39.05 & 100.0 & 100.00 \\
+Prop. Only & 2.17 & 78.73 & 41.51 & 100.0 & 100.00 \\
+Static & 0.00 & 93.79 & 41.69 & 50.8 & 100.00 \\
+FCFS & 10.83 & 61.43 & 60.62 & 2.0 & 99.07 \\
+Earliest SLA & 0.67 & 83.03 & 47.37 & 20.2 & 100.00 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Ablation Study on 30-Seed Synthetic Benchmark (Mean over 30 Trials).}
+\label{tab:hdps_ablation}
+\begin{tabular}{lrrrr}
+\hline
+Variant & $\tau$ vs Full & Flood@20 (\%) & Flood Rank & Wait Disp. (h) \\
+\hline
+Full HDPS & 1.0000 & 0.00 & 92.94 & 0.82 \\
+−Discount & 0.9126 & 2.17 & 78.73 & 0.96 \\
+−Propensity & 0.9798 & 0.00 & 93.39 & 0.81 \\
+−Confidence & 0.9978 & 0.00 & 93.00 & 0.82 \\
+−SLA Aging & 0.6605 & 0.00 & 101.87 & 0.93 \\
+\hline
+\end{tabular}
+\end{table}

@@ -16,7 +16,9 @@ import { AuditLog } from "../models/AuditLog.js";
 import { buildBaselineComparisonXlsx } from "../utils/xlsxExport.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const OUT_DIR = path.resolve(__dirname, "../../research_outputs");
+const OUT_DIR = process.env.RESEARCH_OUT_DIR
+  ? path.resolve(process.env.RESEARCH_OUT_DIR)
+  : path.resolve(__dirname, "../../research_outputs");
 const FIXED_AS_OF = process.env.RESEARCH_AS_OF || new Date().toISOString();
 
 const csvEsc = (v) => {

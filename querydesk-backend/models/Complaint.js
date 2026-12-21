@@ -92,6 +92,7 @@ const complaintSchema = new Schema(
     scopeImpact: { type: Number, default: 0.25, min: 0, max: 1 },
     hdps: { type: hdpsSnapshotSchema, default: () => ({}) },
     scoreOverride: { type: scoreOverrideSchema, default: () => ({ active: false }) },
+    migrationMeta: { type: Schema.Types.Mixed, default: null },
     user: { type: Number, ref: "User", required: true, index: true },
     assignedTo: { type: Number, ref: "User", default: null, index: true },
     attachments: [attachmentSchema],

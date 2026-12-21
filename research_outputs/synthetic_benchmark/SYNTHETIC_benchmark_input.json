@@ -1,0 +1,834 @@
+{
+  "metadata": {
+    "data_origin": "SYNTHETIC_CONTROLLED_SIMULATION",
+    "warning": "Controlled synthetic benchmark ONLY. Tests HDPS mechanisms (H2/H3/ablation/safety/cold-start). NOT real-world campus evidence.",
+    "generator_script": "querydesk-backend/scripts/generate-synthetic-benchmark.js",
+    "deterministic": true,
+    "as_of": "2026-12-21T12:00:00.000Z",
+    "historical_verified_groups": {
+      "Hostel Block A": {
+        "mG": 12,
+        "totalReports": 72,
+        "yG": 6
+      },
+      "Mess Hall": {
+        "mG": 8,
+        "totalReports": 16,
+        "yG": 2
+      },
+      "Lab Complex": {
+        "mG": 6,
+        "totalReports": 7,
+        "yG": 1.1667
+      },
+      "Hostel Block C": {
+        "mG": 5,
+        "totalReports": 6,
+        "yG": 1.2
+      }
+    },
+    "total_verified_problems": 31,
+    "total_verified_reports": 101,
+    "campus_mean_y_bar": 3.2581,
+    "scenarios": [
+      {
+        "cluster_id": 1,
+        "lead_complaint_id": 101,
+        "scenario": "S1_coordinated_flood_high_propensity",
+        "group": "Hostel Block A",
+        "priority": "Low",
+        "safety_flagged": false,
+        "n_reports": 12,
+        "n_distinct_users": 3
+      },
+      {
+        "cluster_id": 2,
+        "lead_complaint_id": 201,
+        "scenario": "S2_independent_witnesses_low_propensity",
+        "group": "Hostel Block C",
+        "priority": "High",
+        "safety_flagged": false,
+        "n_reports": 6,
+        "n_distinct_users": 6
+      },
+      {
+        "cluster_id": 3,
+        "lead_complaint_id": 301,
+        "scenario": "S3_correlated_reports_normal_propensity",
+        "group": "Mess Hall",
+        "priority": "Medium",
+        "safety_flagged": false,
+        "n_reports": 5,
+        "n_distinct_users": 5
+      },
+      {
+        "cluster_id": 4,
+        "lead_complaint_id": 401,
+        "scenario": "S4_cold_start_approaching_sla",
+        "group": "Library",
+        "priority": "Medium",
+        "safety_flagged": false,
+        "n_reports": 4,
+        "n_distinct_users": 4
+      },
+      {
+        "cluster_id": 5,
+        "lead_complaint_id": 501,
+        "scenario": "S5_low_propensity_sla_breached",
+        "group": "Lab Complex",
+        "priority": "High",
+        "safety_flagged": false,
+        "n_reports": 3,
+        "n_distinct_users": 3
+      },
+      {
+        "cluster_id": 6,
+        "lead_complaint_id": 601,
+        "scenario": "S6_safety_override_low_confidence",
+        "group": "Campus Grounds",
+        "priority": "Critical",
+        "safety_flagged": true,
+        "n_reports": 1,
+        "n_distinct_users": 1
+      },
+      {
+        "cluster_id": 7,
+        "lead_complaint_id": 701,
+        "scenario": "S7_high_propensity_single_low_fresh",
+        "group": "Hostel Block A",
+        "priority": "Low",
+        "safety_flagged": false,
+        "n_reports": 1,
+        "n_distinct_users": 1
+      },
+      {
+        "cluster_id": 8,
+        "lead_complaint_id": 801,
+        "scenario": "S8_single_sla_breached_medium",
+        "group": "Mess Hall",
+        "priority": "Medium",
+        "safety_flagged": false,
+        "n_reports": 1,
+        "n_distinct_users": 1
+      },
+      {
+        "cluster_id": 9,
+        "lead_complaint_id": 901,
+        "scenario": "S9_fresh_genuine_medium_boundary_probe",
+        "group": "Lab Complex",
+        "priority": "Medium",
+        "safety_flagged": false,
+        "n_reports": 2,
+        "n_distinct_users": 2
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "cluster": {
+        "_id": 1,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S1_coordinated_flood_high_propensity",
+      "lead": {
+        "_id": 101,
+        "user": 901,
+        "title": "Hostel WiFi is slightly slow tonight",
+        "description": "Hostel block A internet speed feels slow right now please fix immediately",
+        "category": "Infrastructure",
+        "priority": "Low",
+        "status": "Open",
+        "group": "Hostel Block A",
+        "clusterId": 1,
+        "safetyFlagged": false,
+        "scopeImpact": 0.2,
+        "createdAt": "2026-12-20T06:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 101,
+          "user": 901,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:00:00.000Z"
+        },
+        {
+          "_id": 102,
+          "user": 902,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:02:24.000Z"
+        },
+        {
+          "_id": 103,
+          "user": 903,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:04:48.000Z"
+        },
+        {
+          "_id": 104,
+          "user": 901,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:07:12.000Z"
+        },
+        {
+          "_id": 105,
+          "user": 902,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:09:36.000Z"
+        },
+        {
+          "_id": 106,
+          "user": 903,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:12:00.000Z"
+        },
+        {
+          "_id": 107,
+          "user": 901,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:14:24.000Z"
+        },
+        {
+          "_id": 108,
+          "user": 902,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:16:48.000Z"
+        },
+        {
+          "_id": 109,
+          "user": 903,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:19:12.000Z"
+        },
+        {
+          "_id": 110,
+          "user": 901,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:21:36.000Z"
+        },
+        {
+          "_id": 111,
+          "user": 902,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:24:00.000Z"
+        },
+        {
+          "_id": 112,
+          "user": 903,
+          "title": "Hostel WiFi is slightly slow tonight",
+          "description": "Hostel block A internet speed feels slow right now please fix immediately",
+          "category": "Infrastructure",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 1,
+          "safetyFlagged": false,
+          "scopeImpact": 0.2,
+          "createdAt": "2026-12-20T06:26:24.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 2,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S2_independent_witnesses_low_propensity",
+      "lead": {
+        "_id": 201,
+        "user": 911,
+        "title": "Drinking fountain stopped working",
+        "description": "ground floor dispenser gives zero flow since morning",
+        "category": "Hostel",
+        "priority": "High",
+        "status": "Open",
+        "group": "Hostel Block C",
+        "clusterId": 2,
+        "safetyFlagged": false,
+        "scopeImpact": 0.45,
+        "createdAt": "2026-12-19T20:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 201,
+          "user": 911,
+          "title": "Drinking fountain stopped working",
+          "description": "ground floor dispenser gives zero flow since morning",
+          "category": "Hostel",
+          "priority": "High",
+          "status": "Open",
+          "group": "Hostel Block C",
+          "clusterId": 2,
+          "safetyFlagged": false,
+          "scopeImpact": 0.45,
+          "createdAt": "2026-12-19T20:00:00.000Z"
+        },
+        {
+          "_id": 202,
+          "user": 912,
+          "title": "Empty storage tank upstairs",
+          "description": "taps dry across second wing washrooms today",
+          "category": "Hostel",
+          "priority": "High",
+          "status": "Open",
+          "group": "Hostel Block C",
+          "clusterId": 2,
+          "safetyFlagged": false,
+          "scopeImpact": 0.45,
+          "createdAt": "2026-12-20T04:00:00.000Z"
+        },
+        {
+          "_id": 203,
+          "user": 913,
+          "title": "Pump tripped after midnight",
+          "description": "motor breaker keeps shutting off automatically",
+          "category": "Hostel",
+          "priority": "High",
+          "status": "Open",
+          "group": "Hostel Block C",
+          "clusterId": 2,
+          "safetyFlagged": false,
+          "scopeImpact": 0.45,
+          "createdAt": "2026-12-20T12:00:00.000Z"
+        },
+        {
+          "_id": 204,
+          "user": 914,
+          "title": "No bathing supply available",
+          "description": "residents struggling before classes begin",
+          "category": "Hostel",
+          "priority": "High",
+          "status": "Open",
+          "group": "Hostel Block C",
+          "clusterId": 2,
+          "safetyFlagged": false,
+          "scopeImpact": 0.45,
+          "createdAt": "2026-12-20T20:00:00.000Z"
+        },
+        {
+          "_id": 205,
+          "user": 915,
+          "title": "Pipeline pressure completely gone",
+          "description": "plumber inspection required immediately upstairs",
+          "category": "Hostel",
+          "priority": "High",
+          "status": "Open",
+          "group": "Hostel Block C",
+          "clusterId": 2,
+          "safetyFlagged": false,
+          "scopeImpact": 0.45,
+          "createdAt": "2026-12-21T02:00:00.000Z"
+        },
+        {
+          "_id": 206,
+          "user": 916,
+          "title": "Utility valve leaking heavily",
+          "description": "basement junction flooding concrete staircase",
+          "category": "Hostel",
+          "priority": "High",
+          "status": "Open",
+          "group": "Hostel Block C",
+          "clusterId": 2,
+          "safetyFlagged": false,
+          "scopeImpact": 0.45,
+          "createdAt": "2026-12-21T08:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 3,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S3_correlated_reports_normal_propensity",
+      "lead": {
+        "_id": 301,
+        "user": 921,
+        "title": "Dinner rice undercooked in mess",
+        "description": "dining hall served undercooked food tonight hygiene concern",
+        "category": "Mess",
+        "priority": "Medium",
+        "status": "Open",
+        "group": "Mess Hall",
+        "clusterId": 3,
+        "safetyFlagged": false,
+        "scopeImpact": 0.35,
+        "createdAt": "2026-12-20T22:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 301,
+          "user": 921,
+          "title": "Dinner rice undercooked in mess",
+          "description": "dining hall served undercooked food tonight hygiene concern",
+          "category": "Mess",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Mess Hall",
+          "clusterId": 3,
+          "safetyFlagged": false,
+          "scopeImpact": 0.35,
+          "createdAt": "2026-12-20T22:00:00.000Z"
+        },
+        {
+          "_id": 302,
+          "user": 922,
+          "title": "Undercooked dinner quality in mess",
+          "description": "rice served tonight was undercooked bad meal quality",
+          "category": "Mess",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Mess Hall",
+          "clusterId": 3,
+          "safetyFlagged": false,
+          "scopeImpact": 0.35,
+          "createdAt": "2026-12-21T01:00:00.000Z"
+        },
+        {
+          "_id": 303,
+          "user": 923,
+          "title": "Mess hygiene poor during dinner",
+          "description": "plates greasy and undercooked food in serving area",
+          "category": "Mess",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Mess Hall",
+          "clusterId": 3,
+          "safetyFlagged": false,
+          "scopeImpact": 0.35,
+          "createdAt": "2026-12-21T04:00:00.000Z"
+        },
+        {
+          "_id": 304,
+          "user": 924,
+          "title": "Cold undercooked dinner mess hall",
+          "description": "mess food quality dropped again tonight",
+          "category": "Mess",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Mess Hall",
+          "clusterId": 3,
+          "safetyFlagged": false,
+          "scopeImpact": 0.35,
+          "createdAt": "2026-12-21T07:00:00.000Z"
+        },
+        {
+          "_id": 305,
+          "user": 925,
+          "title": "Stale dinner served at canteen",
+          "description": "serving counter needs cleaning urgently",
+          "category": "Mess",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Mess Hall",
+          "clusterId": 3,
+          "safetyFlagged": false,
+          "scopeImpact": 0.35,
+          "createdAt": "2026-12-21T10:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 4,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S4_cold_start_approaching_sla",
+      "lead": {
+        "_id": 401,
+        "user": 931,
+        "title": "Air conditioning failed reading zone",
+        "description": "humid heat making study impossible upstairs",
+        "category": "Infrastructure",
+        "priority": "Medium",
+        "status": "Open",
+        "group": "Library",
+        "clusterId": 4,
+        "safetyFlagged": false,
+        "scopeImpact": 0.4,
+        "createdAt": "2026-12-18T19:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 401,
+          "user": 931,
+          "title": "Air conditioning failed reading zone",
+          "description": "humid heat making study impossible upstairs",
+          "category": "Infrastructure",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Library",
+          "clusterId": 4,
+          "safetyFlagged": false,
+          "scopeImpact": 0.4,
+          "createdAt": "2026-12-18T19:00:00.000Z"
+        },
+        {
+          "_id": 402,
+          "user": 932,
+          "title": "Ceiling vents silent second floor",
+          "description": "ventilation stopped working all afternoon",
+          "category": "Infrastructure",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Library",
+          "clusterId": 4,
+          "safetyFlagged": false,
+          "scopeImpact": 0.4,
+          "createdAt": "2026-12-19T08:00:00.000Z"
+        },
+        {
+          "_id": 403,
+          "user": 933,
+          "title": "Thermostat stuck hot central desk",
+          "description": "no cool airflow near reference stacks",
+          "category": "Infrastructure",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Library",
+          "clusterId": 4,
+          "safetyFlagged": false,
+          "scopeImpact": 0.4,
+          "createdAt": "2026-12-19T22:00:00.000Z"
+        },
+        {
+          "_id": 404,
+          "user": 934,
+          "title": "Windows jammed without cooling",
+          "description": "students leaving hall due suffocating temperature",
+          "category": "Infrastructure",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Library",
+          "clusterId": 4,
+          "safetyFlagged": false,
+          "scopeImpact": 0.4,
+          "createdAt": "2026-12-20T16:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 5,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S5_low_propensity_sla_breached",
+      "lead": {
+        "_id": 501,
+        "user": 941,
+        "title": "Compiler server unreachable during exam",
+        "description": "workstations cannot authenticate practical portal",
+        "category": "Lab",
+        "priority": "High",
+        "status": "Open",
+        "group": "Lab Complex",
+        "clusterId": 5,
+        "safetyFlagged": false,
+        "scopeImpact": 0.4,
+        "createdAt": "2026-12-20T00:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 501,
+          "user": 941,
+          "title": "Compiler server unreachable during exam",
+          "description": "workstations cannot authenticate practical portal",
+          "category": "Lab",
+          "priority": "High",
+          "status": "Open",
+          "group": "Lab Complex",
+          "clusterId": 5,
+          "safetyFlagged": false,
+          "scopeImpact": 0.4,
+          "createdAt": "2026-12-20T00:00:00.000Z"
+        },
+        {
+          "_id": 502,
+          "user": 942,
+          "title": "Network switch blinking red rack",
+          "description": "ethernet drops every minute inside lab",
+          "category": "Lab",
+          "priority": "High",
+          "status": "Open",
+          "group": "Lab Complex",
+          "clusterId": 5,
+          "safetyFlagged": false,
+          "scopeImpact": 0.4,
+          "createdAt": "2026-12-20T08:00:00.000Z"
+        },
+        {
+          "_id": 503,
+          "user": 943,
+          "title": "Evaluation software crashing constantly",
+          "description": "submissions timing out before deadline",
+          "category": "Lab",
+          "priority": "High",
+          "status": "Open",
+          "group": "Lab Complex",
+          "clusterId": 5,
+          "safetyFlagged": false,
+          "scopeImpact": 0.4,
+          "createdAt": "2026-12-20T18:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 6,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S6_safety_override_low_confidence",
+      "lead": {
+        "_id": 601,
+        "user": 951,
+        "title": "Exposed live cable near gate",
+        "description": "electric spark shock hazard unsafe for pedestrians",
+        "category": "Infrastructure",
+        "priority": "Critical",
+        "status": "Open",
+        "group": "Campus Grounds",
+        "clusterId": 6,
+        "safetyFlagged": true,
+        "scopeImpact": 0.35,
+        "createdAt": "2026-12-21T11:30:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 601,
+          "user": 951,
+          "title": "Exposed live cable near gate",
+          "description": "electric spark shock hazard unsafe for pedestrians",
+          "category": "Infrastructure",
+          "priority": "Critical",
+          "status": "Open",
+          "group": "Campus Grounds",
+          "clusterId": 6,
+          "safetyFlagged": true,
+          "scopeImpact": 0.35,
+          "createdAt": "2026-12-21T11:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 7,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S7_high_propensity_single_low_fresh",
+      "lead": {
+        "_id": 701,
+        "user": 961,
+        "title": "Curtain rod loose in room 108",
+        "description": "minor bracket adjustment request when free",
+        "category": "Hostel",
+        "priority": "Low",
+        "status": "Open",
+        "group": "Hostel Block A",
+        "clusterId": 7,
+        "safetyFlagged": false,
+        "scopeImpact": 0.15,
+        "createdAt": "2026-12-21T06:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 701,
+          "user": 961,
+          "title": "Curtain rod loose in room 108",
+          "description": "minor bracket adjustment request when free",
+          "category": "Hostel",
+          "priority": "Low",
+          "status": "Open",
+          "group": "Hostel Block A",
+          "clusterId": 7,
+          "safetyFlagged": false,
+          "scopeImpact": 0.15,
+          "createdAt": "2026-12-21T06:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 8,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S8_single_sla_breached_medium",
+      "lead": {
+        "_id": 801,
+        "user": 971,
+        "title": "Broken bench in dining corner",
+        "description": "wooden seating wobble needs carpentry weld",
+        "category": "Mess",
+        "priority": "Medium",
+        "status": "Open",
+        "group": "Mess Hall",
+        "clusterId": 8,
+        "safetyFlagged": false,
+        "scopeImpact": 0.25,
+        "createdAt": "2026-12-17T00:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 801,
+          "user": 971,
+          "title": "Broken bench in dining corner",
+          "description": "wooden seating wobble needs carpentry weld",
+          "category": "Mess",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Mess Hall",
+          "clusterId": 8,
+          "safetyFlagged": false,
+          "scopeImpact": 0.25,
+          "createdAt": "2026-12-17T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "cluster": {
+        "_id": 9,
+        "status": "pending",
+        "verified": false
+      },
+      "scenario": "S9_fresh_genuine_medium_boundary_probe",
+      "lead": {
+        "_id": 901,
+        "user": 981,
+        "title": "Oscilloscope calibration drifting",
+        "description": "measurement offset affects afternoon lab batch",
+        "category": "Lab",
+        "priority": "Medium",
+        "status": "Open",
+        "group": "Lab Complex",
+        "clusterId": 9,
+        "safetyFlagged": false,
+        "scopeImpact": 0.3,
+        "createdAt": "2026-12-21T11:00:00.000Z"
+      },
+      "reports": [
+        {
+          "_id": 901,
+          "user": 981,
+          "title": "Oscilloscope calibration drifting",
+          "description": "measurement offset affects afternoon lab batch",
+          "category": "Lab",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Lab Complex",
+          "clusterId": 9,
+          "safetyFlagged": false,
+          "scopeImpact": 0.3,
+          "createdAt": "2026-12-21T11:00:00.000Z"
+        },
+        {
+          "_id": 902,
+          "user": 982,
+          "title": "Voltage probe reading noisy",
+          "description": "channel two trace flickers during testing",
+          "category": "Lab",
+          "priority": "Medium",
+          "status": "Open",
+          "group": "Lab Complex",
+          "clusterId": 9,
+          "safetyFlagged": false,
+          "scopeImpact": 0.3,
+          "createdAt": "2026-12-21T11:30:00.000Z"
+        }
+      ]
+    }
+  ]
+}

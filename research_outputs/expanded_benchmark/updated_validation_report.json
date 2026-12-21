@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-21T15:11:54.759Z",
+  "precision_policy": {
+    "internal_computation": "IEEE-754 double precision (no intermediate rounding)",
+    "storage_and_export_decimals": 6,
+    "validation_tolerance": 0.00001,
+    "s2_rounding_drift_resolved": true
+  },
+  "group_detection_fix": {
+    "qd_1004_before": "Campus Grounds",
+    "qd_1004_after": "Transport",
+    "rule_order": "specific buildings -> transport/academic services -> generic campus/outdoor -> category fallback"
+  },
+  "live_migrated_mongodb": {
+    "data_origin": "LIVE_QUERYDESK_MONGODB_POST_MIGRATION",
+    "as_of": "2026-12-21T15:07:50.607Z",
+    "reproducibility_hash": "752a33eb5c9f39dffbf6b75ef82d9e7989d5bd3061ada56706eb77d7c0bd034a",
+    "summary": {
+      "complaints_checked": 13,
+      "total_checks": 169,
+      "passed": 156,
+      "warnings": 13,
+      "failed": 0,
+      "complaints_with_failures": 0,
+      "complaints_with_warnings": 13
+    },
+    "source_database": {
+      "mongo_uri_masked": "mongodb://127.0.0.1:27017/querydesk",
+      "collections_present": [
+        "bookings",
+        "counters",
+        "auditlogs",
+        "users",
+        "resources",
+        "duplicateclusters",
+        "complaints"
+      ],
+      "complaints_total": 13,
+      "open_complaints": 7,
+      "duplicate_clusters_total": 13,
+      "verified_duplicate_clusters": 0,
+      "audit_logs_total": 26,
+      "legacy_missing_fields": {
+        "group": 0,
+        "clusterId": 0,
+        "safetyFlagged": 0,
+        "scopeImpact": 0,
+        "hdpsSnapshot": 0
+      }
+    }
+  },
+  "expanded_synthetic_benchmark_trial_1001": {
+    "data_origin": "SYNTHETIC_CONTROLLED_SIMULATION",
+    "summary": {
+      "complaints_checked": 120,
+      "total_checks": 1560,
+      "passed": 1542,
+      "warnings": 18,
+      "failed": 0,
+      "complaints_with_failures": 0,
+      "complaints_with_warnings": 18
+    }
+  }
+}

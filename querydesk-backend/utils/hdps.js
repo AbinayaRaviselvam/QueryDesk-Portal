@@ -1,7 +1,7 @@
 import { HDPS_CONFIG, SLA_HOURS, hoursBetween } from "./constants.js";
 import { similarity } from "./nlp.js";
 
-const round = (x, d = 4) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
+const round = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
 
 /**
  * Section 3.2: Coordination-robust effective reporters.
@@ -37,9 +37,9 @@ export function computeCopyScores(reports = [], tauHours = HDPS_CONFIG.TAU_HOURS
       copyScores.push({
         a: ra._id ?? ra.id ?? a,
         b: rb._id ?? rb.id ?? b,
-        sim: round(sim, 4),
-        timeDiffHours: round(timeDiffHours, 2),
-        score: round(score, 4),
+        sim: round(sim, 6),
+        timeDiffHours: round(timeDiffHours, 6),
+        score: round(score, 6),
       });
     }
   }
@@ -49,8 +49,8 @@ export function computeCopyScores(reports = [], tauHours = HDPS_CONFIG.TAU_HOURS
 
   return {
     copyScores,
-    meanRho: round(meanRho, 4),
-    nEff: round(nEff, 4),
+    meanRho: round(meanRho, 6),
+    nEff: round(nEff, 6),
     n,
   };
 }
@@ -75,9 +75,9 @@ export function computePropensity(group, stats = {}, priorK = HDPS_CONFIG.PRIOR_
   return {
     group: group || "General",
     mG,
-    yG: yG !== null ? round(yG, 4) : null,
-    yBar: round(yBar, 4),
-    bG: round(Math.max(1e-6, bG), 4),
+    yG: yG !== null ? round(yG, 6) : null,
+    yBar: round(yBar, 6),
+    bG: round(Math.max(1e-6, bG), 6),
     priorK: k,
     coldStart: mG === 0,
   };
@@ -123,11 +123,11 @@ export function computeCalibratedImpact({
   }
 
   return {
-    nCal: round(nCal, 4),
-    iCrowd: round(iCrowd, 4),
-    iScope: round(safeScope, 4),
-    evidenceConfidence: round(c, 4),
-    impactScore: round(impactScore, 4),
+    nCal: round(nCal, 6),
+    iCrowd: round(iCrowd, 6),
+    iScope: round(safeScope, 6),
+    evidenceConfidence: round(c, 6),
+    impactScore: round(impactScore, 6),
     needsReview,
     reviewReason,
   };
@@ -191,16 +191,16 @@ export function computeAgedScore({
 
   return {
     ahpWeights: { ...weights },
-    severityScore: round(severity, 4),
-    urgencyScore: round(urgency, 4),
-    impactContribution: round(impactContribution, 4),
-    baseScore: round(baseScore, 4),
+    severityScore: round(severity, 6),
+    urgencyScore: round(urgency, 6),
+    impactContribution: round(impactContribution, 6),
+    baseScore: round(baseScore, 6),
     priorityLevel,
     slaHours,
-    elapsedHours: round(elapsedHours, 2),
+    elapsedHours: round(elapsedHours, 6),
     agingLambda: config.AGING_LAMBDA,
-    agingTerm: round(agingTerm, 4),
-    agedScore: round(agedScore, 4),
+    agingTerm: round(agingTerm, 6),
+    agedScore: round(agedScore, 6),
   };
 }
 

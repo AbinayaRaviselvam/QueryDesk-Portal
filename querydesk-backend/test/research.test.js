@@ -236,5 +236,25 @@ await check("Rank correlation helpers (Kendall's tau & Spearman's rho)", async (
   assert.equal(computeSpearmanRho(a, rev), -1);
 });
 
+await check("Precision policy: S2 rounding drift eliminated at 6 decimals (tol=1e-5)", async () => {
+  const t0 = new Date("2026-12-21T12:00:00.000Z");
+  const h = 3600000;
+  const reports = [
+    { _id: 201, user: 911, title: "Drinking fountain stopped working", description: "ground floor dispenser gives zero flow since morning", group: "Hostel Block C", priority: "High", status: "Open", category: "Hostel", safetyFlagged: false, scopeImpact: 0.45, clusterId: 2, createdAt: new Date(t0.getTime() - 40 * h) },
+    { _id: 202, user: 912, title: "Empty storage tank upstairs", description: "taps dry across second wing washrooms today", group: "Hostel Block C", priority: "High", status: "Open", category: "Hostel", safetyFlagged: false, scopeImpact: 0.45, clusterId: 2, createdAt: new Date(t0.getTime() - 32 * h) },
+    { _id: 203, user: 913, title: "Pump tripped after midnight", description: "motor breaker keeps shutting off automatically", group: "Hostel Block C", priority: "High", status: "Open", category: "Hostel", safetyFlagged: false, scopeImpact: 0.45, clusterId: 2, createdAt: new Date(t0.getTime() - 24 * h) },
+    { _id: 204, user: 914, title: "No bathing supply available", description: "residents struggling before classes begin", group: "Hostel Block C", priority: "High", status: "Open", category: "Hostel", safetyFlagged: false, scopeImpact: 0.45, clusterId: 2, createdAt: new Date(t0.getTime() - 16 * h) },
+    { _id: 205, user: 915, title: "Pipeline pressure completely gone", description: "plumber inspection required immediately upstairs", group: "Hostel Block C", priority: "High", status: "Open", category: "Hostel", safetyFlagged: false, scopeImpact: 0.45, clusterId: 2, createdAt: new Date(t0.getTime() - 10 * h) },
+    { _id: 206, user: 916, title: "Utility valve leaking heavily", description: "basement junction flooding concrete staircase", group: "Hostel Block C", priority: "High", status: "Open", category: "Hostel", safetyFlagged: false, scopeImpact: 0.45, clusterId: 2, createdAt: new Date(t0.getTime() - 4 * h) },
+  ];
+  const stats = { totalVerifiedProblems: 31, totalVerifiedReports: 101, yBar: 101 / 31, priorK: 5, byGroup: { "Hostel Block C": { mG: 5, totalReports: 6, yG: 1.2 } } };
+  const trace = buildComplaintTrace({ complaint: reports[0], reports, groupStats: stats, cluster: { _id: 2, status: "pending", verified: false }, asOf: t0, config: HDPS_CONFIG });
+  const val = validateComplaintTrace(trace, HDPS_CONFIG, { tolerance: 1e-5 });
+  assert.equal(val.failed, 0, `Unexpected validation failures: ${JSON.stringify(val.checks.filter((c) => c.status === "fail"))}`);
+  const effCheck = val.checks.find((c) => c.id === "formula_effective_reporters");
+  assert.equal(effCheck.status, "pass");
+  assert.ok(effCheck.delta <= 1e-5, `Expected delta <= 1e-5, got ${effCheck.delta}`);
+});
+
 server.close();
 mongoose.disconnect();

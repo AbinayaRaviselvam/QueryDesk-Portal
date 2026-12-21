@@ -180,5 +180,19 @@ await check("Privacy: serializer strips cluster/HDPS/copy scores from regular us
   assert.equal(asStaff.hdps.copy_scores.length, 1);
 });
 
+await check("detectGroup regression tests (QD-1004 & ambiguous precedence)", async () => {
+  const { detectGroup } = await import("../utils/nlp.js");
+  // QD-1004 exact text: "campus" must NOT override "bus"/"route"
+  assert.equal(detectGroup("Bus route 12 consistently late Route 12 reaches campus about 20 minutes late every day this week.", "Transport"), "Transport");
+  assert.equal(detectGroup("College bus delayed near Gate 2 on main road", "Transport"), "Transport");
+  assert.equal(detectGroup("Streetlight not working near Gate 2, road is dark", "Infrastructure"), "Campus Grounds");
+  assert.equal(detectGroup("Wi-Fi outage in central library", "Infrastructure"), "Library");
+  assert.equal(detectGroup("Water supply failure in Hostel Block C", "Hostel"), "Hostel Block C");
+  assert.equal(detectGroup("Exam timetable clash on Wednesday in campus portal", "Academic"), "Academic Block");
+  assert.equal(detectGroup("Electric shock hazard in mess kitchen", "Mess"), "Mess Hall");
+  assert.equal(detectGroup("Projector broken in Lab 3", "Lab"), "Lab Complex");
+  assert.equal(detectGroup("Seminar hall projector issue in Main Block", "Infrastructure"), "Main Block");
+});
+
 server.close();
 mongoose.disconnect();

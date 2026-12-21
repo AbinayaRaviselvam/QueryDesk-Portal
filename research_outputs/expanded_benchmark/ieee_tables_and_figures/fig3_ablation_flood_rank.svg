@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="760" height="390" fill="#ffffff"/>
+  <text x="74" y="28" font-size="15" font-weight="700" fill="#0b2036">Fig. 3: Ablation — Mean Rank of Coordinated Floods (Synthetic, 30 Seeds)</text>
+  <text x="74" y="46" font-size="11" fill="#5d6a80">Average queue position out of 120 arrivals. Higher rank number means better suppression.</text>
+  <line x1="74" y1="298.0" x2="734" y2="298.0" stroke="#e3e8f0" stroke-width="1"/>
+  <text x="64" y="302.0" text-anchor="end" font-size="11" fill="#4a5568">0</text>
+  <line x1="74" y1="250.8" x2="734" y2="250.8" stroke="#e3e8f0" stroke-width="1"/>
+  <text x="64" y="254.8" text-anchor="end" font-size="11" fill="#4a5568">22</text>
+  <line x1="74" y1="203.6" x2="734" y2="203.6" stroke="#e3e8f0" stroke-width="1"/>
+  <text x="64" y="207.6" text-anchor="end" font-size="11" fill="#4a5568">44</text>
+  <line x1="74" y1="156.4" x2="734" y2="156.4" stroke="#e3e8f0" stroke-width="1"/>
+  <text x="64" y="160.4" text-anchor="end" font-size="11" fill="#4a5568">66</text>
+  <line x1="74" y1="109.2" x2="734" y2="109.2" stroke="#e3e8f0" stroke-width="1"/>
+  <text x="64" y="113.2" text-anchor="end" font-size="11" fill="#4a5568">88</text>
+  <line x1="74" y1="62.0" x2="734" y2="62.0" stroke="#e3e8f0" stroke-width="1"/>
+  <text x="64" y="66.0" text-anchor="end" font-size="11" fill="#4a5568">110</text>
+  <line x1="74" y1="62" x2="74" y2="298" stroke="#6b778c" stroke-width="1.2"/>
+  <line x1="74" y1="298" x2="734" y2="298" stroke="#6b778c" stroke-width="1.2"/>
+  <text x="18" y="180.0" transform="rotate(-90 18 180.0)" text-anchor="middle" font-size="12" fill="#2b3a52">Mean Flood Rank (out of 120)</text>
+  <rect x="95.1" y="98.6" width="89.8" height="199.4" rx="3" fill="#1f8a4c"/><text x="140.0" y="91.6" text-anchor="middle" font-size="11" font-weight="600" fill="#15233a">92.9</text><text x="140.0" y="316" text-anchor="middle" font-size="11" fill="#2b3a52">Full HDPS</text>
+  <rect x="227.1" y="129.1" width="89.8" height="168.9" rx="3" fill="#5b3fb3"/><text x="272.0" y="122.1" text-anchor="middle" font-size="11" font-weight="600" fill="#15233a">78.7</text><text x="272.0" y="316" text-anchor="middle" font-size="11" fill="#2b3a52">−Discount</text>
+  <rect x="359.1" y="97.6" width="89.8" height="200.4" rx="3" fill="#5b3fb3"/><text x="404.0" y="90.6" text-anchor="middle" font-size="11" font-weight="600" fill="#15233a">93.4</text><text x="404.0" y="316" text-anchor="middle" font-size="11" fill="#2b3a52">−Propensity</text>
+  <rect x="491.1" y="98.5" width="89.8" height="199.5" rx="3" fill="#5b3fb3"/><text x="536.0" y="91.5" text-anchor="middle" font-size="11" font-weight="600" fill="#15233a">93.0</text><text x="536.0" y="316" text-anchor="middle" font-size="11" fill="#2b3a52">−Confidence</text>
+  <rect x="623.1" y="79.4" width="89.8" height="218.6" rx="3" fill="#5b3fb3"/><text x="668.0" y="74.0" text-anchor="middle" font-size="11" font-weight="600" fill="#15233a">101.9</text><text x="668.0" y="316" text-anchor="middle" font-size="11" fill="#2b3a52">−SLA Aging</text>
+</svg>

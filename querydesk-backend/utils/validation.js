@@ -9,7 +9,7 @@ import {
   scoreComplaintInCluster,
 } from "./hdps.js";
 
-const r = (x, d = 4) => (Number.isFinite(x) ? Number(x.toFixed(d)) : null);
+const r = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : null);
 const PRIORITY_RANK_ORDER = { Critical: 4, High: 3, Medium: 2, Low: 1 };
 
 /**
@@ -255,9 +255,9 @@ export function buildComplaintTrace({
       sim: cs.sim,
       time_diff_hours: cs.timeDiffHours,
       tau_hours: config.TAU_HOURS,
-      decay: r(decay, 4),
+      decay: r(decay, 6),
       score: cs.score,
-      substituted: `${cs.sim.toFixed(4)} × e^(−${cs.timeDiffHours.toFixed(2)} / ${config.TAU_HOURS}) = ${cs.score.toFixed(4)}`,
+      substituted: `${cs.sim.toFixed(6)} × e^(−${cs.timeDiffHours.toFixed(6)} / ${config.TAU_HOURS}) = ${cs.score.toFixed(6)}`,
     };
   });
 
@@ -408,7 +408,7 @@ export function buildComplaintTrace({
         { name: "i (impact)", value: calOut.impactScore, provenance: "derived" },
       ],
       substituted: `(${config.AHP_WEIGHTS.severity} × ${ageOut.severityScore.toFixed(2)}) + (${config.AHP_WEIGHTS.urgency} × ${ageOut.urgencyScore.toFixed(2)}) + (${config.AHP_WEIGHTS.impact} × ${calOut.impactScore.toFixed(4)}) = ${(config.AHP_WEIGHTS.severity * ageOut.severityScore).toFixed(4)} + ${(config.AHP_WEIGHTS.urgency * ageOut.urgencyScore).toFixed(4)} + ${ageOut.impactContribution.toFixed(4)} = ${rawBaseScore.toFixed(4)}`,
-      output: { name: "B_raw", value: r(rawBaseScore, 4), provenance: "derived" },
+      output: { name: "B_raw", value: r(rawBaseScore, 6), provenance: "derived" },
       note: `Weighted contributions: severity=${(config.AHP_WEIGHTS.severity * ageOut.severityScore).toFixed(4)}, urgency=${(config.AHP_WEIGHTS.urgency * ageOut.urgencyScore).toFixed(4)}, impact=${ageOut.impactContribution.toFixed(4)}.`,
     },
     {
@@ -418,7 +418,7 @@ export function buildComplaintTrace({
       formula: "if safetyFlagged: B = max(B_raw, SAFETY_SCORE_FLOOR), L = Critical",
       inputs: [
         { name: "safety_flagged", value: safetyFlagged, provenance: "actual" },
-        { name: "B_raw", value: r(rawBaseScore, 4), provenance: "derived" },
+        { name: "B_raw", value: r(rawBaseScore, 6), provenance: "derived" },
         { name: "L(B_raw)", value: preSafetyLevel, provenance: "derived" },
         { name: "SAFETY_SCORE_FLOOR", value: config.SAFETY_SCORE_FLOOR, provenance: "actual" },
         { name: "SAFETY_PRIORITY_FLOOR", value: config.SAFETY_PRIORITY_FLOOR, provenance: "actual" },
@@ -426,7 +426,7 @@ export function buildComplaintTrace({
       substituted: safetyFlagged
         ? `max(${rawBaseScore.toFixed(4)}, ${config.SAFETY_SCORE_FLOOR}) = ${safetyAdjustedBaseScore.toFixed(4)}; level → ${config.SAFETY_PRIORITY_FLOOR}`
         : `Safety flag inactive → B stays ${rawBaseScore.toFixed(4)}, level stays ${preSafetyLevel}`,
-      output: { name: "B_safe", value: r(safetyAdjustedBaseScore, 4), provenance: "derived" },
+      output: { name: "B_safe", value: r(safetyAdjustedBaseScore, 6), provenance: "derived" },
       note: safetyTriggeredFloor
         ? "Safety floor raised base score."
         : safetyOverrodeLevel
@@ -514,11 +514,11 @@ export function buildComplaintTrace({
     w_urgency: config.AHP_WEIGHTS.urgency,
     w_impact: config.AHP_WEIGHTS.impact,
     severity_score: ageOut.severityScore,
-    severity_contribution: r(config.AHP_WEIGHTS.severity * ageOut.severityScore, 4),
+    severity_contribution: r(config.AHP_WEIGHTS.severity * ageOut.severityScore, 6),
     urgency_score: ageOut.urgencyScore,
-    urgency_contribution: r(config.AHP_WEIGHTS.urgency * ageOut.urgencyScore, 4),
+    urgency_contribution: r(config.AHP_WEIGHTS.urgency * ageOut.urgencyScore, 6),
     impact_contribution: ageOut.impactContribution,
-    raw_base_score: r(rawBaseScore, 4),
+    raw_base_score: r(rawBaseScore, 6),
     safety_flagged: safetyFlagged,
     safety_floor_triggered: safetyTriggeredFloor,
     safety_overrode_level: safetyOverrodeLevel,
@@ -573,7 +573,7 @@ export function buildComplaintTrace({
  * Verifies formulas, division-by-zero safety, numerical ranges, safety invariants,
  * reproducibility, and missing/unavailable input flags.
  */
-export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance = 1e-3 } = {}) {
+export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance = 1e-5 } = {}) {
   const m = trace.metrics;
   const checks = [];
   const addCheck = (id, label, status, expected, actual, message, delta = null) => {
@@ -659,7 +659,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_effective_reporters",
     "Formula: n_eff = n / [1 + (n−1)ρ̄]",
     close(m.n_eff, expectedNEff) ? "pass" : "fail",
-    r(expectedNEff, 4),
+    r(expectedNEff, 6),
     m.n_eff,
     close(m.n_eff, expectedNEff) ? "Matches formula within tolerance." : "Mismatch against n_eff formula.",
     dNEff
@@ -674,7 +674,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_propensity",
     "Formula: b_g shrinkage",
     close(m.b_g, expectedBG) ? "pass" : "fail",
-    r(expectedBG, 4),
+    r(expectedBG, 6),
     m.b_g,
     close(m.b_g, expectedBG) ? (m.cold_start ? "Cold start uses campus mean ȳ." : "Matches empirical-Bayes shrinkage formula.") : "Mismatch against b_g formula.",
     dBG
@@ -687,7 +687,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_calibrated_count",
     "Formula: n_cal = max(1, n_eff / b_g)",
     close(m.n_cal, expectedNCal) ? "pass" : "fail",
-    r(expectedNCal, 4),
+    r(expectedNCal, 6),
     m.n_cal,
     close(m.n_cal, expectedNCal) ? "Matches calibrated count formula." : "Mismatch against n_cal formula.",
     dNCal
@@ -700,7 +700,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_crowd_impact",
     "Formula: i_crowd = min(1, log₂(n_cal)/log₂(d_max))",
     close(m.i_crowd, expectedICrowd) ? "pass" : "fail",
-    r(expectedICrowd, 4),
+    r(expectedICrowd, 6),
     m.i_crowd,
     close(m.i_crowd, expectedICrowd) ? "Matches log-normalized crowd impact." : "Mismatch against i_crowd formula.",
     dICrowd
@@ -713,7 +713,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_evidence_confidence",
     "Formula: c = n_eff / (n_eff + k_c)",
     close(m.evidence_confidence, expectedC) ? "pass" : "fail",
-    r(expectedC, 4),
+    r(expectedC, 6),
     m.evidence_confidence,
     close(m.evidence_confidence, expectedC) ? "Matches evidence confidence formula." : "Mismatch against c formula.",
     dC
@@ -726,7 +726,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_collective_impact",
     "Formula: i = 1 − (1−i_scope)(1−c·i_crowd)",
     close(m.impact_score, expectedI) ? "pass" : "fail",
-    r(expectedI, 4),
+    r(expectedI, 6),
     m.impact_score,
     close(m.impact_score, expectedI) ? "Matches collective impact formula." : "Mismatch against collective impact formula.",
     dI
@@ -751,7 +751,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_ahp_and_safety",
     "Formula: AHP base score & safety override",
     ahpStatus,
-    m.safety_flagged ? `raw_B=${r(expectedRawB, 4)}, safe_floor>=${config.SAFETY_SCORE_FLOOR}, L=Critical` : `raw_B=${r(expectedRawB, 4)}`,
+    m.safety_flagged ? `raw_B=${r(expectedRawB, 6)}, safe_floor>=${config.SAFETY_SCORE_FLOOR}, L=Critical` : `raw_B=${r(expectedRawB, 6)}`,
     `raw_B=${m.raw_base_score}, B=${m.base_score}, L=${m.priority_level}`,
     m.manual_override_superseded_safety
       ? "Manual override lowered priority on a safety-flagged complaint; audit carefully."
@@ -769,7 +769,7 @@ export function validateComplaintTrace(trace, config = HDPS_CONFIG, { tolerance 
     "formula_sla_aging",
     "Formula: P(t) = B + λ·(t−t₀)/SLA(L)",
     close(m.aged_score, expectedAged) ? "pass" : "fail",
-    r(expectedAged, 4),
+    r(expectedAged, 6),
     m.aged_score,
     close(m.aged_score, expectedAged) ? "Matches SLA-relative aging score." : "Mismatch against P(t) aging formula.",
     dAged

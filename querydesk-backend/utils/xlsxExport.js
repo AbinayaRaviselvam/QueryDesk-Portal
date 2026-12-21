@@ -426,3 +426,18 @@ export function buildBaselineComparisonXlsx(dataset) {
     { name: "Metadata", xml: buildWorksheetXml(["key", "value"], metaRows) },
   ]);
 }
+
+/**
+ * Generic multi-sheet XLSX builder from [{ name, rows }] objects.
+ */
+export function buildGenericXlsx(sheetsSpec) {
+  const sheets = sheetsSpec.map(({ name, rows }) => {
+    const safeRows = rows || [];
+    const headers = safeRows.length ? Object.keys(safeRows[0]) : ["empty"];
+    return {
+      name: String(name).slice(0, 31),
+      xml: buildWorksheetXml(headers, safeRows),
+    };
+  });
+  return wrapWorkbook(sheets);
+}

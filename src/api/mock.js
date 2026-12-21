@@ -44,7 +44,7 @@ const CRITICAL_WORDS = ["fire", "shock", "danger", "harass", "injury", "unsafe",
 const HIGH_WORDS = ["leak", "no water", "urgent", "outage", "power cut", "broken", "exam"];
 const LOW_WORDS = ["suggestion", "request", "improve", "minor", "slow"];
 
-const round = (x, d = 4) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
+const round = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
 const userById = (id) => USERS.find((u) => u.id === id);
 const nameOf = (id) => userById(id)?.name ?? null;
 const iso = (ms) => new Date(ms).toISOString();
@@ -79,9 +79,9 @@ const detectGroup = (text, category) => {
   if (t.includes("library")) return "Library";
   if (t.includes("lab")) return "Lab Complex";
   if (t.includes("main block") || t.includes("seminar hall") || t.includes("auditorium")) return "Main Block";
-  if (t.includes("gate") || t.includes("road") || t.includes("streetlight") || t.includes("campus")) return "Campus Grounds";
-  if (t.includes("bus") || t.includes("route") || t.includes("transport") || t.includes("van")) return "Transport";
-  if (t.includes("exam") || t.includes("timetable") || t.includes("marks") || t.includes("class")) return "Academic Block";
+  if (/\b(bus|route|transport|van|driver)\b/.test(t)) return "Transport";
+  if (/\b(exam|timetable|marks|class|syllabus|assessment)\b/.test(t)) return "Academic Block";
+  if (/\b(gate|road|streetlight|campus)\b/.test(t)) return "Campus Grounds";
   const map = { Hostel: "Hostel Block A", Mess: "Mess Hall", Lab: "Lab Complex", Transport: "Transport", Academic: "Academic Block", Infrastructure: "Campus Grounds" };
   return map[category] || "General";
 };
@@ -151,7 +151,7 @@ function scoreClusterComplaint(complaint, reports, stats, now = new Date()) {
       const dt = Math.abs(hoursBetween(ra.created_at, rb.created_at));
       const score = sim * Math.exp(-dt / HDPS_CONFIG.TAU_HOURS);
       sumRho += score;
-      copyScores.push({ a: ra.id, b: rb.id, a_ref: ra.ref, b_ref: rb.ref, sim: round(sim), time_diff_hours: round(dt, 2), score: round(score) });
+      copyScores.push({ a: ra.id, b: rb.id, a_ref: ra.ref, b_ref: rb.ref, sim: round(sim), time_diff_hours: round(dt, 6), score: round(score) });
     }
   }
   const meanRho = copyScores.length ? round(sumRho / copyScores.length) : 0;
@@ -187,7 +187,7 @@ function scoreClusterComplaint(complaint, reports, stats, now = new Date()) {
     if (typeof complaint.score_override.score === "number") baseScore = complaint.score_override.score;
   }
   const slaHours = SLA_HOURS[priorityLevel] || 72;
-  const elapsedHours = round(Math.max(0, hoursBetween(complaint.created_at, now)), 2);
+  const elapsedHours = round(Math.max(0, hoursBetween(complaint.created_at, now)), 6);
   const agingTerm = round(HDPS_CONFIG.AGING_LAMBDA * (elapsedHours / slaHours));
   const agedScore = round(baseScore + agingTerm);
 
