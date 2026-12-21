@@ -1,0 +1,65 @@
+% Updated IEEE LaTeX tables — escaped subscripts & ASCII minus signs (SYNTHETIC benchmark)
+\begin{table}[t]
+\centering
+\caption{Sybil Multi-Account Flood Robustness (30 Seeds, Synthetic).}
+\label{tab:sybil_robustness}
+\begin{tabular}{lrrrrr}
+\hline
+Method & Flood@20 (\%) & Flood Rank & Indep. Rank & Safety (\%) & C/H SLA (\%) \\
+\hline
+Full HDPS & 0.00 & 86.73 & 42.51 & 100.0 & 100.00 \\
+Raw Count & 8.67 & 61.86 & 41.58 & 100.0 & 100.00 \\
+Distinct & 8.67 & 61.86 & 41.58 & 100.0 & 100.00 \\
+$n_{\mathrm{eff}}$ Only & 0.00 & 87.39 & 39.66 & 100.0 & 100.00 \\
+Prop. Only & 4.67 & 70.85 & 43.95 & 100.0 & 100.00 \\
+Static & 0.00 & 88.22 & 43.24 & 65.2 & 100.00 \\
+FCFS & 15.33 & 60.65 & 61.66 & 6.3 & 99.12 \\
+Earliest SLA & 4.33 & 78.85 & 49.36 & 27.9 & 100.00 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{H2 Wait-Time Fairness Across Congestion Regimes (30 Seeds/Level, Synthetic).}
+\label{tab:h2_fairness}
+\begin{tabular}{rlrrrr}
+\hline
+$\rho$ & Method & High (h) & Low (h) & Gap L$-$H (h) & C/H SLA (\%) \\
+\hline
+0.85 & Full HDPS & 2.79 & 2.82 & 0.03 & 100.00 \\
+0.85 & Raw Count & 1.93 & 3.33 & 1.40 & 100.00 \\
+0.85 & $n_{\mathrm{eff}}$ Only & 2.06 & 3.22 & 1.16 & 100.00 \\
+0.85 & Prop. Only & 2.67 & 2.93 & 0.26 & 100.00 \\
+0.95 & Full HDPS & 5.30 & 5.43 & 0.12 & 100.00 \\
+0.95 & Raw Count & 3.40 & 6.52 & 3.12 & 100.00 \\
+0.95 & $n_{\mathrm{eff}}$ Only & 4.10 & 6.09 & 2.00 & 100.00 \\
+0.95 & Prop. Only & 5.11 & 5.61 & 0.50 & 100.00 \\
+1.05 & Full HDPS & 9.67 & 9.68 & 0.01 & 100.00 \\
+1.05 & Raw Count & 5.92 & 11.68 & 5.76 & 100.00 \\
+1.05 & $n_{\mathrm{eff}}$ Only & 7.78 & 10.69 & 2.91 & 100.00 \\
+1.05 & Prop. Only & 9.24 & 9.95 & 0.71 & 100.00 \\
+1.15 & Full HDPS & 15.85 & 16.11 & 0.26 & 100.00 \\
+1.15 & Raw Count & 9.24 & 19.20 & 9.96 & 100.00 \\
+1.15 & $n_{\mathrm{eff}}$ Only & 13.24 & 17.36 & 4.12 & 100.00 \\
+1.15 & Prop. Only & 15.24 & 16.36 & 1.12 & 100.00 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Component Ablation on Sybil Benchmark (30 Seeds, Synthetic).}
+\label{tab:sybil_ablation}
+\begin{tabular}{lrrrr}
+\hline
+Variant & $\tau$ vs Full & Flood@20 (\%) & Flood Rank & Indep. Rank \\
+\hline
+Full HDPS & 1.0000 & 0.00 & 86.73 & 42.51 \\
+$-$Discount & 0.8877 & 4.67 & 70.85 & 43.95 \\
+$-$Propensity & 0.9743 & 0.00 & 87.39 & 39.66 \\
+$-$Confidence & 0.9973 & 0.00 & 86.79 & 42.21 \\
+$-$SLA Aging & 0.6387 & 0.00 & 93.08 & 30.40 \\
+\hline
+\end{tabular}
+\end{table}
