@@ -1,0 +1,30 @@
+{
+  "experiment_name": "hdps_parameter_sensitivity_v2",
+  "validated_at": "2026-12-22T02:47:43.393Z",
+  "checks": {
+    "determinism_trial_digest_match": true,
+    "determinism_metrics_exact_match": true,
+    "production_files_unmodified": true,
+    "all_30_seeds_present": true,
+    "total_raw_rows_match_expected": true,
+    "zero_nan_or_infinite_values": true,
+    "default_kendall_tau_all_one": true,
+    "safety_top_tier_always_100pct": true
+  },
+  "counts": {
+    "n_seeds": 30,
+    "unique_configs": 14,
+    "raw_rows": 420,
+    "expected_raw_rows": 420,
+    "summary_rows": 18,
+    "paired_test_rows": 104,
+    "nan_or_infinite_count": 0
+  },
+  "production_file_hashes": {
+    "utils/hdps.js": "bc3386245114bf0f94884721d0fb3111791c4fd0d869f87de24566e65fadb8d8",
+    "utils/constants.js": "54c00453ffe68d2a0bf44df3b1e70cd9ab18c5a26545460b93229fd5d458fcb6",
+    "utils/nlp.js": "290ff4ba890da92121f569ac529413964eaca9d492a842222fee1dc6f33af2a9",
+    "utils/validation.js": "bb42cf2c49a8e732cd9e7bf36ff6e80fe2732f330f0b0933145cf9f53d5dab37"
+  },
+  "all_passed": true
+}

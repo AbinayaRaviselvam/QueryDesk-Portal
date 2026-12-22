@@ -1,0 +1,52 @@
+{
+  "experiment_name": "hdps_parameter_sensitivity_v2",
+  "generated_at": "2026-12-22T02:47:43.395Z",
+  "node_version": "v26.15.0",
+  "runner_script": "querydesk-backend/scripts/run-parameter-sensitivity-v2.js",
+  "runner_script_sha256": "4104088ddce66708b30019737f45f3d33635630c05dfc3a2a18513ce6a37ecc0",
+  "production_file_sha256": {
+    "utils/hdps.js": "bc3386245114bf0f94884721d0fb3111791c4fd0d869f87de24566e65fadb8d8",
+    "utils/constants.js": "54c00453ffe68d2a0bf44df3b1e70cd9ab18c5a26545460b93229fd5d458fcb6",
+    "utils/nlp.js": "290ff4ba890da92121f569ac529413964eaca9d492a842222fee1dc6f33af2a9",
+    "utils/validation.js": "bb42cf2c49a8e732cd9e7bf36ff6e80fe2732f330f0b0933145cf9f53d5dab37"
+  },
+  "trial_input_digests_count": 30,
+  "first_5_trial_digests": [
+    {
+      "seed": 5001,
+      "digest": "4e926e672185089c83dbe440c7ecb73b521d2a2da45d02c1ff52ab72c4a2ebba"
+    },
+    {
+      "seed": 5002,
+      "digest": "7eb86cd1ba57ff93bc08db1a1ef39c716c0c7a687fff91d088dc53d3336d44ca"
+    },
+    {
+      "seed": 5003,
+      "digest": "2dc9c32dbe03169975d5214a4c6e5c86b5c1e84dcbed51c774ccc1c0d5f3896a"
+    },
+    {
+      "seed": 5004,
+      "digest": "7e8b6d1379919a9892de7dc01fceb98b1381eb7a29a9d9172cc63860d56b17bb"
+    },
+    {
+      "seed": 5005,
+      "digest": "6ed71854c8cbb6e0502e28273b5cdcc247ba5029d96a092537ba8756269ae4de"
+    }
+  ],
+  "outputs_sha256": {
+    "experiment_config.json": "36f1f4d7f5a9ae4aecdf59518e67986d8157450a52a977981b86ae8e64a18588",
+    "raw_seed_results.csv": "75083ad9e306b311d2d180babf9fe2072dfe52f327f2749bc374943614d709d4",
+    "summary_statistics.csv": "1a5f76b4be6a18382d43657b6a1fda020416d180f8ff15551a15ebad5cd7bf3a",
+    "paired_statistical_tests.csv": "ba5b3df0a51f7279d27f74efae0d4cfad1023078393c41c81322157093274d2b",
+    "ieee_parameter_sensitivity_table.csv": "2ee170fedb320c726e17c029f076c2c1f58efb74ce190c88f598718840cc28f0",
+    "parameter_sensitivity_report.json": "6b1e8fe22cbfc69a3e0c9b6f44b06a235dd9588712eb3d9badfe5182ecadc31c",
+    "parameter_sensitivity_report.md": "4cb1a94aa272c47bee9a822ad5bff9e93f3a7a227890754fc00afc977b8750a3",
+    "ieee_parameter_sensitivity_table.tex": "39e1c2b3d14517f3845ed1a4726eaf2b7910e31841d327e9a8634438177e5d9c",
+    "validation_report.json": "2a403aeb07c2d0d91480f368fff6bb1340c7482ccb581b2e0be4b354413259e1",
+    "parameter_sensitivity_figures/fig1_tau_sensitivity.svg": "fceebfb91895c1b4d886a7d141a2cddc37b7fa64ce85ba5bef45ba4543068684",
+    "parameter_sensitivity_figures/fig2_k_sensitivity.svg": "965379ffeac7cb0092ed58a5d1a4d217e0c5b875be1573b6a913cc5a0ca9e0e6",
+    "parameter_sensitivity_figures/fig3_kc_dmax_sensitivity.svg": "36a9832f4afb010cae60ff9ede69b347631212592e9e2c899f13b7dc41e72e42",
+    "parameter_sensitivity_figures/fig4_lambda_sensitivity.svg": "35ed2f7f06a39924568b5987135f9528ab69c2f237ab048da9dde4053c34816e",
+    "parameter_sensitivity_figures/fig5_paraphrase_vs_copy_limitation.svg": "70a527f30bf535ebf56183c869e431853257c9f8b4ae374a676c47e848f70ab6"
+  }
+}
