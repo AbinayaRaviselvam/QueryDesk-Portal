@@ -1,0 +1,39 @@
+{
+  "experiment": "GEOMETRIC_RAHC_HDPS_and_RB_GRAHC_HDPS",
+  "seeds_count": 30,
+  "scenarios_count": 19,
+  "scenarios_present": [
+    "A_normal_independent",
+    "B_low_activity",
+    "C_coordinated_reporting",
+    "D_repeated_submissions",
+    "E_genuine_high_volume",
+    "F_contaminated_history",
+    "G_cold_start_group",
+    "H_single_report",
+    "S09_mixed_indep_and_dep",
+    "S10_spread_coordinated_96h",
+    "S11_paraphrased_low_overlap",
+    "S12_similar_independent",
+    "S13_low_volume_group",
+    "S14_few_historical_incidents",
+    "S15_genuine_high_priority",
+    "S16_high_dep_clean_hist",
+    "S17_clean_curr_contam_hist",
+    "S18_safety_flagged_burst",
+    "S19_missing_neff_history"
+  ],
+  "includes_H_single_report": true,
+  "includes_S13_low_volume_group": true,
+  "includes_S19_missing_neff_history": true,
+  "database_mutated": false,
+  "invariants": {
+    "alphaEndpointPass": 570,
+    "geoOrderingPass": 570,
+    "finitePosPass": 570,
+    "rbBoundPass": 570,
+    "safetyFloorPass": 570,
+    "totalChecks": 570
+  },
+  "all_runtime_invariants_passed": true
+}

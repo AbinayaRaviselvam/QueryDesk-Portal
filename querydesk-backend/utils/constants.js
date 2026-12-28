@@ -19,11 +19,13 @@ export const GROUPS = [
 export const CLUSTER_STATUSES = ["pending", "confirmed", "split"];
 export const SLA_HOURS = { Critical: 8, High: 24, Medium: 72, Low: 120 };
 
-// Selectable HDPS historical calibration modes (RAHC / CB-RAHC research extensions)
+// Selectable HDPS historical calibration modes (RAHC / CB-RAHC / Geometric / RB-GRAHC research extensions)
 export const HDPS_MODES = {
   BASELINE: "BASELINE_HDPS",
   RAHC: "RAHC_HDPS",
   CONTROLLED_RAHC: "CONTROLLED_RAHC_HDPS",
+  GEOMETRIC_RAHC: "GEOMETRIC_RAHC_HDPS",
+  RB_GRAHC: "RELATIVE_BOUNDED_GEOMETRIC_RAHC_HDPS",
 };
 
 // Provisional experimental defaults for Controlled & Bounded RAHC-HDPS (CB-RAHC-HDPS).
@@ -42,6 +44,21 @@ export const CONTROLLED_RAHC_CONFIG = {
       : CONTROLLED_RAHC_MAX_MULTIPLIER,
 };
 
+// Provisional experimental defaults for Geometric & Relative-Bounded Geometric RAHC-HDPS.
+export const GEOMETRIC_RAHC_ALPHA = 0.5;
+export const RB_GRAHC_MAX_RELATIVE_MULTIPLIER = 2;
+
+export const GEOMETRIC_RAHC_CONFIG = {
+  alpha:
+    process.env.GEOMETRIC_RAHC_ALPHA !== undefined && process.env.GEOMETRIC_RAHC_ALPHA !== ""
+      ? Number(process.env.GEOMETRIC_RAHC_ALPHA)
+      : GEOMETRIC_RAHC_ALPHA,
+  maxMultiplier:
+    process.env.RB_GRAHC_MAX_RELATIVE_MULTIPLIER !== undefined && process.env.RB_GRAHC_MAX_RELATIVE_MULTIPLIER !== ""
+      ? Number(process.env.RB_GRAHC_MAX_RELATIVE_MULTIPLIER)
+      : RB_GRAHC_MAX_RELATIVE_MULTIPLIER,
+};
+
 // HDPS Propensity-Calibrated Collective Impact defaults (Section 3 of proposal)
 export const HDPS_CONFIG = {
   DEFAULT_MODE:
@@ -49,8 +66,13 @@ export const HDPS_CONFIG = {
       ? HDPS_MODES.RAHC
       : process.env.HDPS_MODE === HDPS_MODES.CONTROLLED_RAHC
       ? HDPS_MODES.CONTROLLED_RAHC
+      : process.env.HDPS_MODE === HDPS_MODES.GEOMETRIC_RAHC
+      ? HDPS_MODES.GEOMETRIC_RAHC
+      : process.env.HDPS_MODE === HDPS_MODES.RB_GRAHC
+      ? HDPS_MODES.RB_GRAHC
       : HDPS_MODES.BASELINE,
   CONTROLLED_RAHC: { ...CONTROLLED_RAHC_CONFIG },
+  GEOMETRIC_RAHC: { ...GEOMETRIC_RAHC_CONFIG },
   TAU_HOURS: Number(process.env.HDPS_TAU_HOURS) || 24,
   PRIOR_K: Number(process.env.HDPS_PRIOR_K) || 5,
   CONFIDENCE_KC: Number(process.env.HDPS_CONFIDENCE_KC) || 2,

@@ -1,4 +1,4 @@
-import { HDPS_CONFIG, HDPS_MODES, CONTROLLED_RAHC_CONFIG, SLA_HOURS, hoursBetween } from "./constants.js";
+import { HDPS_CONFIG, HDPS_MODES, CONTROLLED_RAHC_CONFIG, GEOMETRIC_RAHC_CONFIG, SLA_HOURS, hoursBetween } from "./constants.js";
 import { similarity } from "./nlp.js";
 
 const round = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
@@ -10,6 +10,8 @@ const round = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
 export function normalizeHdpsMode(mode) {
   if (mode === HDPS_MODES.RAHC) return HDPS_MODES.RAHC;
   if (mode === HDPS_MODES.CONTROLLED_RAHC) return HDPS_MODES.CONTROLLED_RAHC;
+  if (mode === HDPS_MODES.GEOMETRIC_RAHC) return HDPS_MODES.GEOMETRIC_RAHC;
+  if (mode === HDPS_MODES.RB_GRAHC) return HDPS_MODES.RB_GRAHC;
   return HDPS_MODES.BASELINE;
 }
 
@@ -363,7 +365,11 @@ export function computePropensity(
   const yBarStar = hasValidYBarStar ? Number(stats.yBarStar) : yBar;
   const hasValidYGStar = mG > 0 && Number.isFinite(Number(gStat.yGStar)) && Number(gStat.yGStar) > 0;
   const yGStar = hasValidYGStar ? Number(gStat.yGStar) : null;
-  const usesEffectiveHistory = safeMode === HDPS_MODES.RAHC || safeMode === HDPS_MODES.CONTROLLED_RAHC;
+  const usesEffectiveHistory =
+    safeMode === HDPS_MODES.RAHC ||
+    safeMode === HDPS_MODES.CONTROLLED_RAHC ||
+    safeMode === HDPS_MODES.GEOMETRIC_RAHC ||
+    safeMode === HDPS_MODES.RB_GRAHC;
   const propensityFallback =
     usesEffectiveHistory && (!hasValidYBarStar || (mG > 0 && !hasValidYGStar));
 
@@ -375,11 +381,22 @@ export function computePropensity(
       : yBarStar;
   const bGRahc = Math.max(1e-6, bGRahcRaw);
 
-  // Controlled historical propensity interpolation
+  // Controlled linear historical propensity interpolation (CB-RAHC-HDPS)
   const bGControlled = Math.max(1e-6, (1 - ctrl.alpha) * bGBaseline + ctrl.alpha * bGRahc);
 
+  // Geometric historical interpolation computed in log-space for numerical stability:
+  //   log_b_geo = (1 - alpha) * log(b_g) + alpha * log(b_g_star)
+  //   b_geo = exp(log_b_geo)
+  const logBG = Math.log(bGBaseline);
+  const logBGRahc = Math.log(bGRahc);
+  const logBGeo = (1 - ctrl.alpha) * logBG + ctrl.alpha * logBGRahc;
+  const bGGeoRaw = Math.exp(logBGeo);
+  const bGGeo = Number.isFinite(bGGeoRaw) && bGGeoRaw > 0 ? Math.max(1e-6, bGGeoRaw) : bGBaseline;
+
   const selectedBG =
-    safeMode === HDPS_MODES.CONTROLLED_RAHC
+    safeMode === HDPS_MODES.GEOMETRIC_RAHC || safeMode === HDPS_MODES.RB_GRAHC
+      ? bGGeo
+      : safeMode === HDPS_MODES.CONTROLLED_RAHC
       ? bGControlled
       : safeMode === HDPS_MODES.RAHC
       ? bGRahc
@@ -396,6 +413,8 @@ export function computePropensity(
     bGBaseline: round(bGBaseline, 6),
     bGRahc: round(bGRahc, 6),
     bGControlled: round(bGControlled, 6),
+    logBGeo: round(logBGeo, 6),
+    bGGeo: round(bGGeo, 6),
     bG: round(selectedBG, 6),
     alpha: ctrl.alpha,
     alphaInvalid: ctrl.alphaInvalid,
@@ -435,6 +454,8 @@ export function computeCalibratedImpact({
   reviewImpactThreshold = HDPS_CONFIG.REVIEW_IMPACT_THRESHOLD,
   reviewConfidenceThreshold = HDPS_CONFIG.REVIEW_CONFIDENCE_THRESHOLD,
   applyBound = false,
+  applyRelativeBound = false,
+  baselineNCal = null,
   maxMultiplier = null,
 }) {
   const safeNEff = Math.max(1, Number.isFinite(Number(nEff)) ? Number(nEff) : 1);
@@ -448,8 +469,18 @@ export function computeCalibratedImpact({
   let nCal = unboundedNCal;
   let maxAllowedNCal = null;
   let boundApplied = false;
+  let resolvedBaselineNCal =
+    baselineNCal !== null && Number.isFinite(Number(baselineNCal)) && Number(baselineNCal) >= 1
+      ? Number(baselineNCal)
+      : null;
 
-  if (applyBound) {
+  if (applyRelativeBound) {
+    const resolved = resolveControlledRahcParams({ maxMultiplier: maxMultiplier ?? 1 });
+    if (resolvedBaselineNCal === null) resolvedBaselineNCal = unboundedNCal;
+    maxAllowedNCal = resolved.maxMultiplier * resolvedBaselineNCal;
+    nCal = Math.max(1, Math.min(unboundedNCal, maxAllowedNCal));
+    boundApplied = nCal < unboundedNCal - 1e-12;
+  } else if (applyBound) {
     const resolved = resolveControlledRahcParams({ maxMultiplier: maxMultiplier ?? 1 });
     maxAllowedNCal = resolved.maxMultiplier * safeNEff;
     nCal = Math.max(1, Math.min(rawRatio, maxAllowedNCal));
@@ -471,6 +502,8 @@ export function computeCalibratedImpact({
   return {
     nCal: round(nCal, 6),
     unboundedNCal: round(unboundedNCal, 6),
+    baselineNCal: resolvedBaselineNCal !== null ? round(resolvedBaselineNCal, 6) : null,
+    relativeAmplification: resolvedBaselineNCal !== null ? round(nCal / resolvedBaselineNCal, 6) : null,
     maxAllowedNCal: maxAllowedNCal !== null ? round(maxAllowedNCal, 6) : null,
     boundApplied,
     calibrationMultiplier: round(nCal / safeNEff, 6),
@@ -612,10 +645,13 @@ export function scoreComplaintInCluster({
   controlledOptions = null,
 }) {
   const safeMode = normalizeHdpsMode(mode);
+  const isGeometricMode = safeMode === HDPS_MODES.GEOMETRIC_RAHC || safeMode === HDPS_MODES.RB_GRAHC;
+  const defaults = isGeometricMode
+    ? config.GEOMETRIC_RAHC || GEOMETRIC_RAHC_CONFIG
+    : config.CONTROLLED_RAHC || CONTROLLED_RAHC_CONFIG;
   const mergedCtrlOpts = {
-    alpha: controlledOptions?.alpha ?? config.CONTROLLED_RAHC?.alpha ?? CONTROLLED_RAHC_CONFIG.alpha,
-    maxMultiplier:
-      controlledOptions?.maxMultiplier ?? config.CONTROLLED_RAHC?.maxMultiplier ?? CONTROLLED_RAHC_CONFIG.maxMultiplier,
+    alpha: controlledOptions?.alpha ?? defaults.alpha,
+    maxMultiplier: controlledOptions?.maxMultiplier ?? defaults.maxMultiplier,
     strict: Boolean(controlledOptions?.strict),
   };
   const group = complaint.group || "General";
@@ -626,6 +662,9 @@ export function scoreComplaintInCluster({
   const safetyFlagged = Boolean(complaint.safetyFlagged);
 
   const isControlled = safeMode === HDPS_MODES.CONTROLLED_RAHC;
+  const isRelativeBounded = safeMode === HDPS_MODES.RB_GRAHC;
+  const baselineNCal = Math.max(1, nEff / Math.max(1e-6, propensity.bGBaseline));
+
   const calibrated = computeCalibratedImpact({
     nEff,
     bG: propensity.bG,
@@ -636,7 +675,9 @@ export function scoreComplaintInCluster({
     reviewImpactThreshold: config.REVIEW_IMPACT_THRESHOLD,
     reviewConfidenceThreshold: config.REVIEW_CONFIDENCE_THRESHOLD,
     applyBound: isControlled,
-    maxMultiplier: isControlled ? propensity.maxMultiplier : null,
+    applyRelativeBound: isRelativeBounded,
+    baselineNCal: isRelativeBounded ? baselineNCal : null,
+    maxMultiplier: isControlled || isRelativeBounded ? propensity.maxMultiplier : null,
   });
 
   const scoring = computeAgedScore({
@@ -670,8 +711,13 @@ export function scoreComplaintInCluster({
     explanation += ` [Mode: RAHC_HDPS; historical baseline uses effective counts b_g*=${propensity.bG.toFixed(2)} vs raw b_g=${propensity.bGBaseline.toFixed(2)}.]`;
   } else if (safeMode === HDPS_MODES.CONTROLLED_RAHC) {
     explanation += ` [Mode: CONTROLLED_RAHC_HDPS; alpha=${propensity.alpha}, lambda=${propensity.maxMultiplier}, b_g_ctrl=${propensity.bG.toFixed(2)} (raw=${propensity.bGBaseline.toFixed(2)}, rahc=${propensity.bGRahc.toFixed(2)})${calibrated.boundApplied ? ", bound applied" : ""}.]`;
+  } else if (safeMode === HDPS_MODES.GEOMETRIC_RAHC) {
+    explanation += ` [Mode: GEOMETRIC_RAHC_HDPS; alpha=${propensity.alpha}, b_geo=${propensity.bG.toFixed(2)} (raw=${propensity.bGBaseline.toFixed(2)}, rahc=${propensity.bGRahc.toFixed(2)}).]`;
+  } else if (safeMode === HDPS_MODES.RB_GRAHC) {
+    explanation += ` [Mode: RELATIVE_BOUNDED_GEOMETRIC_RAHC_HDPS; alpha=${propensity.alpha}, lambda=${propensity.maxMultiplier}, b_geo=${propensity.bG.toFixed(2)}, n_cal_base=${baselineNCal.toFixed(2)}${calibrated.boundApplied ? ", relative bound applied" : ""}.]`;
   }
 
+  const usesParams = isControlled || isGeometricMode;
   return {
     mode: safeMode,
     n,
@@ -683,10 +729,12 @@ export function scoreComplaintInCluster({
     bGBaseline: propensity.bGBaseline,
     bGRahc: propensity.bGRahc,
     bGControlled: propensity.bGControlled,
-    alpha: isControlled ? propensity.alpha : null,
-    maxMultiplier: isControlled ? propensity.maxMultiplier : null,
-    alphaInvalid: isControlled ? propensity.alphaInvalid : false,
-    maxMultiplierInvalid: isControlled ? propensity.maxMultiplierInvalid : false,
+    bGGeo: propensity.bGGeo,
+    logBGeo: propensity.logBGeo,
+    alpha: usesParams ? propensity.alpha : null,
+    maxMultiplier: isControlled || isRelativeBounded ? propensity.maxMultiplier : null,
+    alphaInvalid: usesParams ? propensity.alphaInvalid : false,
+    maxMultiplierInvalid: isControlled || isRelativeBounded ? propensity.maxMultiplierInvalid : false,
     yG: propensity.yG,
     yGStar: propensity.yGStar,
     mG: propensity.mG,
@@ -696,6 +744,8 @@ export function scoreComplaintInCluster({
     propensityFallback: propensity.propensityFallback,
     nCal: calibrated.nCal,
     unboundedNCal: calibrated.unboundedNCal,
+    baselineNCal: round(baselineNCal, 6),
+    relativeAmplification: round(calibrated.nCal / baselineNCal, 6),
     maxAllowedNCal: calibrated.maxAllowedNCal,
     boundApplied: calibrated.boundApplied,
     calibrationMultiplier: calibrated.calibrationMultiplier,
@@ -822,10 +872,13 @@ export function scoreAblationVariant({
   const propBase = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.BASELINE);
   const propRahc = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.RAHC);
   const propCtrl = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.CONTROLLED_RAHC, mergedCtrlOpts);
+  const propGeo = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.GEOMETRIC_RAHC, mergedCtrlOpts);
 
   let nInput = nEff;
   let bGInput = propBase.bG;
   let applyBound = false;
+  let applyRelativeBound = false;
+  let baselineNCal = null;
   let maxMultiplier = null;
 
   if (variant === "M1_raw_no_calib") { nInput = n; bGInput = 1.0; }
@@ -838,6 +891,18 @@ export function scoreAblationVariant({
     bGInput = propCtrl.bGControlled;
     applyBound = true;
     maxMultiplier = propCtrl.maxMultiplier;
+  } else if (variant === "M6_linear_interpolation") {
+    nInput = nEff;
+    bGInput = propCtrl.bGControlled;
+  } else if (variant === "M7_geometric_rahc_hdps") {
+    nInput = nEff;
+    bGInput = propGeo.bGGeo;
+  } else if (variant === "M8_rb_grahc_hdps") {
+    nInput = nEff;
+    bGInput = propGeo.bGGeo;
+    applyRelativeBound = true;
+    baselineNCal = Math.max(1, nEff / Math.max(1e-6, propBase.bGBaseline));
+    maxMultiplier = propGeo.maxMultiplier;
   }
 
   const iScope = typeof complaint.scopeImpact === "number" ? complaint.scopeImpact : 0.25;
@@ -850,6 +915,8 @@ export function scoreAblationVariant({
     kC: config.CONFIDENCE_KC,
     safetyFlagged,
     applyBound,
+    applyRelativeBound,
+    baselineNCal,
     maxMultiplier,
   });
   const age = computeAgedScore({
@@ -861,6 +928,7 @@ export function scoreAblationVariant({
     override: complaint.scoreOverride,
     config,
   });
+  const baseNCalOut = baselineNCal ?? Math.max(1, nEff / Math.max(1e-6, propBase.bGBaseline));
   return {
     variant,
     n,
@@ -868,10 +936,12 @@ export function scoreAblationVariant({
     nEff,
     nInput: round(nInput, 6),
     bGInput: round(bGInput, 6),
-    alpha: applyBound ? propCtrl.alpha : null,
-    maxMultiplier: applyBound ? propCtrl.maxMultiplier : null,
+    alpha: variant.startsWith("M6") || variant.startsWith("M7") || variant.startsWith("M8") ? propGeo.alpha : null,
+    maxMultiplier: applyBound || applyRelativeBound ? maxMultiplier : null,
     boundApplied: cal.boundApplied,
     unboundedNCal: cal.unboundedNCal,
+    baselineNCal: round(baseNCalOut, 6),
+    relativeAmplification: round(cal.nCal / baseNCalOut, 6),
     calibrationMultiplier: cal.calibrationMultiplier,
     nCal: cal.nCal,
     iCrowd: cal.iCrowd,

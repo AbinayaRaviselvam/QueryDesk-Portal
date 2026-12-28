@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
+<rect width="920" height="430" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.title{font-size:15.5px;font-weight:700}.subtitle{font-size:11px;fill:#475569}.axis{font-size:11px;fill:#334155}.legend{font-size:11px;fill:#1e293b}</style>
+<text x="78" y="27" class="title">Plot 6: Mean Scoring Runtime vs Cluster Size (M4–M8)</text>
+<text x="78" y="45" class="subtitle">O(n^2) pairwise dependence dominates; log-space geometric &amp; relative-bound add negligible overhead.</text>
+<line x1="78" y1="60" x2="98" y2="60" stroke="#334155" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="88" cy="60" r="3.2" fill="#334155"/>
+<text x="104" y="64" class="legend">M4 BASELINE</text>
+<line x1="196.8" y1="60" x2="216.8" y2="60" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,3"/>
+<circle cx="206.8" cy="60" r="3.2" fill="#dc2626"/>
+<text x="222.8" y="64" class="legend">M5 RAHC</text>
+<line x1="288.4" y1="60" x2="308.4" y2="60" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,2"/>
+<circle cx="298.4" cy="60" r="3.2" fill="#f59e0b"/>
+<text x="314.4" y="64" class="legend">M6 LINEAR</text>
+<line x1="393.59999999999997" y1="60" x2="413.59999999999997" y2="60" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="2,2"/>
+<circle cx="403.59999999999997" cy="60" r="3.2" fill="#0ea5e9"/>
+<text x="419.59999999999997" y="64" class="legend">M7 GEOMETRIC</text>
+<line x1="519.1999999999999" y1="60" x2="539.1999999999999" y2="60" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="529.1999999999999" cy="60" r="3.2" fill="#0f766e"/>
+<text x="545.1999999999999" y="64" class="legend">M8 RB-GRAHC</text>
+<line x1="78" y1="362.0" x2="884" y2="362.0" stroke="#475569" stroke-width="1"/>
+<text x="68" y="366.0" text-anchor="end" class="axis">0.0</text>
+<line x1="78" y1="304.8" x2="884" y2="304.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="308.8" text-anchor="end" class="axis">2.8</text>
+<line x1="78" y1="247.6" x2="884" y2="247.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="251.6" text-anchor="end" class="axis">5.5</text>
+<line x1="78" y1="190.4" x2="884" y2="190.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="194.4" text-anchor="end" class="axis">8.3</text>
+<line x1="78" y1="133.2" x2="884" y2="133.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="137.2" text-anchor="end" class="axis">11.0</text>
+<line x1="78" y1="76.0" x2="884" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="80.0" text-anchor="end" class="axis">13.8</text>
+<line x1="78.0" y1="76" x2="78.0" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="78.0" y="380" text-anchor="middle" class="axis">1</text>
+<line x1="143.8" y1="76" x2="143.8" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="143.8" y="380" text-anchor="middle" class="axis">5</text>
+<line x1="226.0" y1="76" x2="226.0" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="226.0" y="380" text-anchor="middle" class="axis">10</text>
+<line x1="390.5" y1="76" x2="390.5" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="390.5" y="380" text-anchor="middle" class="axis">20</text>
+<line x1="637.3" y1="76" x2="637.3" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="637.3" y="380" text-anchor="middle" class="axis">35</text>
+<line x1="884.0" y1="76" x2="884.0" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="884.0" y="380" text-anchor="middle" class="axis">50</text>
+<line x1="78" y1="76" x2="78" y2="362" stroke="#475569" stroke-width="1.2"/>
+<line x1="78" y1="362" x2="884" y2="362" stroke="#475569" stroke-width="1.2"/>
+<text x="481" y="414" text-anchor="middle" class="axis" font-weight="600">Report Cluster Size (n reports)</text>
+<text x="20" y="219" text-anchor="middle" transform="rotate(-90 20 219)" class="axis" font-weight="600">Mean Scoring Time (ms)</text>
+<polyline fill="none" stroke="#334155" stroke-width="2.4" stroke-dasharray="" points="78.0,361.6 143.8,359.0 226.0,356.5 390.5,336.1 637.3,249.2 884.0,111.4"/>
+<circle cx="78.0" cy="361.6" r="3.6" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.8" cy="359.0" r="3.6" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="226.0" cy="356.5" r="3.6" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="390.5" cy="336.1" r="3.6" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="637.3" cy="249.2" r="3.6" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="111.4" r="3.6" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,3" points="78.0,361.7 143.8,360.2 226.0,357.0 390.5,332.0 637.3,260.4 884.0,144.6"/>
+<circle cx="78.0" cy="361.7" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.8" cy="360.2" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="226.0" cy="357.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="390.5" cy="332.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="637.3" cy="260.4" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="144.6" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="4,2" points="78.0,361.7 143.8,360.2 226.0,356.7 390.5,321.9 637.3,275.0 884.0,106.6"/>
+<circle cx="78.0" cy="361.7" r="3.6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.8" cy="360.2" r="3.6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="226.0" cy="356.7" r="3.6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="390.5" cy="321.9" r="3.6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="637.3" cy="275.0" r="3.6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="106.6" r="3.6" fill="#f59e0b" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-dasharray="2,2" points="78.0,361.7 143.8,359.3 226.0,356.4 390.5,327.6 637.3,289.0 884.0,184.2"/>
+<circle cx="78.0" cy="361.7" r="3.6" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.8" cy="359.3" r="3.6" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="226.0" cy="356.4" r="3.6" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="390.5" cy="327.6" r="3.6" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="637.3" cy="289.0" r="3.6" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="184.2" r="3.6" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="" points="78.0,361.7 143.8,360.5 226.0,356.7 390.5,327.1 637.3,277.2 884.0,188.3"/>
+<circle cx="78.0" cy="361.7" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="143.8" cy="360.5" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="226.0" cy="356.7" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="390.5" cy="327.1" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="637.3" cy="277.2" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="188.3" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+</svg>

@@ -1,0 +1,172 @@
+scenario,group,n,variant,mean_b_g,mean_n_cal,mean_impact_score,mean_rel_amp,bound_pct,mean_aged_score,sd_aged_score
+A_normal_independent,Hostel Block A,20,M1_raw_no_calib,1,20,0.940909,5.699716,0,0.807273,0
+A_normal_independent,Hostel Block A,20,M2_neff_only,1,19.563122,0.939709,5.575152,0,0.806913,0.000122
+A_normal_independent,Hostel Block A,20,M3_raw_propensity_only,5.575152,3.599824,0.62262,1.022387,0,0.595119,0.003833
+A_normal_independent,Hostel Block A,20,M4_baseline_hdps,5.575152,3.52104,0.617363,1,0,0.593542,0.003809
+A_normal_independent,Hostel Block A,20,M5_rahc_hdps,3.354179,5.862601,0.725617,1.664217,0,0.742685,0.004664
+A_normal_independent,Hostel Block A,20,M6_linear_interpolation,4.464665,4.398859,0.664657,1.249084,0,0.673841,0.062331
+A_normal_independent,Hostel Block A,20,M7_geometric_rahc_hdps,4.323945,4.542951,0.67149,1.289921,0,0.683669,0.060727
+A_normal_independent,Hostel Block A,20,M8_rb_grahc_hdps,4.323945,4.542951,0.67149,1.289921,0,0.683669,0.060727
+A_normal_independent,Hostel Block A,20,M6_controlled_rahc_hdps,4.464665,4.398859,0.664657,1.249084,0,0.673841,0.062331
+B_low_activity,Transport,5,M1_raw_no_calib,1,5,0.61951,4.887315,0,0.594186,0
+B_low_activity,Transport,5,M2_neff_only,1,4.967695,0.617923,4.855614,0,0.59371,0.000485
+B_low_activity,Transport,5,M3_raw_propensity_only,4.899259,1.028648,0.354653,1.0046,0,0.514729,0.001543
+B_low_activity,Transport,5,M4_baseline_hdps,4.899259,1.023918,0.353881,1,0,0.514498,0.00148
+B_low_activity,Transport,5,M5_rahc_hdps,2.606756,1.910227,0.457982,1.865618,0,0.545728,0.002473
+B_low_activity,Transport,5,M6_linear_interpolation,3.753008,1.325609,0.396989,1.294479,0,0.52743,0.001971
+B_low_activity,Transport,5,M7_geometric_rahc_hdps,3.573119,1.392507,0.405209,1.359848,0,0.529896,0.00204
+B_low_activity,Transport,5,M8_rb_grahc_hdps,3.573119,1.392507,0.405209,1.359848,0,0.529896,0.00204
+B_low_activity,Transport,5,M6_controlled_rahc_hdps,3.753008,1.325609,0.396989,1.294479,0,0.52743,0.001971
+C_coordinated_reporting,Hostel Block A,20,M1_raw_no_calib,1,20,0.940909,20,0,0.807273,0
+C_coordinated_reporting,Hostel Block A,20,M2_neff_only,1,1.066424,0.355246,1.066424,0,0.514907,0.000365
+C_coordinated_reporting,Hostel Block A,20,M3_raw_propensity_only,5.575152,3.599824,0.62262,3.599824,0,0.595119,0.003833
+C_coordinated_reporting,Hostel Block A,20,M4_baseline_hdps,5.575152,1,0.35,1,0,0.513333,0
+C_coordinated_reporting,Hostel Block A,20,M5_rahc_hdps,3.354179,1,0.35,1,0,0.513333,0
+C_coordinated_reporting,Hostel Block A,20,M6_linear_interpolation,4.464665,1,0.35,1,0,0.513333,0
+C_coordinated_reporting,Hostel Block A,20,M7_geometric_rahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+C_coordinated_reporting,Hostel Block A,20,M8_rb_grahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+C_coordinated_reporting,Hostel Block A,20,M6_controlled_rahc_hdps,4.464665,1,0.35,1,0,0.513333,0
+D_repeated_submissions,Hostel Block A,15,M1_raw_no_calib,1,15,0.910179,15,0,0.798054,0
+D_repeated_submissions,Hostel Block A,15,M2_neff_only,1,1.003192,0.35025,1.003192,0,0.513408,0.000009
+D_repeated_submissions,Hostel Block A,15,M3_raw_propensity_only,5.575152,2.699868,0.555093,2.699868,0,0.574861,0.00372
+D_repeated_submissions,Hostel Block A,15,M4_baseline_hdps,5.575152,1,0.35,1,0,0.513333,0
+D_repeated_submissions,Hostel Block A,15,M5_rahc_hdps,3.354179,1,0.35,1,0,0.513333,0
+D_repeated_submissions,Hostel Block A,15,M6_linear_interpolation,4.464665,1,0.35,1,0,0.513333,0
+D_repeated_submissions,Hostel Block A,15,M7_geometric_rahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+D_repeated_submissions,Hostel Block A,15,M8_rb_grahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+D_repeated_submissions,Hostel Block A,15,M6_controlled_rahc_hdps,4.464665,1,0.35,1,0,0.513333,0
+E_genuine_high_volume,Lab Complex,20,M1_raw_no_calib,1,20,0.940909,5.339823,0,0.807273,0
+E_genuine_high_volume,Lab Complex,20,M2_neff_only,1,19.573172,0.939738,5.226,0,0.806921,0.000105
+E_genuine_high_volume,Lab Complex,20,M3_raw_propensity_only,5.226,3.848222,0.636617,1.021847,0,0.603207,0.023802
+E_genuine_high_volume,Lab Complex,20,M4_baseline_hdps,5.226,3.765846,0.631455,1,0,0.601659,0.0237
+E_genuine_high_volume,Lab Complex,20,M5_rahc_hdps,3.001112,6.575865,0.749731,1.744707,0,0.749919,0.005889
+E_genuine_high_volume,Lab Complex,20,M6_linear_interpolation,4.113556,4.787933,0.68245,1.271013,0,0.714179,0.043579
+E_genuine_high_volume,Lab Complex,20,M7_geometric_rahc_hdps,3.959741,4.975665,0.690593,1.320699,0,0.720511,0.038823
+E_genuine_high_volume,Lab Complex,20,M8_rb_grahc_hdps,3.959741,4.975665,0.690593,1.320699,0,0.720511,0.038823
+E_genuine_high_volume,Lab Complex,20,M6_controlled_rahc_hdps,4.113556,4.787933,0.68245,1.271013,0,0.714179,0.043579
+F_contaminated_history,Mess Hall,8,M1_raw_no_calib,1,8,0.74,8,0,0.747,0
+F_contaminated_history,Mess Hall,8,M2_neff_only,1,7.930249,0.737671,7.930249,0,0.746301,0.000502
+F_contaminated_history,Mess Hall,8,M3_raw_propensity_only,11.923636,1,0.35,1,0,0.513333,0
+F_contaminated_history,Mess Hall,8,M4_baseline_hdps,11.923636,1,0.35,1,0,0.513333,0
+F_contaminated_history,Mess Hall,8,M5_rahc_hdps,1.915668,4.14402,0.616065,4.14402,0,0.593153,0.001881
+F_contaminated_history,Mess Hall,8,M6_linear_interpolation,6.919652,1.148574,0.375723,1.148574,0,0.52105,0.002708
+F_contaminated_history,Mess Hall,8,M7_geometric_rahc_hdps,4.776993,1.66178,0.444989,1.66178,0,0.54183,0.001857
+F_contaminated_history,Mess Hall,8,M8_rb_grahc_hdps,4.776993,1.66178,0.444989,1.66178,0,0.54183,0.001857
+F_contaminated_history,Mess Hall,8,M6_controlled_rahc_hdps,6.919652,1.148574,0.375723,1.148574,0,0.52105,0.002708
+G_cold_start_group,Academic Block,10,M1_raw_no_calib,1,10,0.799844,6.900565,0,0.764953,0
+G_cold_start_group,Academic Block,10,M2_neff_only,1,9.853881,0.795857,6.798667,0,0.763757,0.000708
+G_cold_start_group,Academic Block,10,M3_raw_propensity_only,6.798667,1.473192,0.425536,1.014903,0,0.535994,0.002364
+G_cold_start_group,Academic Block,10,M4_baseline_hdps,6.798667,1.451787,0.422478,1,0,0.535077,0.002547
+G_cold_start_group,Academic Block,10,M5_rahc_hdps,2.841384,3.475205,0.59254,2.39533,0,0.586095,0.002883
+G_cold_start_group,Academic Block,10,M6_linear_interpolation,4.820025,2.047252,0.489484,1.410439,0,0.555178,0.002394
+G_cold_start_group,Academic Block,10,M7_geometric_rahc_hdps,4.394219,2.245667,0.507509,1.547344,0,0.560586,0.002415
+G_cold_start_group,Academic Block,10,M8_rb_grahc_hdps,4.394219,2.245667,0.507509,1.547344,0,0.560586,0.002415
+G_cold_start_group,Academic Block,10,M6_controlled_rahc_hdps,4.820025,2.047252,0.489484,1.410439,0,0.555178,0.002394
+H_single_report,Hostel Block A,1,M1_raw_no_calib,1,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M2_neff_only,1,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M3_raw_propensity_only,5.575152,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M4_baseline_hdps,5.575152,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M5_rahc_hdps,3.354179,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M6_linear_interpolation,4.464665,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M7_geometric_rahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M8_rb_grahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+H_single_report,Hostel Block A,1,M6_controlled_rahc_hdps,4.464665,1,0.35,1,0,0.513333,0
+S09_mixed_indep_and_dep,Hostel Block A,16,M1_raw_no_calib,1,16,0.927778,16,0,0.803333,0
+S09_mixed_indep_and_dep,Hostel Block A,16,M2_neff_only,1,2.544216,0.472562,2.544216,0,0.550102,0.000887
+S09_mixed_indep_and_dep,Hostel Block A,16,M3_raw_propensity_only,5.575152,2.879859,0.570061,2.879859,0,0.579352,0.003747
+S09_mixed_indep_and_dep,Hostel Block A,16,M4_baseline_hdps,5.575152,1,0.35,1,0,0.513333,0
+S09_mixed_indep_and_dep,Hostel Block A,16,M5_rahc_hdps,3.354179,1,0.35,1,0,0.513333,0
+S09_mixed_indep_and_dep,Hostel Block A,16,M6_linear_interpolation,4.464665,1,0.35,1,0,0.513333,0
+S09_mixed_indep_and_dep,Hostel Block A,16,M7_geometric_rahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+S09_mixed_indep_and_dep,Hostel Block A,16,M8_rb_grahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+S09_mixed_indep_and_dep,Hostel Block A,16,M6_controlled_rahc_hdps,4.464665,1,0.35,1,0,0.513333,0
+S10_spread_coordinated_96h,Hostel Block A,15,M1_raw_no_calib,1,15,0.910179,15,0,0.798054,0
+S10_spread_coordinated_96h,Hostel Block A,15,M2_neff_only,1,2.490136,0.468384,2.490136,0,0.548849,0.004503
+S10_spread_coordinated_96h,Hostel Block A,15,M3_raw_propensity_only,5.575152,2.699868,0.555093,2.699868,0,0.574861,0.00372
+S10_spread_coordinated_96h,Hostel Block A,15,M4_baseline_hdps,5.575152,1,0.35,1,0,0.513333,0
+S10_spread_coordinated_96h,Hostel Block A,15,M5_rahc_hdps,3.354179,1,0.35,1,0,0.513333,0
+S10_spread_coordinated_96h,Hostel Block A,15,M6_linear_interpolation,4.464665,1,0.35,1,0,0.513333,0
+S10_spread_coordinated_96h,Hostel Block A,15,M7_geometric_rahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+S10_spread_coordinated_96h,Hostel Block A,15,M8_rb_grahc_hdps,4.323945,1,0.35,1,0,0.513333,0
+S10_spread_coordinated_96h,Hostel Block A,15,M6_controlled_rahc_hdps,4.464665,1,0.35,1,0,0.513333,0
+S11_paraphrased_low_overlap,Hostel Block A,12,M1_raw_no_calib,1,12,0.849334,5.937047,0,0.7798,0
+S11_paraphrased_low_overlap,Hostel Block A,12,M2_neff_only,1,11.26854,0.832224,5.575152,0,0.774667,0.000038
+S11_paraphrased_low_overlap,Hostel Block A,12,M3_raw_propensity_only,5.575152,2.159894,0.504393,1.064912,0,0.559651,0.003613
+S11_paraphrased_low_overlap,Hostel Block A,12,M4_baseline_hdps,5.575152,2.028238,0.490452,1,0,0.555469,0.003581
+S11_paraphrased_low_overlap,Hostel Block A,12,M5_rahc_hdps,3.354179,3.377065,0.591788,1.664217,0,0.58587,0.00438
+S11_paraphrased_low_overlap,Hostel Block A,12,M6_linear_interpolation,4.464665,2.533893,0.534724,1.249084,0,0.56875,0.003812
+S11_paraphrased_low_overlap,Hostel Block A,12,M7_geometric_rahc_hdps,4.323945,2.616896,0.54112,1.289921,0,0.570669,0.00391
+S11_paraphrased_low_overlap,Hostel Block A,12,M8_rb_grahc_hdps,4.323945,2.616896,0.54112,1.289921,0,0.570669,0.00391
+S11_paraphrased_low_overlap,Hostel Block A,12,M6_controlled_rahc_hdps,4.464665,2.533893,0.534724,1.249084,0,0.56875,0.003812
+S12_similar_independent,Hostel Block A,8,M1_raw_no_calib,1,8,0.74,8,0,0.747,0
+S12_similar_independent,Hostel Block A,8,M2_neff_only,1,4.441071,0.59094,4.441071,0,0.585615,0.001832
+S12_similar_independent,Hostel Block A,8,M3_raw_propensity_only,5.575152,1.439929,0.418055,1.439929,0,0.53375,0.003372
+S12_similar_independent,Hostel Block A,8,M4_baseline_hdps,5.575152,1,0.35,1,0,0.513333,0
+S12_similar_independent,Hostel Block A,8,M5_rahc_hdps,3.354179,1.330141,0.395735,1.330141,0,0.527054,0.003368
+S12_similar_independent,Hostel Block A,8,M6_linear_interpolation,4.464665,1.024161,0.353781,1.024161,0,0.514468,0.001543
+S12_similar_independent,Hostel Block A,8,M7_geometric_rahc_hdps,4.323945,1.045344,0.357021,1.045344,0,0.51544,0.002111
+S12_similar_independent,Hostel Block A,8,M8_rb_grahc_hdps,4.323945,1.045344,0.357021,1.045344,0,0.51544,0.002111
+S12_similar_independent,Hostel Block A,8,M6_controlled_rahc_hdps,4.464665,1.024161,0.353781,1.024161,0,0.514468,0.001543
+S13_low_volume_group,Transport,3,M1_raw_no_calib,1,3,0.504534,3,0,0.559694,0
+S13_low_volume_group,Transport,3,M2_neff_only,1,2.98856,0.503759,2.98856,0,0.559461,0.000419
+S13_low_volume_group,Transport,3,M3_raw_propensity_only,4.899259,1,0.35,1,0,0.513333,0
+S13_low_volume_group,Transport,3,M4_baseline_hdps,4.899259,1,0.35,1,0,0.513333,0
+S13_low_volume_group,Transport,3,M5_rahc_hdps,2.606756,1.149223,0.369366,1.149223,0,0.519143,0.002107
+S13_low_volume_group,Transport,3,M6_linear_interpolation,3.753008,1,0.35,1,0,0.513333,0
+S13_low_volume_group,Transport,3,M7_geometric_rahc_hdps,3.573119,1,0.35,1,0,0.513333,0
+S13_low_volume_group,Transport,3,M8_rb_grahc_hdps,3.573119,1,0.35,1,0,0.513333,0
+S13_low_volume_group,Transport,3,M6_controlled_rahc_hdps,3.753008,1,0.35,1,0,0.513333,0
+S14_few_historical_incidents,Library,7,M1_raw_no_calib,1,7,0.704818,5.772995,0,0.736445,0
+S14_few_historical_incidents,Library,7,M2_neff_only,1,6.944793,0.702748,5.727619,0,0.735824,0.000466
+S14_few_historical_incidents,Library,7,M3_raw_propensity_only,5.727619,1.225101,0.386799,1.007984,0,0.524373,0.002733
+S14_few_historical_incidents,Library,7,M4_baseline_hdps,5.727619,1.215363,0.385289,1,0,0.52392,0.002676
+S14_few_historical_incidents,Library,7,M5_rahc_hdps,2.804137,2.488589,0.515511,2.046999,0,0.562987,0.003835
+S14_few_historical_incidents,Library,7,M6_linear_interpolation,4.265878,1.632461,0.438957,1.343061,0,0.54002,0.00289
+S14_few_historical_incidents,Library,7,M7_geometric_rahc_hdps,4.006699,1.738708,0.4504,1.430398,0,0.543453,0.003082
+S14_few_historical_incidents,Library,7,M8_rb_grahc_hdps,4.006699,1.738708,0.4504,1.430398,0,0.543453,0.003082
+S14_few_historical_incidents,Library,7,M6_controlled_rahc_hdps,4.265878,1.632461,0.438957,1.343061,0,0.54002,0.00289
+S15_genuine_high_priority,Lab Complex,6,M1_raw_no_calib,1,6,0.74234,5.27631,0,0.943702,0
+S15_genuine_high_priority,Lab Complex,6,M2_neff_only,1,5.942816,0.74046,5.226,0,0.943138,0.000535
+S15_genuine_high_priority,Lab Complex,6,M3_raw_propensity_only,5.226,1.154466,0.519051,1.009704,0,0.876715,0.003068
+S15_genuine_high_priority,Lab Complex,6,M4_baseline_hdps,5.226,1.143388,0.517708,1,0,0.876312,0.003045
+S15_genuine_high_priority,Lab Complex,6,M5_rahc_hdps,3.001112,1.996584,0.592735,1.744707,0,0.898821,0.003749
+S15_genuine_high_priority,Lab Complex,6,M6_linear_interpolation,4.113556,1.453718,0.550055,1.271013,0,0.886017,0.003256
+S15_genuine_high_priority,Lab Complex,6,M7_geometric_rahc_hdps,3.959741,1.51072,0.555221,1.320699,0,0.887566,0.003347
+S15_genuine_high_priority,Lab Complex,6,M8_rb_grahc_hdps,3.959741,1.51072,0.555221,1.320699,0,0.887566,0.003347
+S15_genuine_high_priority,Lab Complex,6,M6_controlled_rahc_hdps,4.113556,1.453718,0.550055,1.271013,0,0.886017,0.003256
+S16_high_dep_clean_hist,Lab Complex,16,M1_raw_no_calib,1,16,0.927778,16,0,0.803333,0
+S16_high_dep_clean_hist,Lab Complex,16,M2_neff_only,1,1.056485,0.354454,1.056485,0,0.51467,0.000304
+S16_high_dep_clean_hist,Lab Complex,16,M3_raw_propensity_only,5.226,3.078578,0.583747,3.078578,0,0.583457,0.004727
+S16_high_dep_clean_hist,Lab Complex,16,M4_baseline_hdps,5.226,1,0.35,1,0,0.513333,0
+S16_high_dep_clean_hist,Lab Complex,16,M5_rahc_hdps,3.001112,1,0.35,1,0,0.513333,0
+S16_high_dep_clean_hist,Lab Complex,16,M6_linear_interpolation,4.113556,1,0.35,1,0,0.513333,0
+S16_high_dep_clean_hist,Lab Complex,16,M7_geometric_rahc_hdps,3.959741,1,0.35,1,0,0.513333,0
+S16_high_dep_clean_hist,Lab Complex,16,M8_rb_grahc_hdps,3.959741,1,0.35,1,0,0.513333,0
+S16_high_dep_clean_hist,Lab Complex,16,M6_controlled_rahc_hdps,4.113556,1,0.35,1,0,0.513333,0
+S17_clean_curr_contam_hist,Mess Hall,12,M1_raw_no_calib,1,12,0.849334,11.781423,0,0.7798,0
+S17_clean_curr_contam_hist,Mess Hall,12,M2_neff_only,1,11.815179,0.845104,11.600386,0,0.778531,0.000508
+S17_clean_curr_contam_hist,Mess Hall,12,M3_raw_propensity_only,11.923636,1.026927,0.35519,1.007031,0,0.51489,0.002343
+S17_clean_curr_contam_hist,Mess Hall,12,M4_baseline_hdps,11.923636,1.019549,0.353781,1,0,0.514467,0.001913
+S17_clean_curr_contam_hist,Mess Hall,12,M5_rahc_hdps,1.915668,6.174418,0.714875,6.061502,0,0.739462,0.002121
+S17_clean_curr_contam_hist,Mess Hall,12,M6_linear_interpolation,6.919652,1.71113,0.457484,1.677805,0,0.545578,0.002809
+S17_clean_curr_contam_hist,Mess Hall,12,M7_geometric_rahc_hdps,4.776993,2.475817,0.531664,2.428839,0,0.567832,0.00195
+S17_clean_curr_contam_hist,Mess Hall,12,M8_rb_grahc_hdps,4.776993,2.039099,0.492756,2,100,0.55616,0.001906
+S17_clean_curr_contam_hist,Mess Hall,12,M6_controlled_rahc_hdps,6.919652,1.71113,0.457484,1.677805,0,0.545578,0.002809
+S18_safety_flagged_burst,Mess Hall,10,M1_raw_no_calib,1,10,0.846034,10,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M2_neff_only,1,1.058368,0.503542,1.058368,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M3_raw_propensity_only,11.923636,1,0.5,1,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M4_baseline_hdps,11.923636,1,0.5,1,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M5_rahc_hdps,1.915668,1,0.5,1,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M6_linear_interpolation,6.919652,1,0.5,1,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M7_geometric_rahc_hdps,4.776993,1,0.5,1,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M8_rb_grahc_hdps,4.776993,1,0.5,1,0,1.375,0
+S18_safety_flagged_burst,Mess Hall,10,M6_controlled_rahc_hdps,6.919652,1,0.5,1,0,1.375,0
+S19_missing_neff_history,Main Block,9,M1_raw_no_calib,1,9,0.771456,6.494863,0,0.756437,0
+S19_missing_neff_history,Main Block,9,M2_neff_only,1,8.906981,0.768661,6.427619,0,0.755598,0.000624
+S19_missing_neff_history,Main Block,9,M3_raw_propensity_only,6.427619,1.401459,0.414654,1.010502,0,0.532729,0.00175
+S19_missing_neff_history,Main Block,9,M4_baseline_hdps,6.427619,1.386918,0.412536,1,0,0.532094,0.001726
+S19_missing_neff_history,Main Block,9,M5_rahc_hdps,3.600988,2.474874,0.523434,1.785404,0,0.565364,0.001377
+S19_missing_neff_history,Main Block,9,M6_linear_interpolation,5.014304,1.777331,0.460049,1.281747,0,0.546348,0.001411
+S19_missing_neff_history,Main Block,9,M7_geometric_rahc_hdps,4.810551,1.852509,0.467985,1.336063,0,0.548729,0.001338
+S19_missing_neff_history,Main Block,9,M8_rb_grahc_hdps,4.810551,1.852509,0.467985,1.336063,0,0.548729,0.001338
+S19_missing_neff_history,Main Block,9,M6_controlled_rahc_hdps,5.014304,1.777331,0.460049,1.281747,0,0.546348,0.001411
