@@ -1,0 +1,5 @@
+component_effect,delta_ndcg5,delta_coord_infl
+Semantic vs Lexical (under BASELINE),0.007569,-0.014179
+Hybrid vs Lexical (under BASELINE),0.007569,-0.014179
+RB-GRAHC vs BASELINE (under Lexical),0.0,0.008083
+RB-GRAHC vs BASELINE (under Hybrid),0.181432,0.0

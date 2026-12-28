@@ -1,0 +1,37 @@
+{
+  "lexical_blind_spot_paraphrased_coord": "Lexical FNR on paraphrased coordination (G04) = 97.0% vs Semantic = 0.0% vs Hybrid = 0.0%.",
+  "similar_independent_false_positives": "FPR on genuinely independent similar-text incidents (G02): Lexical = 51.2%, Semantic = 33.8%, Hybrid = 45.5%.",
+  "dispersed_coordination_decay": "Coordinated reports dispersed beyond tau=24h naturally decay exp(-dt/24) toward 0 under all three text-temporal estimators without behavioral/identity signals.",
+  "prior_student_t_ci_skew": [
+    {
+      "metric_slice": "A_NORMAL_INDEP",
+      "comparison": "M7_GEOMETRIC_minus_M6_LINEAR",
+      "reason": "Discrete Medium->High SLA step jump (72h->24h, +0.1167 aging term) creates extreme right skew; Student-t CI crosses zero while 30/30 pairs are strictly positive and bootstrap 95% CI is strictly > 0.",
+      "student_t_ci95": [
+        -0.001232,
+        0.020887
+      ],
+      "bootstrap_ci95": [
+        0.002013,
+        0.021505
+      ],
+      "min_diff": 0.00151,
+      "max_diff": 0.118873
+    },
+    {
+      "metric_slice": "A_NORMAL_INDEP",
+      "comparison": "M8_RB_GRAHC_minus_M6_LINEAR",
+      "reason": "Discrete Medium->High SLA step jump (72h->24h, +0.1167 aging term) creates extreme right skew; Student-t CI crosses zero while 30/30 pairs are strictly positive and bootstrap 95% CI is strictly > 0.",
+      "student_t_ci95": [
+        -0.001232,
+        0.020887
+      ],
+      "bootstrap_ci95": [
+        0.002011,
+        0.021518
+      ],
+      "min_diff": 0.00151,
+      "max_diff": 0.118873
+    }
+  ]
+}

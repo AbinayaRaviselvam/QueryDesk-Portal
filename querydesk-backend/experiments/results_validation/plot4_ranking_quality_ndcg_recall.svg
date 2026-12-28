@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+<rect width="920" height="440" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.title{font-size:15.5px;font-weight:700}.sub{font-size:11px;fill:#475569}.ax{font-size:10.5px;fill:#334155}.val{font-size:9px;fill:#0f172a}.leg{font-size:11px}</style>
+<text x="74" y="27" class="title">Plot 4: Ground-Truth Ranking Quality on Unseen Test Seeds (n=30)</text>
+<text x="74" y="45" class="sub">RB-GRAHC params tuned strictly on dev seeds (alpha=0.5, lambda=1.5).</text>
+<rect x="74" y="54" width="12" height="12" rx="2" fill="#2563eb"/>
+<text x="90" y="64" class="leg">NDCG@5</text>
+<rect x="150.8" y="54" width="12" height="12" rx="2" fill="#0ea5e9"/>
+<text x="166.8" y="64" class="leg">NDCG@10</text>
+<rect x="234.4" y="54" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="250.4" y="64" class="leg">Recall@5</text>
+<line x1="74" y1="340.0" x2="888" y2="340.0" stroke="#475569" stroke-width="1"/>
+<text x="66" y="344.0" text-anchor="end" class="ax">0.00</text>
+<line x1="74" y1="287.6" x2="888" y2="287.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="291.6" text-anchor="end" class="ax">0.21</text>
+<line x1="74" y1="235.2" x2="888" y2="235.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="239.2" text-anchor="end" class="ax">0.42</text>
+<line x1="74" y1="182.8" x2="888" y2="182.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="186.8" text-anchor="end" class="ax">0.63</text>
+<line x1="74" y1="130.4" x2="888" y2="130.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="134.4" text-anchor="end" class="ax">0.84</text>
+<line x1="74" y1="78.0" x2="888" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="82.0" text-anchor="end" class="ax">1.05</text>
+<line x1="74" y1="78" x2="74" y2="340" stroke="#475569" stroke-width="1.2"/>
+<text x="18" y="209.0" text-anchor="middle" transform="rotate(-90 18 209.0)" class="ax" font-weight="600">Ranking Score</text>
+<rect x="93.0" y="137.8" width="29.9" height="202.2" rx="2" fill="#2563eb"/>
+<text x="107.9" y="134.8" text-anchor="middle" class="val">0.810</text>
+<rect x="126.9" y="106.8" width="29.9" height="233.2" rx="2" fill="#0ea5e9"/>
+<text x="141.8" y="103.8" text-anchor="middle" class="val">0.934</text>
+<rect x="160.8" y="173.6" width="29.9" height="166.4" rx="2" fill="#f59e0b"/>
+<text x="175.7" y="170.6" text-anchor="middle" class="val">0.667</text>
+<text x="141.8" y="356" text-anchor="end" transform="rotate(-22 141.8 356)" class="ax">BASE_LEX</text>
+<rect x="228.7" y="135.9" width="29.9" height="204.1" rx="2" fill="#2563eb"/>
+<text x="243.6" y="132.9" text-anchor="middle" class="val">0.818</text>
+<rect x="262.6" y="106.7" width="29.9" height="233.3" rx="2" fill="#0ea5e9"/>
+<text x="277.5" y="103.7" text-anchor="middle" class="val">0.935</text>
+<rect x="296.4" y="173.6" width="29.9" height="166.4" rx="2" fill="#f59e0b"/>
+<text x="311.4" y="170.6" text-anchor="middle" class="val">0.667</text>
+<text x="277.5" y="356" text-anchor="end" transform="rotate(-22 277.5 356)" class="ax">BASE_SEM</text>
+<rect x="364.3" y="135.9" width="29.9" height="204.1" rx="2" fill="#2563eb"/>
+<text x="379.3" y="132.9" text-anchor="middle" class="val">0.818</text>
+<rect x="398.2" y="106.7" width="29.9" height="233.3" rx="2" fill="#0ea5e9"/>
+<text x="413.2" y="103.7" text-anchor="middle" class="val">0.935</text>
+<rect x="432.1" y="173.6" width="29.9" height="166.4" rx="2" fill="#f59e0b"/>
+<text x="447.1" y="170.6" text-anchor="middle" class="val">0.667</text>
+<text x="413.2" y="356" text-anchor="end" transform="rotate(-22 413.2 356)" class="ax">BASE_HYB</text>
+<rect x="500.0" y="137.8" width="29.9" height="202.2" rx="2" fill="#2563eb"/>
+<text x="514.9" y="134.8" text-anchor="middle" class="val">0.810</text>
+<rect x="533.9" y="102.6" width="29.9" height="237.4" rx="2" fill="#0ea5e9"/>
+<text x="548.8" y="99.6" text-anchor="middle" class="val">0.951</text>
+<rect x="567.8" y="173.6" width="29.9" height="166.4" rx="2" fill="#f59e0b"/>
+<text x="582.7" y="170.6" text-anchor="middle" class="val">0.667</text>
+<text x="548.8" y="356" text-anchor="end" transform="rotate(-22 548.8 356)" class="ax">RBG_LEX</text>
+<rect x="635.7" y="90.5" width="29.9" height="249.5" rx="2" fill="#2563eb"/>
+<text x="650.6" y="88.0" text-anchor="middle" class="val">1.000</text>
+<rect x="669.6" y="93.1" width="29.9" height="246.9" rx="2" fill="#0ea5e9"/>
+<text x="684.5" y="90.1" text-anchor="middle" class="val">0.989</text>
+<rect x="703.4" y="132.1" width="29.9" height="207.9" rx="2" fill="#f59e0b"/>
+<text x="718.4" y="129.1" text-anchor="middle" class="val">0.833</text>
+<text x="684.5" y="356" text-anchor="end" transform="rotate(-22 684.5 356)" class="ax">RBG_SEM</text>
+<rect x="771.3" y="90.6" width="29.9" height="249.4" rx="2" fill="#2563eb"/>
+<text x="786.3" y="88.0" text-anchor="middle" class="val">1.000</text>
+<rect x="805.2" y="91.3" width="29.9" height="248.7" rx="2" fill="#0ea5e9"/>
+<text x="820.2" y="88.3" text-anchor="middle" class="val">0.997</text>
+<rect x="839.1" y="132.1" width="29.9" height="207.9" rx="2" fill="#f59e0b"/>
+<text x="854.1" y="129.1" text-anchor="middle" class="val">0.833</text>
+<text x="820.2" y="356" text-anchor="end" transform="rotate(-22 820.2 356)" class="ax">RBG_HYB</text>
+</svg>

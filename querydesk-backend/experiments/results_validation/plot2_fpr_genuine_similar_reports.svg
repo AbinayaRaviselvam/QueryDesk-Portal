@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
+<rect width="920" height="440" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.title{font-size:15.5px;font-weight:700}.sub{font-size:11px;fill:#475569}.ax{font-size:10.5px;fill:#334155}.val{font-size:9px;fill:#0f172a}.leg{font-size:11px}</style>
+<text x="74" y="27" class="title">Plot 2: False-Positive Rate on Genuine Independent Reports (Test, n=30)</text>
+<text x="74" y="45" class="sub">Lower is better. G02 contains different incidents with boilerplate wording.</text>
+<rect x="74" y="54" width="12" height="12" rx="2" fill="#64748b"/>
+<text x="90" y="64" class="leg">Lexical</text>
+<rect x="157.6" y="54" width="12" height="12" rx="2" fill="#0ea5e9"/>
+<text x="173.6" y="64" class="leg">Semantic (MiniLM)</text>
+<rect x="309.2" y="54" width="12" height="12" rx="2" fill="#0f766e"/>
+<text x="325.2" y="64" class="leg">Hybrid (0.3/0.7)</text>
+<line x1="74" y1="340.0" x2="888" y2="340.0" stroke="#475569" stroke-width="1"/>
+<text x="66" y="344.0" text-anchor="end" class="ax">0.00</text>
+<line x1="74" y1="287.6" x2="888" y2="287.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="291.6" text-anchor="end" class="ax">0.20</text>
+<line x1="74" y1="235.2" x2="888" y2="235.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="239.2" text-anchor="end" class="ax">0.40</text>
+<line x1="74" y1="182.8" x2="888" y2="182.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="186.8" text-anchor="end" class="ax">0.60</text>
+<line x1="74" y1="130.4" x2="888" y2="130.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="134.4" text-anchor="end" class="ax">0.80</text>
+<line x1="74" y1="78.0" x2="888" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="82.0" text-anchor="end" class="ax">1.00</text>
+<line x1="74" y1="78" x2="74" y2="340" stroke="#475569" stroke-width="1.2"/>
+<text x="18" y="209.0" text-anchor="middle" transform="rotate(-90 18 209.0)" class="ax" font-weight="600">False-Positive Rate</text>
+<rect x="131.0" y="324.2" width="95.0" height="15.8" rx="2" fill="#64748b"/>
+<text x="178.5" y="321.2" text-anchor="middle" class="val">0.060</text>
+<rect x="230.0" y="326.6" width="95.0" height="13.4" rx="2" fill="#0ea5e9"/>
+<text x="277.5" y="323.6" text-anchor="middle" class="val">0.051</text>
+<rect x="329.0" y="320.9" width="95.0" height="19.1" rx="2" fill="#0f766e"/>
+<text x="376.5" y="317.9" text-anchor="middle" class="val">0.073</text>
+<text x="277.5" y="356" text-anchor="end" transform="rotate(-22 277.5 356)" class="ax">All Indep. (G01,G02,G07,G08,G09)</text>
+<rect x="538.0" y="205.9" width="95.0" height="134.1" rx="2" fill="#64748b"/>
+<text x="585.5" y="202.9" text-anchor="middle" class="val">0.512</text>
+<rect x="637.0" y="251.4" width="95.0" height="88.6" rx="2" fill="#0ea5e9"/>
+<text x="684.5" y="248.4" text-anchor="middle" class="val">0.338</text>
+<rect x="736.0" y="220.8" width="95.0" height="119.2" rx="2" fill="#0f766e"/>
+<text x="783.5" y="217.8" text-anchor="middle" class="val">0.455</text>
+<text x="684.5" y="356" text-anchor="end" transform="rotate(-22 684.5 356)" class="ax">Similar Diff. Incidents (G02)</text>
+</svg>

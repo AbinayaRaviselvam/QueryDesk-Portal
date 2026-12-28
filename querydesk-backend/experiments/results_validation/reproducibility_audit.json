@@ -1,0 +1,46 @@
+{
+  "prior_experiment_dir": "F:\\My Projects\\QueryDesk Final - Copy\\querydesk\\querydesk-backend\\experiments\\results_geometric",
+  "git_commit": "4ac697e50759c814209c67327ec2e51641aeb4a7",
+  "seed_count": 30,
+  "unique_seed_dataset_hashes": 30,
+  "all_seeds_distinct": true,
+  "scenario_count": 19,
+  "per_seed_scenario_rows": 570,
+  "expected_model_level_observations_30x19x8": 4560,
+  "prior_per_seed_stored_wide_rows": 570,
+  "prior_eight_model_ablation_m1_m8_rows": 152,
+  "wilcoxon_W_mismatches_vs_scipy": 0,
+  "ci_anomalies_detected": [
+    {
+      "metric_slice": "A_NORMAL_INDEP",
+      "comparison": "M7_GEOMETRIC_minus_M6_LINEAR",
+      "reason": "Discrete Medium->High SLA step jump (72h->24h, +0.1167 aging term) creates extreme right skew; Student-t CI crosses zero while 30/30 pairs are strictly positive and bootstrap 95% CI is strictly > 0.",
+      "student_t_ci95": [
+        -0.001232,
+        0.020887
+      ],
+      "bootstrap_ci95": [
+        0.002013,
+        0.021505
+      ],
+      "min_diff": 0.00151,
+      "max_diff": 0.118873
+    },
+    {
+      "metric_slice": "A_NORMAL_INDEP",
+      "comparison": "M8_RB_GRAHC_minus_M6_LINEAR",
+      "reason": "Discrete Medium->High SLA step jump (72h->24h, +0.1167 aging term) creates extreme right skew; Student-t CI crosses zero while 30/30 pairs are strictly positive and bootstrap 95% CI is strictly > 0.",
+      "student_t_ci95": [
+        -0.001232,
+        0.020887
+      ],
+      "bootstrap_ci95": [
+        0.002011,
+        0.021518
+      ],
+      "min_diff": 0.00151,
+      "max_diff": 0.118873
+    }
+  ],
+  "note_on_wide_vs_long_storage": "Prior per_seed_results.csv stored 570 wide rows (30x19) with M4-M8 columns instead of 4,560 long rows (30x19x8). This validation study stores long-format per_seed_model_observations.csv explicitly."
+}

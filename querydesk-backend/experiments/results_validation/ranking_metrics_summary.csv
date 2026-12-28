@@ -1,0 +1,9 @@
+model,calibration,estimator,ndcg5_mean,ndcg5_sd,ndcg10_mean,ndcg10_sd,recall3_mean,recall5_mean,coord_inflation_mean,indep_retention_mean,contam_clean_score_mean
+M_BASE_LEX,BASELINE,lexical,0.8105,0.0,0.9345,0.0,0.5,0.6667,0.0142,0.7143,0.5133
+M_BASE_SEM,BASELINE,semantic,0.818,0.0,0.935,0.0,0.5,0.6667,0.0,0.801,0.5133
+M_BASE_HYB,BASELINE,hybrid,0.818,0.0,0.935,0.0,0.5,0.6667,0.0,0.7689,0.5133
+M_RBG_LEX,RB_GRAHC,lexical,0.8105,0.0,0.9514,0.0,0.5,0.6667,0.0223,0.7856,0.5361
+M_RBG_SEM,RB_GRAHC,semantic,1.0,0.0,0.9894,0.0022,0.5,0.8333,0.0,0.8173,0.5265
+M_RBG_HYB,RB_GRAHC,hybrid,0.9995,0.0029,0.9966,0.0034,0.5,0.8333,0.0,0.7898,0.5308
+REF_RAHC_HYB,RAHC,hybrid,1.0,0.0,0.9978,0.0007,0.5,0.8333,0.0,0.86,0.5816
+REF_NEFF_HYB,NEFF_ONLY,hybrid,1.0,0.0,0.9987,0.002,0.5,0.8333,0.0207,1.0,0.7217
