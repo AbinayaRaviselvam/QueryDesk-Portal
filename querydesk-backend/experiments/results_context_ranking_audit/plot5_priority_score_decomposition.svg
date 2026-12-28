@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 5: Priority-Score Component Decomposition (BASE_LEX, Seed 20280201)</text>
+<text x="70" y="45" class="s">AHP severity (0.45) + urgency (0.25) dominate impact (0.30) and explain model ties.</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#1e293b"/>
+<text x="85" y="63" class="l">Severity (0.45)</text>
+<rect x="205.0" y="54" width="11" height="11" rx="2" fill="#475569"/>
+<text x="220.0" y="63" class="l">Urgency (0.25)</text>
+<rect x="333.2" y="54" width="11" height="11" rx="2" fill="#0ea5e9"/>
+<text x="348.2" y="63" class="l">Impact (0.30)</text>
+<rect x="454.59999999999997" y="54" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="469.59999999999997" y="63" class="l">SLA Aging (12h)</text>
+<line x1="70" y1="328.0" x2="948" y2="328.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.0" x2="948" y2="278.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.0" text-anchor="end" class="a">0.20</text>
+<line x1="70" y1="228.0" x2="948" y2="228.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.0" text-anchor="end" class="a">0.39</text>
+<line x1="70" y1="178.0" x2="948" y2="178.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="182.0" text-anchor="end" class="a">0.59</text>
+<line x1="70" y1="128.0" x2="948" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="132.0" text-anchor="end" class="a">0.78</text>
+<line x1="70" y1="78.0" x2="948" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="82.0" text-anchor="end" class="a">0.98</text>
+<rect x="86.7" y="238.0" width="54.4" height="90.0" fill="#1e293b"/>
+<rect x="86.7" y="188.1" width="54.4" height="50.0" fill="#475569"/>
+<rect x="86.7" y="149.6" width="54.4" height="38.4" fill="#0ea5e9"/>
+<rect x="86.7" y="104.8" width="54.4" height="44.8" fill="#f59e0b"/>
+<text x="113.9" y="342" text-anchor="end" transform="rotate(-28 113.9 342)" class="a">HN09_legit</text>
+<rect x="174.5" y="238.0" width="54.4" height="90.0" fill="#1e293b"/>
+<rect x="174.5" y="188.1" width="54.4" height="50.0" fill="#475569"/>
+<rect x="174.5" y="157.3" width="54.4" height="30.8" fill="#0ea5e9"/>
+<rect x="174.5" y="112.5" width="54.4" height="44.8" fill="#f59e0b"/>
+<text x="201.7" y="342" text-anchor="end" transform="rotate(-28 201.7 342)" class="a">HN01_indep</text>
+<rect x="262.3" y="238.0" width="54.4" height="90.0" fill="#1e293b"/>
+<rect x="262.3" y="188.1" width="54.4" height="50.0" fill="#475569"/>
+<rect x="262.3" y="161.2" width="54.4" height="26.9" fill="#0ea5e9"/>
+<rect x="262.3" y="116.3" width="54.4" height="44.8" fill="#f59e0b"/>
+<text x="289.5" y="342" text-anchor="end" transform="rotate(-28 289.5 342)" class="a">HN03_same_</text>
+<rect x="350.1" y="270.3" width="54.4" height="57.7" fill="#1e293b"/>
+<rect x="350.1" y="238.3" width="54.4" height="32.0" fill="#475569"/>
+<rect x="350.1" y="188.3" width="54.4" height="50.0" fill="#0ea5e9"/>
+<rect x="350.1" y="173.4" width="54.4" height="14.9" fill="#f59e0b"/>
+<text x="377.3" y="342" text-anchor="end" transform="rotate(-28 377.3 342)" class="a">HN10_adver</text>
+<rect x="437.9" y="270.3" width="54.4" height="57.7" fill="#1e293b"/>
+<rect x="437.9" y="238.3" width="54.4" height="32.0" fill="#475569"/>
+<rect x="437.9" y="211.4" width="54.4" height="26.9" fill="#0ea5e9"/>
+<rect x="437.9" y="196.5" width="54.4" height="14.9" fill="#f59e0b"/>
+<text x="465.1" y="342" text-anchor="end" transform="rotate(-28 465.1 342)" class="a">HN04_coord</text>
+<rect x="525.7" y="270.3" width="54.4" height="57.7" fill="#1e293b"/>
+<rect x="525.7" y="238.3" width="54.4" height="32.0" fill="#475569"/>
+<rect x="525.7" y="211.4" width="54.4" height="26.9" fill="#0ea5e9"/>
+<rect x="525.7" y="196.5" width="54.4" height="14.9" fill="#f59e0b"/>
+<text x="552.9" y="342" text-anchor="end" transform="rotate(-28 552.9 342)" class="a">HN05_coord</text>
+<rect x="613.5" y="270.3" width="54.4" height="57.7" fill="#1e293b"/>
+<rect x="613.5" y="238.3" width="54.4" height="32.0" fill="#475569"/>
+<rect x="613.5" y="215.2" width="54.4" height="23.1" fill="#0ea5e9"/>
+<rect x="613.5" y="200.3" width="54.4" height="14.9" fill="#f59e0b"/>
+<text x="640.7" y="342" text-anchor="end" transform="rotate(-28 640.7 342)" class="a">HN02_diff_</text>
+<rect x="701.3" y="270.3" width="54.4" height="57.7" fill="#1e293b"/>
+<rect x="701.3" y="238.3" width="54.4" height="32.0" fill="#475569"/>
+<rect x="701.3" y="215.2" width="54.4" height="23.1" fill="#0ea5e9"/>
+<rect x="701.3" y="200.3" width="54.4" height="14.9" fill="#f59e0b"/>
+<text x="728.5" y="342" text-anchor="end" transform="rotate(-28 728.5 342)" class="a">HN06_same_</text>
+<rect x="789.1" y="270.3" width="54.4" height="57.7" fill="#1e293b"/>
+<rect x="789.1" y="238.3" width="54.4" height="32.0" fill="#475569"/>
+<rect x="789.1" y="215.2" width="54.4" height="23.1" fill="#0ea5e9"/>
+<rect x="789.1" y="200.3" width="54.4" height="14.9" fill="#f59e0b"/>
+<text x="816.3" y="342" text-anchor="end" transform="rotate(-28 816.3 342)" class="a">HN07_simil</text>
+<rect x="876.9" y="270.3" width="54.4" height="57.7" fill="#1e293b"/>
+<rect x="876.9" y="238.3" width="54.4" height="32.0" fill="#475569"/>
+<rect x="876.9" y="222.9" width="54.4" height="15.4" fill="#0ea5e9"/>
+<rect x="876.9" y="208.0" width="54.4" height="14.9" fill="#f59e0b"/>
+<text x="904.1" y="342" text-anchor="end" transform="rotate(-28 904.1 342)" class="a">HN08_singl</text>
+<line x1="70" y1="78" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+</svg>

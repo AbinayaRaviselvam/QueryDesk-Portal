@@ -1,0 +1,25 @@
+{
+  "context_aware_formula": "s_ctx(a,b) = [0.3 * lex(a,b) + 0.7 * clip(cos(e_a, e_b), 0, 1)] * loc_factor * unit_factor * exp(-|t_a - t_b| / 24h)",
+  "feature_weights": {
+    "lexical_overlap": 0.3,
+    "semantic_cosine": 0.7,
+    "loc_mismatch_factor": 0.25,
+    "unit_mismatch_factor": 0.2,
+    "tau_hours": 24.0
+  },
+  "submission_time_availability": {
+    "title_description_text": "AVAILABLE in Complaint schema (models/Complaint.js).",
+    "createdAt_timestamp": "AVAILABLE in Complaint schema (timestamps: true).",
+    "group_location": "AVAILABLE in Complaint schema (derived from detectGroup(text, category) at creation time).",
+    "reporter_id_user": "AVAILABLE in Complaint schema (user ObjectId/Number; authenticated account only, never exposed to regular users).",
+    "subunit_token_regex": "UNRELIABLE in real complaints \u2014 no dedicated schema field exists; parsed via regex /(room|desk|chair|bench|stool|sink|bay|table|suite|cabin) (\\w+)/.",
+    "incident_id_coord_group_dep_label": "GROUND-TRUTH ONLY \u2014 strictly EXCLUDED from all estimators."
+  },
+  "synthetic_subunit_artifact_finding": {
+    "test_HN06_regex_match_rate": "5/5 (100%)",
+    "test_non_HN06_regex_match_rate": "6/43 (14.0%)",
+    "implication": "Because HN06 sentences systematically embedded 'sink one/three/five/seven/nine' while other categories mostly lacked unit tokens, subunit mismatch acts as a strong synthetic cue that may under-generalize on unstructured real-world complaints."
+  },
+  "prior_threshold_0100_root_cause": "run_hard_negative_study.py searched np.linspace(0.10, 0.85, 31). Because prevalence is low (~31.7%) and HN04 delayed paraphrases decay strongly via exp(-dt/24), maximizing F1 on dev hit the LOWER search boundary t=0.10 for lexical, semantic, and hybrid.",
+  "production_score_clipping_finding": "utils/hdps.js computeAgedScore() does NOT clip agedScore to [0,1]; agedScore = baseScore + agingTerm is unclipped. Clipped [0,1] scores are reported separately here as a diagnostic."
+}

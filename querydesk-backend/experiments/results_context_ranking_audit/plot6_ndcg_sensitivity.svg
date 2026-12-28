@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 6: NDCG@5 Sensitivity to Score Weights &amp; Aging (Test, n=30)</text>
+<text x="70" y="45" class="s">Research-only sensitivity; production weights remain unchanged.</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#64748b"/>
+<text x="85" y="63" class="l">BASE_LEX</text>
+<rect x="155.0" y="54" width="11" height="11" rx="2" fill="#0f766e"/>
+<text x="170.0" y="63" class="l">RBG_CTX</text>
+<rect x="233.5" y="54" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="248.5" y="63" class="l">ORACLE</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">0.21</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">0.42</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">0.63</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">0.84</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">1.05</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">NDCG@5</text>
+<rect x="83.9" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#64748b"/>
+<rect x="117.3" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#0f766e"/>
+<rect x="150.7" y="119.1" width="31.4" height="208.9" rx="1.5" fill="#2563eb"/>
+<text x="133.0" y="342" text-anchor="end" transform="rotate(-28 133.0 342)" class="a">REF_PROD_0.45_</text>
+<rect x="209.9" y="148.0" width="31.4" height="180.0" rx="1.5" fill="#64748b"/>
+<rect x="243.3" y="148.0" width="31.4" height="180.0" rx="1.5" fill="#0f766e"/>
+<rect x="276.7" y="128.3" width="31.4" height="199.7" rx="1.5" fill="#2563eb"/>
+<text x="259.0" y="342" text-anchor="end" transform="rotate(-28 259.0 342)" class="a">LOW_SEV_0.25_0</text>
+<rect x="335.9" y="195.4" width="31.4" height="132.6" rx="1.5" fill="#64748b"/>
+<rect x="369.3" y="195.4" width="31.4" height="132.6" rx="1.5" fill="#0f766e"/>
+<rect x="402.7" y="144.4" width="31.4" height="183.6" rx="1.5" fill="#2563eb"/>
+<text x="385.0" y="342" text-anchor="end" transform="rotate(-28 385.0 342)" class="a">HIGH_IMP_0.20_</text>
+<rect x="461.9" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#64748b"/>
+<rect x="495.3" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#0f766e"/>
+<rect x="528.7" y="117.0" width="31.4" height="211.0" rx="1.5" fill="#2563eb"/>
+<text x="511.0" y="342" text-anchor="end" transform="rotate(-28 511.0 342)" class="a">SCOPE_HALF_0.5</text>
+<rect x="587.9" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#64748b"/>
+<rect x="621.3" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#0f766e"/>
+<rect x="654.7" y="117.0" width="31.4" height="211.0" rx="1.5" fill="#2563eb"/>
+<text x="637.0" y="342" text-anchor="end" transform="rotate(-28 637.0 342)" class="a">CROWD_BOOST_1.</text>
+<rect x="713.9" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#64748b"/>
+<rect x="747.3" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#0f766e"/>
+<rect x="780.7" y="119.1" width="31.4" height="208.9" rx="1.5" fill="#2563eb"/>
+<text x="763.0" y="342" text-anchor="end" transform="rotate(-28 763.0 342)" class="a">SMOOTH_AGING_O</text>
+<rect x="839.9" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#64748b"/>
+<rect x="873.3" y="136.9" width="31.4" height="191.1" rx="1.5" fill="#0f766e"/>
+<rect x="906.7" y="117.0" width="31.4" height="211.0" rx="1.5" fill="#2563eb"/>
+<text x="889.0" y="342" text-anchor="end" transform="rotate(-28 889.0 342)" class="a">LOW_SEV_HALF_S</text>
+</svg>
