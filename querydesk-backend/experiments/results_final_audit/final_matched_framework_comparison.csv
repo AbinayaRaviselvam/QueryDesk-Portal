@@ -1,0 +1,7 @@
+framework,dependency,calibration,scope,aging,ndcg5_uniform12h,ndcg5_sd_uniform,recall5_uniform12h,pairwise_acc_uniform12h,floor_activation_pct,unsupported_scope_base_inflation,HN09_emergency_mean_rank,HN10_adversarial_mean_rank,ndcg5_heterogeneous_age,ndcg5_sd_het_age,sla_induced_rank_changes_vs_step
+A_BASELINE_HDPS_LEX,lexical_only,BASELINE_HDPS,PROD_KEYWORD,STEP_PRODUCTION,0.8091,0.0,0.6,0.6286,95.33,0.135,1.0,4.0,0.6919,0.0324,0.0
+A2_BASELINE_HDPS_SEM_CTX,semantic_plus_location_subunit,BASELINE_HDPS,PROD_KEYWORD,STEP_PRODUCTION,0.8091,0.0,0.6,0.6286,100.0,0.135,1.0,4.0,0.6919,0.0324,0.0
+B_EFF_COUNT_ONLY,semantic_plus_location_subunit,EFF_COUNT_ONLY,PROD_KEYWORD,STEP_PRODUCTION,0.8994,0.0,0.8,0.8,0.0,0.135,1.0,4.0,0.7057,0.0199,0.0
+C_EFF_PLUS_CAPPED_KW,semantic_plus_location_subunit,EFF_COUNT_ONLY,CAPPED_KEYWORD,STEP_PRODUCTION,0.9398,0.0,0.8,0.8857,0.0,0.03,1.0,7.0,0.7057,0.0199,0.0
+D_EFF_PLUS_CONT_BOUNDED,semantic_plus_location_subunit,EFF_COUNT_ONLY,PROD_KEYWORD,CONTINUOUS_BOUNDED,0.8994,0.0,0.8,0.8,0.0,0.135,1.0,4.0,0.7397,0.0153,2.9
+E_EFF_PLUS_CAPPED_AND_CONT,semantic_plus_location_subunit,EFF_COUNT_ONLY,CAPPED_KEYWORD,CONTINUOUS_BOUNDED,0.9398,0.0,0.8,0.8857,0.0,0.03,1.0,7.0,0.7397,0.0153,1.87
