@@ -1,0 +1,38 @@
+{
+  "HN02_identical_templates_diff_incidents": {
+    "lexical": 1.0,
+    "semantic": 1.0,
+    "hybrid": 1.0,
+    "context_aware": 0.2244
+  },
+  "HN05_tanglish_fnr": {
+    "lexical": 0.8,
+    "semantic": 0.0,
+    "hybrid": 0.0,
+    "context_aware": 0.1633
+  },
+  "HN04_delayed_paraphrase_fnr": {
+    "lexical": 0.9556,
+    "semantic": 0.0556,
+    "hybrid": 0.16,
+    "context_aware": 0.72
+  },
+  "HN09_legit_burst_fpr": {
+    "lexical": 0.3333,
+    "semantic": 1.0,
+    "hybrid": 1.0,
+    "context_aware": 0.6
+  },
+  "HN06_same_loc_diff_unit_fpr": {
+    "lexical": 1.0,
+    "semantic": 1.0,
+    "hybrid": 1.0,
+    "context_aware": 0.0
+  },
+  "HN07_diff_loc_sim_fpr": {
+    "lexical": 1.0,
+    "semantic": 1.0,
+    "hybrid": 1.0,
+    "context_aware": 0.0
+  }
+}

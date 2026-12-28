@@ -1,0 +1,10 @@
+model,mode,estimator,ndcg3_mean,ndcg5_mean,ndcg10_mean,recall3_mean,recall5_mean,prec3_mean,prec5_mean,mrr_mean,ndcg5_sd
+BASE_LEX,BASELINE,lexical,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+BASE_SEM,BASELINE,semantic,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+BASE_HYB,BASELINE,hybrid,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+BASE_CTX,BASELINE,context_aware,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+RBG_LEX,RB_GRAHC,lexical,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+RBG_SEM,RB_GRAHC,semantic,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+RBG_HYB,RB_GRAHC,hybrid,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+RBG_CTX,RB_GRAHC,context_aware,1.0,0.8091,0.9553,0.6,0.6,1.0,0.6,1.0,0.0
+REF_ORACLE,RB_GRAHC,oracle,1.0,0.8844,0.9656,0.6,0.76,1.0,0.76,1.0,0.0314

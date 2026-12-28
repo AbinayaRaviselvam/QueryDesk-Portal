@@ -1,0 +1,31 @@
+{
+  "prior_validation_study_audit": {
+    "file": "F:\\My Projects\\QueryDesk Final - Copy\\querydesk\\querydesk-backend\\experiments\\run_validation_study.py",
+    "shared_text_bank_detected": true,
+    "template_overlap_across_splits": "100% \u2014 dev, val, and test sampled sentences from the SAME TEXT_BANK dictionary.",
+    "relevance_labels_depend_on_model_predictions": false,
+    "ranking_difficulty_note": "Previous NDCG@5=1.0000 was artificially easy because safety (G10) and clean high-vol (G07) always dominated burst scenarios once Mess Hall b_g was corrected."
+  },
+  "new_hard_negative_split_audit": {
+    "dev_unique_texts": 48,
+    "val_unique_texts": 48,
+    "test_unique_texts": 48,
+    "dev_vs_val": {
+      "exact_overlap": 0,
+      "near_dup_cos_ge_085": 0,
+      "max_cosine_sim": 0.5936
+    },
+    "dev_vs_test": {
+      "exact_overlap": 0,
+      "near_dup_cos_ge_085": 0,
+      "max_cosine_sim": 0.6469
+    },
+    "val_vs_test": {
+      "exact_overlap": 0,
+      "near_dup_cos_ge_085": 0,
+      "max_cosine_sim": 0.662
+    },
+    "template_family_overlap": 0,
+    "incident_id_leakage": 0
+  }
+}

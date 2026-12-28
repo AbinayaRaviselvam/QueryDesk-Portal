@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 3: NDCG@5 Across Models on Hard Template-Disjoint Test Split (n=30 Seeds)</text>
+<text x="70" y="45" class="s">Includes REF_ORACLE (true ground-truth independent count).</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="85" y="63" class="l">NDCG@5</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">0.21</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">0.42</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">0.63</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">0.84</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">1.05</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">NDCG@5</text>
+<rect x="80.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="119.0" y="342" text-anchor="end" transform="rotate(-28 119.0 342)" class="a">BASE_LEX</text>
+<rect x="178.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="217.0" y="342" text-anchor="end" transform="rotate(-28 217.0 342)" class="a">BASE_SEM</text>
+<rect x="276.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="315.0" y="342" text-anchor="end" transform="rotate(-28 315.0 342)" class="a">BASE_HYB</text>
+<rect x="374.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="413.0" y="342" text-anchor="end" transform="rotate(-28 413.0 342)" class="a">BASE_CTX</text>
+<rect x="472.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="511.0" y="342" text-anchor="end" transform="rotate(-28 511.0 342)" class="a">RBG_LEX</text>
+<rect x="570.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="609.0" y="342" text-anchor="end" transform="rotate(-28 609.0 342)" class="a">RBG_SEM</text>
+<rect x="668.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="707.0" y="342" text-anchor="end" transform="rotate(-28 707.0 342)" class="a">RBG_HYB</text>
+<rect x="766.8" y="136.9" width="76.4" height="191.1" rx="1.5" fill="#2563eb"/>
+<text x="805.0" y="342" text-anchor="end" transform="rotate(-28 805.0 342)" class="a">RBG_CTX</text>
+<rect x="864.8" y="119.1" width="76.4" height="208.9" rx="1.5" fill="#2563eb"/>
+<text x="903.0" y="342" text-anchor="end" transform="rotate(-28 903.0 342)" class="a">REF_ORACLE</text>
+</svg>

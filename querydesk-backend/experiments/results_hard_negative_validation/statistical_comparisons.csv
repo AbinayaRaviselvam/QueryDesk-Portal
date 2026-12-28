@@ -1,0 +1,17 @@
+metric,comparison,mean_diff,median_diff,boot_ci95_low,boot_ci95_high,wilcoxon_W,p_raw,rank_biserial_r,n_pos,n_neg,n_zero,p_holm
+ndcg5,BASE_SEM_minus_BASE_LEX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+ndcg5,BASE_CTX_minus_BASE_SEM,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+ndcg5,RBG_LEX_minus_BASE_LEX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+ndcg5,RBG_SEM_minus_BASE_SEM,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+ndcg5,RBG_SEM_minus_BASE_LEX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+ndcg5,RBG_HYB_minus_BASE_HYB,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+ndcg5,RBG_CTX_minus_BASE_CTX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+ndcg5,RBG_CTX_minus_RBG_SEM,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,BASE_SEM_minus_BASE_LEX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,BASE_CTX_minus_BASE_SEM,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,RBG_LEX_minus_BASE_LEX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,RBG_SEM_minus_BASE_SEM,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,RBG_SEM_minus_BASE_LEX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,RBG_HYB_minus_BASE_HYB,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,RBG_CTX_minus_BASE_CTX,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0
+mrr,RBG_CTX_minus_RBG_SEM,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,30,1.0

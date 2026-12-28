@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 4: Effective-Count (n_eff) MAE vs Ground Truth Independent Count</text>
+<text x="70" y="45" class="s">Lower is better; averaged across 30 unseen test seeds x 10 hard-negative scenarios.</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#dc2626"/>
+<text x="85" y="63" class="l">MAE</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">0.59</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">1.17</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">1.76</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">2.34</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">2.93</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">MAE (reports)</text>
+<rect x="94.3" y="122.7" width="172.0" height="205.3" rx="1.5" fill="#dc2626"/>
+<text x="180.2" y="342" text-anchor="end" transform="rotate(-28 180.2 342)" class="a">lexical</text>
+<rect x="314.8" y="121.3" width="172.0" height="206.7" rx="1.5" fill="#dc2626"/>
+<text x="400.8" y="342" text-anchor="end" transform="rotate(-28 400.8 342)" class="a">semantic</text>
+<rect x="535.3" y="121.9" width="172.0" height="206.1" rx="1.5" fill="#dc2626"/>
+<text x="621.2" y="342" text-anchor="end" transform="rotate(-28 621.2 342)" class="a">hybrid</text>
+<rect x="755.8" y="167.5" width="172.0" height="160.5" rx="1.5" fill="#dc2626"/>
+<text x="841.8" y="342" text-anchor="end" transform="rotate(-28 841.8 342)" class="a">context_aware</text>
+</svg>
