@@ -1,0 +1,10 @@
+pair_id,anon_complaint_a,anon_complaint_b,redacted_text_a,redacted_text_b,facility_relationship,coarse_timestamp_diff,same_reporter_authorized,label_annotator_1,confidence_1,evidence_1,annotator_id_1,label_annotator_2,annotator_id_2,adjudicated_label
+PAIR_001,CMP_F2D5CD45,CMP_DE567EEA,Water supply failure in Hostel Block [REDACTED],No water supply in Hostel Block [REDACTED],SAME_FACILITY,3-7d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_002,CMP_795E1054,CMP_9FB919CA,Electric shock hazard in mess kitchen,Mess food quality below standard,SAME_FACILITY,>7d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_003,CMP_61C738FE,CMP_4CD35EB8,Error in internal assessment marks,Timetable clash on Wednesday afternoon,SAME_FACILITY,>7d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_004,CMP_565D67B4,CMP_76CF6C05,Streetlight not working near Gate [REDACTED],Projector not working in Lab [REDACTED],DIFFERENT_FACILITY,3-7d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_005,CMP_565D67B4,CMP_24A24C4F,Streetlight not working near Gate [REDACTED],Ceiling fan not working in room [REDACTED],DIFFERENT_FACILITY,>7d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_006,CMP_EC494377,CMP_76CF6C05,Broken Projector Screen,Projector not working in Lab [REDACTED],SAME_FACILITY,3-7d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_007,CMP_EC494377,CMP_2268BFC0,Broken Projector Screen,Lab [REDACTED] need a software update,SAME_FACILITY,1-3d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_008,CMP_76CF6C05,CMP_24A24C4F,Projector not working in Lab [REDACTED],Ceiling fan not working in room [REDACTED],DIFFERENT_FACILITY,3-7d,UNKNOWN_NOT_EXPORTED,,,,,,,
+PAIR_009,CMP_76CF6C05,CMP_2268BFC0,Projector not working in Lab [REDACTED],Lab [REDACTED] need a software update,SAME_FACILITY,3-7d,UNKNOWN_NOT_EXPORTED,,,,,,,

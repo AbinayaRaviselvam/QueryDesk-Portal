@@ -1,0 +1,4 @@
+aging_variant,max_jump_at_24h,max_local_slope_at_24h,monotonic_in_time,aging_at_0pct_sla,aging_at_25pct_sla,aging_at_50pct_sla,aging_at_75pct_sla,aging_at_100pct_sla,aging_at_150pct_sla
+STEP_PRODUCTION,0.7002,3501.0,True,0.0,0.0875,0.175,0.2625,0.35,0.525
+CONTINUOUS_LINEAR,0.00044,2.2,True,0.0,0.04537,0.09074,0.13611,0.18148,0.27222
+CONTINUOUS_BOUNDED,0.000383,1.92,True,0.0,0.04531,0.09024,0.13442,0.17752,0.25928
