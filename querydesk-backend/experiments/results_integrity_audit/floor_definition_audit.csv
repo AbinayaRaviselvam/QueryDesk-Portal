@@ -1,0 +1,8 @@
+dataset,variant,total,strict_lt_1_before_floor_pct,le_1_before_floor_pct,eq_1_after_floor_pct,gt_1_after_floor_pct,discrepancy_note
+CHC_factorial,RAW_COUNT_ONLY,5940,0.0,3.03,3.03,96.97,nr=1 gives ratio=1.0 (never <1.0); prior <=1 counted equality as floor.
+CHC_factorial,EFF_COUNT_ONLY,5940,0.0,21.21,21.21,78.79,"ne=1.0 across all nr gives ratio=1.0 (21.21% equality, 0% strict <1.0)."
+CHC_factorial,EFF_PLUS_RAW_HIST,5940,63.79,68.64,68.64,31.36,Standard floor includes ratio < 1.0 plus boundary equality.
+CHC_factorial,EFF_PLUS_RAHC,5940,53.06,55.54,55.54,44.46,Standard floor includes ratio < 1.0 plus boundary equality.
+CHC_factorial,CENTERED_RAW_HIST,5940,21.68,28.54,28.54,71.46,Standard floor includes ratio < 1.0 plus boundary equality.
+CHC_factorial,CENTERED_EFFECTIVE_HIST,5940,19.87,27.07,27.07,72.93,Standard floor includes ratio < 1.0 plus boundary equality.
+CHC_factorial,SHRINKAGE_CENTERED_EFFECTIVE,5940,13.69,20.52,20.52,79.48,Standard floor includes ratio < 1.0 plus boundary equality.

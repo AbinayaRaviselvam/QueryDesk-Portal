@@ -1,0 +1,2 @@
+experiment,row_id,n_raw,n_eff,b_raw,b_eff,g_raw,g_eff,reason,included_in_original
+ALL_AUDITED,NONE,-,-,-,-,-,-,0 domain violations across 6762 audited input combinations.,False

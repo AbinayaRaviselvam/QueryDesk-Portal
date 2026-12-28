@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 5: Amplification Ratio (n_cal / n_eff) Across Reporting-Intensity Profiles</text>
+<text x="70" y="45" class="s">Values &gt; 1 indicate upward amplification on low-reporting groups; &lt; 1 = compression.</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#dc2626"/>
+<text x="85" y="63" class="l">BASELINE</text>
+<rect x="155.0" y="54" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="170.0" y="63" class="l">CTR_RAW</text>
+<rect x="233.5" y="54" width="11" height="11" rx="2" fill="#0ea5e9"/>
+<text x="248.5" y="63" class="l">CTR_EFF</text>
+<rect x="312.0" y="54" width="11" height="11" rx="2" fill="#0f766e"/>
+<text x="327.0" y="63" class="l">SH_CTR_EFF</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">0.72</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">1.44</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">2.16</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">2.88</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">3.60</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">n_cal / n_eff</text>
+<rect x="94.3" y="310.8" width="41.5" height="17.2" rx="1.5" fill="#dc2626"/>
+<rect x="137.8" y="259.1" width="41.5" height="68.9" rx="1.5" fill="#f59e0b"/>
+<rect x="181.2" y="259.1" width="41.5" height="68.9" rx="1.5" fill="#0ea5e9"/>
+<rect x="224.7" y="259.1" width="41.5" height="68.9" rx="1.5" fill="#0f766e"/>
+<text x="180.2" y="342" text-anchor="end" transform="rotate(-28 180.2 342)" class="a">average</text>
+<rect x="314.8" y="310.8" width="41.5" height="17.2" rx="1.5" fill="#dc2626"/>
+<rect x="358.3" y="299.3" width="41.5" height="28.7" rx="1.5" fill="#f59e0b"/>
+<rect x="401.8" y="299.3" width="41.5" height="28.7" rx="1.5" fill="#0ea5e9"/>
+<rect x="445.2" y="283.5" width="41.5" height="44.5" rx="1.5" fill="#0f766e"/>
+<text x="400.8" y="342" text-anchor="end" transform="rotate(-28 400.8 342)" class="a">high_reporting</text>
+<rect x="535.3" y="282.1" width="41.5" height="45.9" rx="1.5" fill="#dc2626"/>
+<rect x="578.8" y="98.4" width="41.5" height="229.6" rx="1.5" fill="#f59e0b"/>
+<rect x="622.2" y="184.5" width="41.5" height="143.5" rx="1.5" fill="#0ea5e9"/>
+<rect x="665.7" y="228.6" width="41.5" height="99.4" rx="1.5" fill="#0f766e"/>
+<text x="621.2" y="342" text-anchor="end" transform="rotate(-28 621.2 342)" class="a">low_reporting</text>
+<rect x="755.8" y="310.8" width="41.5" height="17.2" rx="1.5" fill="#dc2626"/>
+<rect x="799.3" y="306.5" width="41.5" height="21.5" rx="1.5" fill="#f59e0b"/>
+<rect x="842.8" y="195.5" width="41.5" height="132.5" rx="1.5" fill="#0ea5e9"/>
+<rect x="886.2" y="232.5" width="41.5" height="95.5" rx="1.5" fill="#0f766e"/>
+<text x="841.8" y="342" text-anchor="end" transform="rotate(-28 841.8 342)" class="a">high_dup_burst</text>
+</svg>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 1: Floor Activation Rate Across All 10 Calibration Variants</text>
+<text x="70" y="45" class="s">Controlled factorial invariant sweep (SHRINKAGE shown at alpha = 0.5).</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#dc2626"/>
+<text x="85" y="63" class="l">Floor Active (%)</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">21.00</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">42.00</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">63.00</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">84.00</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">105.00</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">Floor Active (%)</text>
+<rect x="79.7" y="320.8" width="68.8" height="7.2" rx="1.5" fill="#dc2626"/>
+<text x="114.1" y="342" text-anchor="end" transform="rotate(-28 114.1 342)" class="a">RAW_COUNT_ONL</text>
+<rect x="167.9" y="277.9" width="68.8" height="50.1" rx="1.5" fill="#dc2626"/>
+<text x="202.3" y="342" text-anchor="end" transform="rotate(-28 202.3 342)" class="a">EFF_COUNT_ONL</text>
+<rect x="256.1" y="165.9" width="68.8" height="162.1" rx="1.5" fill="#dc2626"/>
+<text x="290.5" y="342" text-anchor="end" transform="rotate(-28 290.5 342)" class="a">EFF_PLUS_RAW_</text>
+<rect x="344.3" y="196.8" width="68.8" height="131.2" rx="1.5" fill="#dc2626"/>
+<text x="378.7" y="342" text-anchor="end" transform="rotate(-28 378.7 342)" class="a">EFF_PLUS_RAHC</text>
+<rect x="432.5" y="182.2" width="68.8" height="145.8" rx="1.5" fill="#dc2626"/>
+<text x="466.9" y="342" text-anchor="end" transform="rotate(-28 466.9 342)" class="a">GEOMETRIC_RAH</text>
+<rect x="520.7" y="182.2" width="68.8" height="145.8" rx="1.5" fill="#dc2626"/>
+<text x="555.1" y="342" text-anchor="end" transform="rotate(-28 555.1 342)" class="a">RB_GRAHC</text>
+<rect x="608.9" y="260.6" width="68.8" height="67.4" rx="1.5" fill="#dc2626"/>
+<text x="643.3" y="342" text-anchor="end" transform="rotate(-28 643.3 342)" class="a">CTR_RAW_HIST</text>
+<rect x="697.1" y="264.1" width="68.8" height="63.9" rx="1.5" fill="#dc2626"/>
+<text x="731.5" y="342" text-anchor="end" transform="rotate(-28 731.5 342)" class="a">CTR_EFFECTIVE</text>
+<rect x="785.3" y="277.0" width="68.8" height="51.0" rx="1.5" fill="#dc2626"/>
+<text x="819.7" y="342" text-anchor="end" transform="rotate(-28 819.7 342)" class="a">SH_CTR_RAW</text>
+<rect x="873.5" y="279.5" width="68.8" height="48.5" rx="1.5" fill="#dc2626"/>
+<text x="907.9" y="342" text-anchor="end" transform="rotate(-28 907.9 342)" class="a">SH_CTR_EFFECT</text>
+</svg>

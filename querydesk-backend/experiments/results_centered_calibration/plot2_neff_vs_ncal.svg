@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="900" height="420" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10.5px;fill:#334155}.l{font-size:11px}</style>
+<text x="74" y="27" class="t">Plot 2: Effective Count (n_eff) vs Calibrated Count (n_cal)</text>
+<text x="74" y="45" class="s">Above-average group (b_raw=10, g_raw=5, b_eff=3, g_eff=2.5); CHC avoids excessive floor.</text>
+<line x1="74" y1="59" x2="92" y2="59" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4,3"/>
+<text x="97" y="63" class="l">EFF_COUNT_ONLY</text>
+<line x1="210.2" y1="59" x2="228.2" y2="59" stroke="#dc2626" stroke-width="2.5" stroke-dasharray=""/>
+<text x="233.2" y="63" class="l">BASELINE (n_eff/10)</text>
+<line x1="380.4" y1="59" x2="398.4" y2="59" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray=""/>
+<text x="403.4" y="63" class="l">CTR_RAW (n_eff/2)</text>
+<line x1="537.0" y1="59" x2="555.0" y2="59" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<text x="560.0" y="63" class="l">SH_CTR_EFF (a=0.5)</text>
+<line x1="74" y1="358.0" x2="866" y2="358.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="362.0" text-anchor="end" class="a">0.00</text>
+<line x1="74" y1="301.2" x2="866" y2="301.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="305.2" text-anchor="end" class="a">4.48</text>
+<line x1="74" y1="244.4" x2="866" y2="244.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="248.4" text-anchor="end" class="a">8.96</text>
+<line x1="74" y1="187.6" x2="866" y2="187.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="191.6" text-anchor="end" class="a">13.44</text>
+<line x1="74" y1="130.8" x2="866" y2="130.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="134.8" text-anchor="end" class="a">17.92</text>
+<line x1="74" y1="74.0" x2="866" y2="74.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="78.0" text-anchor="end" class="a">22.40</text>
+<text x="74.0" y="374" text-anchor="middle" class="a">1.0</text>
+<text x="115.7" y="374" text-anchor="middle" class="a">2.0</text>
+<text x="157.4" y="374" text-anchor="middle" class="a">3.0</text>
+<text x="240.7" y="374" text-anchor="middle" class="a">5.0</text>
+<text x="365.8" y="374" text-anchor="middle" class="a">8.0</text>
+<text x="532.5" y="374" text-anchor="middle" class="a">12.0</text>
+<text x="699.3" y="374" text-anchor="middle" class="a">16.0</text>
+<text x="866.0" y="374" text-anchor="middle" class="a">20.0</text>
+<line x1="74" y1="74" x2="74" y2="358" stroke="#475569" stroke-width="1.2"/>
+<line x1="74" y1="358" x2="866" y2="358" stroke="#475569" stroke-width="1.2"/>
+<text x="470.0" y="406" text-anchor="middle" class="a" font-weight="600">Effective Count n_eff</text>
+<text x="16" y="216.0" text-anchor="middle" transform="rotate(-90 16 216.0)" class="a" font-weight="600">Calibrated Count n_cal</text>
+<polyline fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="4,3" points="74.0,345.3 115.7,332.6 157.4,320.0 240.7,294.6 365.8,256.6 532.5,205.9 699.3,155.1 866.0,104.4"/>
+<circle cx="74.0" cy="345.3" r="3.2" fill="#64748b"/>
+<circle cx="115.7" cy="332.6" r="3.2" fill="#64748b"/>
+<circle cx="157.4" cy="320.0" r="3.2" fill="#64748b"/>
+<circle cx="240.7" cy="294.6" r="3.2" fill="#64748b"/>
+<circle cx="365.8" cy="256.6" r="3.2" fill="#64748b"/>
+<circle cx="532.5" cy="205.9" r="3.2" fill="#64748b"/>
+<circle cx="699.3" cy="155.1" r="3.2" fill="#64748b"/>
+<circle cx="866.0" cy="104.4" r="3.2" fill="#64748b"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="" points="74.0,345.3 115.7,345.3 157.4,345.3 240.7,345.3 365.8,345.3 532.5,342.8 699.3,337.7 866.0,332.6"/>
+<circle cx="74.0" cy="345.3" r="3.2" fill="#dc2626"/>
+<circle cx="115.7" cy="345.3" r="3.2" fill="#dc2626"/>
+<circle cx="157.4" cy="345.3" r="3.2" fill="#dc2626"/>
+<circle cx="240.7" cy="345.3" r="3.2" fill="#dc2626"/>
+<circle cx="365.8" cy="345.3" r="3.2" fill="#dc2626"/>
+<circle cx="532.5" cy="342.8" r="3.2" fill="#dc2626"/>
+<circle cx="699.3" cy="337.7" r="3.2" fill="#dc2626"/>
+<circle cx="866.0" cy="332.6" r="3.2" fill="#dc2626"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="" points="74.0,345.3 115.7,345.3 157.4,339.0 240.7,326.3 365.8,307.3 532.5,281.9 699.3,256.6 866.0,231.2"/>
+<circle cx="74.0" cy="345.3" r="3.2" fill="#f59e0b"/>
+<circle cx="115.7" cy="345.3" r="3.2" fill="#f59e0b"/>
+<circle cx="157.4" cy="339.0" r="3.2" fill="#f59e0b"/>
+<circle cx="240.7" cy="326.3" r="3.2" fill="#f59e0b"/>
+<circle cx="365.8" cy="307.3" r="3.2" fill="#f59e0b"/>
+<circle cx="532.5" cy="281.9" r="3.2" fill="#f59e0b"/>
+<circle cx="699.3" cy="256.6" r="3.2" fill="#f59e0b"/>
+<circle cx="866.0" cy="231.2" r="3.2" fill="#f59e0b"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="" points="74.0,345.3 115.7,334.9 157.4,323.3 240.7,300.1 365.8,265.4 532.5,219.1 699.3,172.8 866.0,126.5"/>
+<circle cx="74.0" cy="345.3" r="3.2" fill="#0f766e"/>
+<circle cx="115.7" cy="334.9" r="3.2" fill="#0f766e"/>
+<circle cx="157.4" cy="323.3" r="3.2" fill="#0f766e"/>
+<circle cx="240.7" cy="300.1" r="3.2" fill="#0f766e"/>
+<circle cx="365.8" cy="265.4" r="3.2" fill="#0f766e"/>
+<circle cx="532.5" cy="219.1" r="3.2" fill="#0f766e"/>
+<circle cx="699.3" cy="172.8" r="3.2" fill="#0f766e"/>
+<circle cx="866.0" cy="126.5" r="3.2" fill="#0f766e"/>
+</svg>

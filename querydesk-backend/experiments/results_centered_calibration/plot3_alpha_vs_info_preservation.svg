@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="900" height="420" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10.5px;fill:#334155}.l{font-size:11px}</style>
+<text x="74" y="27" class="t">Plot 3: Alpha vs Information Preservation (Spearman ρ(n_eff, n_cal))</text>
+<text x="74" y="45" class="s">Template-disjoint TEST split (n=30 seeds, sem+loc+subunit).</text>
+<line x1="74" y1="59" x2="92" y2="59" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray=""/>
+<text x="97" y="63" class="l">SH_CTR_RAW</text>
+<line x1="183.0" y1="59" x2="201.0" y2="59" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<text x="206.0" y="63" class="l">SH_CTR_EFF</text>
+<line x1="74" y1="358.0" x2="866" y2="358.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="362.0" text-anchor="end" class="a">0.00</text>
+<line x1="74" y1="301.2" x2="866" y2="301.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="305.2" text-anchor="end" class="a">0.22</text>
+<line x1="74" y1="244.4" x2="866" y2="244.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="248.4" text-anchor="end" class="a">0.45</text>
+<line x1="74" y1="187.6" x2="866" y2="187.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="191.6" text-anchor="end" class="a">0.67</text>
+<line x1="74" y1="130.8" x2="866" y2="130.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="134.8" text-anchor="end" class="a">0.90</text>
+<line x1="74" y1="74.0" x2="866" y2="74.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="78.0" text-anchor="end" class="a">1.12</text>
+<text x="74.0" y="374" text-anchor="middle" class="a">0.0</text>
+<text x="153.2" y="374" text-anchor="middle" class="a">0.1</text>
+<text x="272.0" y="374" text-anchor="middle" class="a">0.25</text>
+<text x="470.0" y="374" text-anchor="middle" class="a">0.5</text>
+<text x="668.0" y="374" text-anchor="middle" class="a">0.75</text>
+<text x="866.0" y="374" text-anchor="middle" class="a">1.0</text>
+<line x1="74" y1="74" x2="74" y2="358" stroke="#475569" stroke-width="1.2"/>
+<line x1="74" y1="358" x2="866" y2="358" stroke="#475569" stroke-width="1.2"/>
+<text x="470.0" y="406" text-anchor="middle" class="a" font-weight="600">Shrinkage Alpha</text>
+<text x="16" y="216.0" text-anchor="middle" transform="rotate(-90 16 216.0)" class="a" font-weight="600">Mean Spearman ρ(n_eff, n_cal)</text>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="" points="74.0,104.4 153.2,107.5 272.0,123.7 470.0,136.8 668.0,139.9 866.0,156.2"/>
+<circle cx="74.0" cy="104.4" r="3.2" fill="#f59e0b"/>
+<circle cx="153.2" cy="107.5" r="3.2" fill="#f59e0b"/>
+<circle cx="272.0" cy="123.7" r="3.2" fill="#f59e0b"/>
+<circle cx="470.0" cy="136.8" r="3.2" fill="#f59e0b"/>
+<circle cx="668.0" cy="139.9" r="3.2" fill="#f59e0b"/>
+<circle cx="866.0" cy="156.2" r="3.2" fill="#f59e0b"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="" points="74.0,104.4 153.2,107.5 272.0,108.6 470.0,118.6 668.0,140.6 866.0,146.6"/>
+<circle cx="74.0" cy="104.4" r="3.2" fill="#0f766e"/>
+<circle cx="153.2" cy="107.5" r="3.2" fill="#0f766e"/>
+<circle cx="272.0" cy="108.6" r="3.2" fill="#0f766e"/>
+<circle cx="470.0" cy="118.6" r="3.2" fill="#0f766e"/>
+<circle cx="668.0" cy="140.6" r="3.2" fill="#0f766e"/>
+<circle cx="866.0" cy="146.6" r="3.2" fill="#0f766e"/>
+</svg>

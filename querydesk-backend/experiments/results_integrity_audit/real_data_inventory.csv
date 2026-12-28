@@ -1,0 +1,18 @@
+metric,value
+source_file,research_outputs/post_migration_live/querydesk_calculation_trace.csv (read-only local snapshot)
+total_complaints,13
+total_facilities_or_groups,8
+date_range_start,2026-11-27T13:24:38.659Z
+date_range_end,2026-12-14T09:29:22.128Z
+total_duplicate_clusters,13
+singleton_clusters_n_eq_1,13
+multi_complaint_clusters_n_gt_1,0
+max_distinct_reporters_per_cluster,1
+verified_clusters,0
+status_distribution,Assigned:2; In Progress:2; Open:3; Resolved:6
+missing_descriptions_in_csv_export,not_included_in_trace_csv (titles only; redacted in template)
+missing_timestamps,0
+missing_group_information,0
+structured_subunit_field_in_schema,"NO (Complaint.js has group only, no subunit/room field)"
+resolution_timestamps_in_trace_csv,UNAVAILABLE (not exported in trace CSV)
+incident_verification_labels,0/13 verified (all clusters remain pending/unverified)
