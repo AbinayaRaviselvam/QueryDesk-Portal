@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460">
+<rect width="980" height="460" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.title{font-size:16px;font-weight:700}.subtitle{font-size:11.5px;fill:#475569}.axis{font-size:11px;fill:#334155}.val{font-size:9.5px;fill:#0f172a}.legend{font-size:11.5px;fill:#1e293b}</style>
+<text x="76" y="28" class="title">Plot 4: Baseline vs RAHC Final Priority Score P(t)</text>
+<text x="76" y="47" class="subtitle">Age=12h, AHP=(0.45, 0.25, 0.3), lambda=0.35.</text>
+<rect x="76" y="56" width="12" height="12" rx="2" fill="#334155"/>
+<text x="93" y="66" class="legend">BASELINE_HDPS P(t)</text>
+<rect x="244.6" y="56" width="12" height="12" rx="2" fill="#0ea5e9"/>
+<text x="261.6" y="66" class="legend">RAHC_HDPS P(t)</text>
+<line x1="76" y1="348.0" x2="948" y2="348.0" stroke="#475569" stroke-width="1.2"/>
+<text x="66" y="352.0" text-anchor="end" class="axis">0.00</text>
+<line x1="76" y1="293.6" x2="948" y2="293.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="297.6" text-anchor="end" class="axis">0.20</text>
+<line x1="76" y1="239.2" x2="948" y2="239.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="243.2" text-anchor="end" class="axis">0.40</text>
+<line x1="76" y1="184.8" x2="948" y2="184.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="188.8" text-anchor="end" class="axis">0.60</text>
+<line x1="76" y1="130.4" x2="948" y2="130.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="134.4" text-anchor="end" class="axis">0.80</text>
+<line x1="76" y1="76.0" x2="948" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="80.0" text-anchor="end" class="axis">1.00</text>
+<text x="20" y="212" text-anchor="middle" transform="rotate(-90 20 212)" class="axis" font-weight="600">Final Priority Score P(t) (score)</text>
+<line x1="76" y1="76" x2="76" y2="348" stroke="#475569" stroke-width="1.2"/>
+<rect x="91.3" y="186.3" width="37.2" height="161.7" rx="2" fill="#334155"/>
+<text x="109.9" y="182.3" text-anchor="middle" class="val">0.595</text>
+<rect x="132.5" y="144.6" width="37.2" height="203.4" rx="2" fill="#0ea5e9"/>
+<text x="151.1" y="140.6" text-anchor="middle" class="val">0.748</text>
+<text x="130.5" y="366" text-anchor="end" transform="rotate(-24 130.5 366)" class="axis">A: Normal Indep. (n=20)</text>
+<rect x="200.3" y="208.1" width="37.2" height="139.9" rx="2" fill="#334155"/>
+<text x="218.9" y="204.1" text-anchor="middle" class="val">0.514</text>
+<rect x="241.5" y="198.6" width="37.2" height="149.4" rx="2" fill="#0ea5e9"/>
+<text x="260.1" y="194.6" text-anchor="middle" class="val">0.549</text>
+<text x="239.5" y="366" text-anchor="end" transform="rotate(-24 239.5 366)" class="axis">B: Low Activity (n=5)</text>
+<rect x="309.3" y="208.4" width="37.2" height="139.6" rx="2" fill="#334155"/>
+<text x="327.9" y="204.4" text-anchor="middle" class="val">0.513</text>
+<rect x="350.5" y="208.4" width="37.2" height="139.6" rx="2" fill="#0ea5e9"/>
+<text x="369.1" y="204.4" text-anchor="middle" class="val">0.513</text>
+<text x="348.5" y="366" text-anchor="end" transform="rotate(-24 348.5 366)" class="axis">C: Coordinated (n=20)</text>
+<rect x="418.3" y="208.4" width="37.2" height="139.6" rx="2" fill="#334155"/>
+<text x="436.9" y="204.4" text-anchor="middle" class="val">0.513</text>
+<rect x="459.5" y="208.4" width="37.2" height="139.6" rx="2" fill="#0ea5e9"/>
+<text x="478.1" y="204.4" text-anchor="middle" class="val">0.513</text>
+<text x="457.5" y="366" text-anchor="end" transform="rotate(-24 457.5 366)" class="axis">D: Repeated Burst (n=15)</text>
+<rect x="527.3" y="184.4" width="37.2" height="163.6" rx="2" fill="#334155"/>
+<text x="545.9" y="180.4" text-anchor="middle" class="val">0.601</text>
+<rect x="568.5" y="141.8" width="37.2" height="206.2" rx="2" fill="#0ea5e9"/>
+<text x="587.1" y="137.8" text-anchor="middle" class="val">0.758</text>
+<text x="566.5" y="366" text-anchor="end" transform="rotate(-24 566.5 366)" class="axis">E: Genuine High-Vol (n=20)</text>
+<rect x="636.3" y="208.4" width="37.2" height="139.6" rx="2" fill="#334155"/>
+<text x="654.9" y="204.4" text-anchor="middle" class="val">0.513</text>
+<rect x="677.5" y="185.2" width="37.2" height="162.8" rx="2" fill="#0ea5e9"/>
+<text x="696.1" y="181.2" text-anchor="middle" class="val">0.599</text>
+<text x="675.5" y="366" text-anchor="end" transform="rotate(-24 675.5 366)" class="axis">F: Contam. History (n=8)</text>
+<rect x="745.3" y="202.3" width="37.2" height="145.7" rx="2" fill="#334155"/>
+<text x="763.9" y="198.3" text-anchor="middle" class="val">0.536</text>
+<rect x="786.5" y="186.3" width="37.2" height="161.7" rx="2" fill="#0ea5e9"/>
+<text x="805.1" y="182.3" text-anchor="middle" class="val">0.594</text>
+<text x="784.5" y="366" text-anchor="end" transform="rotate(-24 784.5 366)" class="axis">G: Cold-Start (n=10)</text>
+<rect x="854.3" y="208.4" width="37.2" height="139.6" rx="2" fill="#334155"/>
+<text x="872.9" y="204.4" text-anchor="middle" class="val">0.513</text>
+<rect x="895.5" y="208.4" width="37.2" height="139.6" rx="2" fill="#0ea5e9"/>
+<text x="914.1" y="204.4" text-anchor="middle" class="val">0.513</text>
+<text x="893.5" y="366" text-anchor="end" transform="rotate(-24 893.5 366)" class="axis">H: Single Report (n=1)</text>
+</svg>

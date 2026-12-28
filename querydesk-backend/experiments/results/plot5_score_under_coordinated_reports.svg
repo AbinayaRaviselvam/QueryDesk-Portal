@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="450" viewBox="0 0 940 450">
+<rect width="940" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.title{font-size:16px;font-weight:700}.subtitle{font-size:11.5px;fill:#475569}.axis{font-size:11px;fill:#334155}.val{font-size:9.5px;fill:#0f172a}.legend{font-size:11.5px;fill:#1e293b}</style>
+<text x="76" y="28" class="title">Plot 5: Priority Score P(t) Under Increasing Dependent Reports (Hostel Block A)</text>
+<text x="76" y="47" class="subtitle">Comparison of M1 (raw, no calibration), BASELINE_HDPS, and RAHC_HDPS as similar reports burst within 1.5h.</text>
+<line x1="76" y1="62" x2="96" y2="62" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,4"/>
+<circle cx="86" cy="62" r="3.5" fill="#dc2626"/>
+<text x="102" y="66" class="legend">M1: Raw (no discount/calib)</text>
+<line x1="320.4" y1="62" x2="340.4" y2="62" stroke="#334155" stroke-width="2.6" stroke-dasharray=""/>
+<circle cx="330.4" cy="62" r="3.5" fill="#334155"/>
+<text x="346.4" y="66" class="legend">BASELINE_HDPS (raw hist.)</text>
+<line x1="550.4" y1="62" x2="570.4" y2="62" stroke="#0ea5e9" stroke-width="2.6" stroke-dasharray="4,2"/>
+<circle cx="560.4" cy="62" r="3.5" fill="#0ea5e9"/>
+<text x="576.4" y="66" class="legend">RAHC_HDPS (eff. hist.)</text>
+<line x1="76" y1="382.0" x2="900" y2="382.0" stroke="#475569" stroke-width="1"/>
+<text x="66" y="386.0" text-anchor="end" class="axis">0.00</text>
+<line x1="76" y1="320.8" x2="900" y2="320.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="324.8" text-anchor="end" class="axis">0.18</text>
+<line x1="76" y1="259.6" x2="900" y2="259.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="263.6" text-anchor="end" class="axis">0.36</text>
+<line x1="76" y1="198.4" x2="900" y2="198.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="202.4" text-anchor="end" class="axis">0.54</text>
+<line x1="76" y1="137.2" x2="900" y2="137.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="141.2" text-anchor="end" class="axis">0.72</text>
+<line x1="76" y1="76.0" x2="900" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="66" y="80.0" text-anchor="end" class="axis">0.90</text>
+<line x1="76.0" y1="76" x2="76.0" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="76.0" y="400" text-anchor="middle" class="axis">1</text>
+<line x1="119.4" y1="76" x2="119.4" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="119.4" y="400" text-anchor="middle" class="axis">2</text>
+<line x1="206.1" y1="76" x2="206.1" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="206.1" y="400" text-anchor="middle" class="axis">4</text>
+<line x1="379.6" y1="76" x2="379.6" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="379.6" y="400" text-anchor="middle" class="axis">8</text>
+<line x1="553.1" y1="76" x2="553.1" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="553.1" y="400" text-anchor="middle" class="axis">12</text>
+<line x1="726.5" y1="76" x2="726.5" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="726.5" y="400" text-anchor="middle" class="axis">16</text>
+<line x1="900.0" y1="76" x2="900.0" y2="382" stroke="#f1f5f9" stroke-width="1"/>
+<text x="900.0" y="400" text-anchor="middle" class="axis">20</text>
+<line x1="76" y1="76" x2="76" y2="382" stroke="#475569" stroke-width="1.2"/>
+<line x1="76" y1="382" x2="900" y2="382" stroke="#475569" stroke-width="1.2"/>
+<text x="488" y="434" text-anchor="middle" class="axis" font-weight="600">Number of Linked Dependent Reports (n)</text>
+<text x="20" y="229" text-anchor="middle" transform="rotate(-90 20 229)" class="axis" font-weight="600">Final Priority Score P(t) (score)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" points="76.0,208.3 119.4,200.0 206.1,186.3 379.6,129.2 553.1,118.1 726.5,110.1 900.0,108.8"/>
+<circle cx="76.0" cy="208.3" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="119.4" cy="200.0" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="206.1" cy="186.3" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="379.6" cy="129.2" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="553.1" cy="118.1" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="726.5" cy="110.1" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="900.0" cy="108.8" r="3.8" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="" points="76.0,208.3 119.4,208.3 206.1,208.3 379.6,208.3 553.1,208.3 726.5,208.3 900.0,208.3"/>
+<circle cx="76.0" cy="208.3" r="3.8" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="119.4" cy="208.3" r="3.8" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="206.1" cy="208.3" r="3.8" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="379.6" cy="208.3" r="3.8" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="553.1" cy="208.3" r="3.8" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="726.5" cy="208.3" r="3.8" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<circle cx="900.0" cy="208.3" r="3.8" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="4,2" points="76.0,208.3 119.4,208.3 206.1,208.3 379.6,208.3 553.1,208.3 726.5,208.3 900.0,208.3"/>
+<circle cx="76.0" cy="208.3" r="3.8" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="119.4" cy="208.3" r="3.8" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="206.1" cy="208.3" r="3.8" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="379.6" cy="208.3" r="3.8" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="553.1" cy="208.3" r="3.8" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="726.5" cy="208.3" r="3.8" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+<circle cx="900.0" cy="208.3" r="3.8" fill="#0ea5e9" stroke="#ffffff" stroke-width="1"/>
+</svg>

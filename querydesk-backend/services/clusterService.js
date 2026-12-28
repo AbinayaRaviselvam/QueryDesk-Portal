@@ -2,9 +2,13 @@ import { Complaint } from "../models/Complaint.js";
 import { DuplicateCluster } from "../models/DuplicateCluster.js";
 import { AuditLog } from "../models/AuditLog.js";
 import { nextId } from "../models/Counter.js";
-import { HDPS_CONFIG, DONE_STATUSES } from "../utils/constants.js";
+import { HDPS_CONFIG, HDPS_MODES, DONE_STATUSES } from "../utils/constants.js";
 import { similarity } from "../utils/nlp.js";
-import { scoreComplaintInCluster } from "../utils/hdps.js";
+import {
+  computeHistoricalPropensityStats,
+  normalizeHdpsMode,
+  scoreComplaintInCluster,
+} from "../utils/hdps.js";
 
 const actorMeta = (actor) =>
   actor
@@ -28,55 +32,65 @@ export async function logAudit({ eventType, complaintId = null, clusterId = null
 }
 
 /**
- * Compute reporting-propensity statistics (y_g, m_g, y_bar) from staff-verified (confirmed) clusters.
- * Section 3.3:
- *   y_g = mean number of reports per staff-verified distinct problem in group g
- *   m_g = number of staff-verified distinct problems in group g
- *   y_bar = campus-wide mean
+ * Compute reporting-propensity statistics (y_g, y_g_star, m_g, y_bar, y_bar_star) from
+ * eligible staff-verified (confirmed) clusters, with leakage prevention:
+ *   - excludes excludeClusterId so a cluster never calibrates against itself
+ *   - when cutoffDate is provided, excludes clusters verified/created after cutoffDate
+ *     and filters out member reports created after cutoffDate
+ *
+ * Delegates math directly to computeHistoricalPropensityStats() in utils/hdps.js.
  */
-export async function getGroupPropensityStats() {
+export async function getGroupPropensityStats({
+  excludeClusterId = null,
+  cutoffDate = null,
+  tauHours = HDPS_CONFIG.TAU_HOURS,
+} = {}) {
   const verified = await DuplicateCluster.find({ status: "confirmed", verified: true })
-    .select("group memberComplaintIds n")
+    .select("_id group memberComplaintIds n nEff meanRho verifiedAt createdAt")
     .lean();
 
-  const buckets = new Map();
-  let totalProblems = 0;
-  let totalReports = 0;
+  // Fetch member reports when either a chronological cutoff is requested (to prevent future-report leakage)
+  // or a verified multi-report cluster is missing a valid stored nEff value.
+  const needReportsIds = verified
+    .filter((cl) => {
+      const count = cl.memberComplaintIds?.length || cl.n || 1;
+      const eff = Number(cl.nEff);
+      const missingEff = count > 1 && !(Number.isFinite(eff) && eff >= 1 && eff <= count + 1e-6);
+      return Boolean(cutoffDate) || missingEff;
+    })
+    .map((cl) => cl._id);
 
-  for (const cl of verified) {
-    const g = cl.group || "General";
-    const reportCount = Math.max(1, cl.memberComplaintIds?.length || cl.n || 1);
-    totalProblems += 1;
-    totalReports += reportCount;
-    const prev = buckets.get(g) || { count: 0, reports: 0 };
-    prev.count += 1;
-    prev.reports += reportCount;
-    buckets.set(g, prev);
+  let reportsByCluster = null;
+  if (needReportsIds.length > 0) {
+    const memberDocs = await Complaint.find({ clusterId: { $in: needReportsIds } })
+      .select("_id title description user clusterId createdAt group")
+      .sort({ createdAt: 1 })
+      .lean();
+    reportsByCluster = new Map();
+    for (const r of memberDocs) {
+      if (!reportsByCluster.has(r.clusterId)) reportsByCluster.set(r.clusterId, []);
+      reportsByCluster.get(r.clusterId).push(r);
+    }
   }
 
-  const yBar = totalProblems > 0 ? totalReports / totalProblems : 1;
-  const byGroup = {};
-  for (const [g, b] of buckets.entries()) {
-    byGroup[g] = {
-      mG: b.count,
-      totalReports: b.reports,
-      yG: Number((b.reports / b.count).toFixed(4)),
-    };
-  }
-
-  return {
-    totalVerifiedProblems: totalProblems,
-    totalVerifiedReports: totalReports,
-    yBar: Number(yBar.toFixed(4)),
+  return computeHistoricalPropensityStats(verified, {
+    excludeClusterId,
+    cutoffDate,
     priorK: HDPS_CONFIG.PRIOR_K,
-    byGroup,
-  };
+    tauHours,
+    reportsByCluster,
+  });
 }
 
 /**
  * Recompute copy scores, n_eff, b_g, n_cal, c, i, B, P(t) for a cluster and every member complaint.
+ * Excludes the target cluster itself from historical propensity statistics to prevent self-inclusion leakage.
  */
-export async function recomputeCluster(clusterId, { actor = null, reason = "recompute", writeAudit = true } = {}) {
+export async function recomputeCluster(
+  clusterId,
+  { actor = null, reason = "recompute", writeAudit = true, mode = HDPS_CONFIG.DEFAULT_MODE } = {}
+) {
+  const safeMode = normalizeHdpsMode(mode);
   const cluster = await DuplicateCluster.findById(clusterId);
   if (!cluster) return null;
 
@@ -88,7 +102,8 @@ export async function recomputeCluster(clusterId, { actor = null, reason = "reco
     .lean();
   if (!reports.length) return cluster;
 
-  const stats = await getGroupPropensityStats();
+  // Exclude self from historical calibration stats (no data leakage)
+  const stats = await getGroupPropensityStats({ excludeClusterId: cluster._id });
   const now = new Date();
 
   // Compute representative score using the earliest complaint's createdAt for cluster-level summary
@@ -98,6 +113,7 @@ export async function recomputeCluster(clusterId, { actor = null, reason = "reco
     reports,
     groupStats: stats,
     now,
+    mode: safeMode,
   });
 
   cluster.memberComplaintIds = reports.map((r) => r._id);
@@ -133,6 +149,7 @@ export async function recomputeCluster(clusterId, { actor = null, reason = "reco
       reports,
       groupStats: stats,
       now,
+      mode: safeMode,
     });
     const snapshot = {
       n: score.n,
@@ -448,7 +465,11 @@ export async function splitCluster(clusterId, complaintIds, actor, { mode = "new
 /**
  * Compute live ranked queue with fresh SLA-relative aging and full evidence explanation.
  */
-export async function buildRankedQueue(visibilityFilter, { priority, category, group, needsReview, includeDone = false } = {}) {
+export async function buildRankedQueue(
+  visibilityFilter,
+  { priority, category, group, needsReview, includeDone = false, mode = HDPS_CONFIG.DEFAULT_MODE, cutoffDate = null } = {}
+) {
+  const safeMode = normalizeHdpsMode(mode);
   const queryParts = [visibilityFilter];
   if (!includeDone) queryParts.push({ status: { $nin: DONE_STATUSES } });
   if (priority && priority !== "All") queryParts.push({ priority });
@@ -464,11 +485,16 @@ export async function buildRankedQueue(visibilityFilter, { priority, category, g
     .lean();
 
   const clusterIds = [...new Set(complaints.map((c) => c.clusterId).filter(Boolean))];
-  const [stats, clusterDocs, allMemberReports] = await Promise.all([
-    getGroupPropensityStats(),
+  const verifiedClusters = await DuplicateCluster.find({ status: "confirmed", verified: true })
+    .select("_id group memberComplaintIds n nEff meanRho verifiedAt createdAt")
+    .lean();
+  const reportClusterIds = cutoffDate
+    ? [...new Set([...clusterIds, ...verifiedClusters.map((vc) => vc._id)])]
+    : clusterIds;
+  const [clusterDocs, allMemberReports] = await Promise.all([
     clusterIds.length ? DuplicateCluster.find({ _id: { $in: clusterIds } }).lean() : [],
-    clusterIds.length
-      ? Complaint.find({ clusterId: { $in: clusterIds } })
+    reportClusterIds.length
+      ? Complaint.find({ clusterId: { $in: reportClusterIds } })
           .select("_id title description user clusterId createdAt group")
           .sort({ createdAt: 1 })
           .lean()
@@ -482,6 +508,35 @@ export async function buildRankedQueue(visibilityFilter, { priority, category, g
     reportsByCluster.get(r.clusterId).push(r);
   }
 
+  // Global summary stats (used for response header); per-item stats exclude self to prevent leakage
+  const stats = computeHistoricalPropensityStats(verifiedClusters, {
+    cutoffDate,
+    priorK: HDPS_CONFIG.PRIOR_K,
+    tauHours: HDPS_CONFIG.TAU_HOURS,
+    reportsByCluster,
+  });
+
+  const statsCache = new Map();
+  const getStatsForCluster = (cid) => {
+    const key = cid ?? "__none__";
+    if (!statsCache.has(key)) {
+      const hasVerifiedSelf = cid && verifiedClusters.some((vc) => vc._id === cid);
+      statsCache.set(
+        key,
+        hasVerifiedSelf
+          ? computeHistoricalPropensityStats(verifiedClusters, {
+              excludeClusterId: cid,
+              cutoffDate,
+              priorK: HDPS_CONFIG.PRIOR_K,
+              tauHours: HDPS_CONFIG.TAU_HOURS,
+              reportsByCluster,
+            })
+          : stats
+      );
+    }
+    return statsCache.get(key);
+  };
+
   const now = new Date();
   let items = complaints.map((c) => {
     const cluster = c.clusterId ? clusterMap.get(c.clusterId) : null;
@@ -489,8 +544,9 @@ export async function buildRankedQueue(visibilityFilter, { priority, category, g
     const score = scoreComplaintInCluster({
       complaint: c,
       reports,
-      groupStats: stats,
+      groupStats: getStatsForCluster(c.clusterId ?? null),
       now,
+      mode: safeMode,
     });
     return {
       complaint: c,
@@ -510,5 +566,5 @@ export async function buildRankedQueue(visibilityFilter, { priority, category, g
     return new Date(a.complaint.createdAt) - new Date(b.complaint.createdAt);
   });
 
-  return { items, stats, generatedAt: now.toISOString() };
+  return { items, stats, mode: safeMode, generatedAt: now.toISOString() };
 }

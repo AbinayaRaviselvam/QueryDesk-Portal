@@ -3,6 +3,7 @@ import { Complaint } from "../models/Complaint.js";
 import { AuditLog, AUDIT_EVENT_TYPES } from "../models/AuditLog.js";
 import { AppError } from "../middleware/error.js";
 import { HDPS_CONFIG, PRIORITIES } from "../utils/constants.js";
+import { computePropensity, normalizeHdpsMode } from "../utils/hdps.js";
 import { serializeComplaint, serializeHdps, visibilityFilter } from "../utils/serialize.js";
 import {
   buildRankedQueue,
@@ -118,13 +119,16 @@ async function hydrateCluster(cl, { includeAudit = false } = {}) {
 
 // GET /complaints/queue  (staff / admin)
 export async function getRankedQueue(req, res) {
-  const { priority, category, group, needs_review, include_done, log } = req.query;
+  const { priority, category, group, needs_review, include_done, log, mode, cutoff_date } = req.query;
+  const activeMode = normalizeHdpsMode(mode || HDPS_CONFIG.DEFAULT_MODE);
   const { items, stats, generatedAt } = await buildRankedQueue(visibilityFilter(req.user), {
     priority,
     category,
     group,
     needsReview: needs_review === "true" || needs_review === "1",
     includeDone: include_done === "true" || include_done === "1",
+    mode: activeMode,
+    cutoffDate: cutoff_date || null,
   });
 
   const shouldLog = log === "true" || log === "1";
@@ -135,16 +139,22 @@ export async function getRankedQueue(req, res) {
     const base = serializeComplaint(complaint, req.user);
     const breakdown = {
       rank: idx + 1,
+      mode: score.mode,
       n: score.n,
       reporter_count: cluster?.reporterList?.length ?? score.n,
       mean_rho: score.meanRho,
       n_eff: score.nEff,
       group: score.group,
       b_g: score.bG,
+      b_g_baseline: score.bGBaseline,
+      b_g_rahc: score.bGRahc,
       y_g: score.yG,
+      y_g_star: score.yGStar,
       m_g: score.mG,
       y_bar: score.yBar,
+      y_bar_star: score.yBarStar,
       cold_start: score.coldStart,
+      propensity_fallback: score.propensityFallback,
       n_cal: score.nCal,
       i_crowd: score.iCrowd,
       i_scope: score.iScope,
@@ -200,10 +210,12 @@ export async function getRankedQueue(req, res) {
 
   res.json({
     generated_at: generatedAt,
+    mode: activeMode,
     count: ranked.length,
     propensity_summary: {
       total_verified_problems: stats.totalVerifiedProblems,
       campus_mean_y_bar: stats.yBar,
+      campus_mean_y_bar_star: stats.yBarStar,
       prior_k: stats.priorK,
     },
     config: {
@@ -378,30 +390,40 @@ export async function splitCluster(req, res) {
 }
 
 // GET /hdps/propensity  (staff / admin)
-export async function getPropensityReport(_req, res) {
+export async function getPropensityReport(req, res) {
+  const mode = normalizeHdpsMode(req.query?.mode || HDPS_CONFIG.DEFAULT_MODE);
   const stats = await getGroupPropensityStats();
   const activeGroups = await DuplicateCluster.distinct("group", { status: { $ne: "split" } });
   const allGroups = [...new Set([...Object.keys(stats.byGroup), ...activeGroups])].sort();
 
   const groups = allGroups.map((group) => {
-    const g = stats.byGroup[group] || { mG: 0, totalReports: 0, yG: null };
-    const k = stats.priorK;
-    const bG = g.mG > 0 ? (g.mG * g.yG + k * stats.yBar) / (g.mG + k) : stats.yBar;
+    const g = stats.byGroup[group] || { mG: 0, totalReports: 0, totalEffectiveReports: 0, yG: null, yGStar: null };
+    const p = computePropensity(group, stats, stats.priorK, mode);
     return {
       group,
       m_g: g.mG,
       total_verified_reports: g.totalReports,
+      total_verified_effective_reports: g.totalEffectiveReports,
       y_g: g.yG,
-      b_g: Number(bG.toFixed(4)),
-      cold_start: g.mG === 0,
+      y_g_star: g.yGStar,
+      b_g: p.bG,
+      b_g_baseline: p.bGBaseline,
+      b_g_rahc: p.bGRahc,
+      cold_start: p.coldStart,
+      propensity_fallback: p.propensityFallback,
     };
   });
 
   res.json({
+    mode,
     total_verified_problems: stats.totalVerifiedProblems,
     total_verified_reports: stats.totalVerifiedReports,
+    total_verified_effective_reports: stats.totalVerifiedEffectiveReports,
     y_bar: stats.yBar,
+    y_bar_star: stats.yBarStar,
     prior_k: stats.priorK,
+    fallback_clusters: stats.fallbackClusters,
+    invalid_clusters: stats.invalidClusters,
     config: {
       tau_hours: HDPS_CONFIG.TAU_HOURS,
       prior_k: HDPS_CONFIG.PRIOR_K,

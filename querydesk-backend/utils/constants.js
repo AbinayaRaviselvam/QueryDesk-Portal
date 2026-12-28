@@ -19,8 +19,15 @@ export const GROUPS = [
 export const CLUSTER_STATUSES = ["pending", "confirmed", "split"];
 export const SLA_HOURS = { Critical: 8, High: 24, Medium: 72, Low: 120 };
 
+// Selectable HDPS historical calibration modes (RAHC research extension)
+export const HDPS_MODES = {
+  BASELINE: "BASELINE_HDPS",
+  RAHC: "RAHC_HDPS",
+};
+
 // HDPS Propensity-Calibrated Collective Impact defaults (Section 3 of proposal)
 export const HDPS_CONFIG = {
+  DEFAULT_MODE: process.env.HDPS_MODE === HDPS_MODES.RAHC ? HDPS_MODES.RAHC : HDPS_MODES.BASELINE,
   TAU_HOURS: Number(process.env.HDPS_TAU_HOURS) || 24,
   PRIOR_K: Number(process.env.HDPS_PRIOR_K) || 5,
   CONFIDENCE_KC: Number(process.env.HDPS_CONFIDENCE_KC) || 2,

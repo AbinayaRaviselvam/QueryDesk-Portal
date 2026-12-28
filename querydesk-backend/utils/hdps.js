@@ -1,7 +1,202 @@
-import { HDPS_CONFIG, SLA_HOURS, hoursBetween } from "./constants.js";
+import { HDPS_CONFIG, HDPS_MODES, SLA_HOURS, hoursBetween } from "./constants.js";
 import { similarity } from "./nlp.js";
 
 const round = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
+
+/**
+ * Validate and normalize the selectable HDPS scoring mode.
+ * Defaults strictly to BASELINE_HDPS to preserve existing behavior.
+ */
+export function normalizeHdpsMode(mode) {
+  if (mode === HDPS_MODES.RAHC) return HDPS_MODES.RAHC;
+  return HDPS_MODES.BASELINE;
+}
+
+/**
+ * Resolve a historical cluster's raw report count (n_i) and effective report count (n_eff_i)
+ * using the existing stored nEff field, or recomputing via the existing computeCopyScores() proxy.
+ *
+ * Never returns NaN, <= 0, Infinity, or n_eff_i > n_i.
+ */
+export function resolveClusterEffectiveCount(cluster = {}, { reports = null, tauHours = HDPS_CONFIG.TAU_HOURS } = {}) {
+  const embeddedCount = Array.isArray(reports) ? reports.length : 0;
+  const memberCount = Array.isArray(cluster.memberComplaintIds) ? cluster.memberComplaintIds.length : 0;
+  const storedN = Number(cluster.n);
+  const nRaw = embeddedCount > 0
+    ? embeddedCount
+    : memberCount > 0
+    ? memberCount
+    : Number.isFinite(storedN) && storedN >= 1
+    ? storedN
+    : 1;
+  const n = Math.max(1, nRaw);
+
+  // Singleton cluster always has n_eff = 1
+  if (n <= 1) {
+    return { n: 1, nEff: 1, source: "singleton", usedFallback: false, hadInvalidValue: false };
+  }
+
+  let hadInvalidValue = false;
+
+  // When explicit report objects are supplied (e.g. cutoff-filtered evaluation), recompute directly
+  // using the existing lexical-temporal dependence proxy so no future reports can leak into n_eff_i.
+  if (Array.isArray(reports) && reports.length > 0) {
+    const cs = computeCopyScores(reports, tauHours);
+    const validEff = Number.isFinite(cs.nEff) && cs.nEff >= 1 && cs.nEff <= n + 1e-6;
+    if (validEff) {
+      return { n, nEff: round(Math.min(n, Math.max(1, cs.nEff)), 6), source: "recomputed_reports", usedFallback: false, hadInvalidValue: false };
+    }
+    hadInvalidValue = true;
+  }
+
+  // Otherwise try existing stored nEff if finite and in valid range [1, n]
+  if (cluster.nEff !== undefined && cluster.nEff !== null && cluster.nEff !== "") {
+    const storedEff = Number(cluster.nEff);
+    if (Number.isFinite(storedEff) && storedEff >= 1 && storedEff <= n + 1e-6) {
+      return { n, nEff: round(Math.min(n, Math.max(1, storedEff)), 6), source: "stored_nEff", usedFallback: false, hadInvalidValue };
+    }
+    hadInvalidValue = true;
+  }
+
+  // Fallback 1: reconstruct from valid stored meanRho via n_eff_i = n_i / (1 + (n_i - 1) * meanRho_i)
+  if (cluster.meanRho !== undefined && cluster.meanRho !== null && cluster.meanRho !== "") {
+    const rho = Number(cluster.meanRho);
+    if (Number.isFinite(rho) && rho >= 0 && rho <= 1) {
+      const denom = 1 + (n - 1) * rho;
+      if (denom > 0) {
+        const eff = Math.min(n, Math.max(1, n / denom));
+        return { n, nEff: round(eff, 6), source: "recomputed_meanRho", usedFallback: false, hadInvalidValue };
+      }
+    }
+    hadInvalidValue = true;
+  }
+
+  // Fallback 2: raw count n (explicitly flagged so callers know dependence data was unavailable)
+  return { n, nEff: round(n, 6), source: "raw_fallback", usedFallback: true, hadInvalidValue };
+}
+
+/**
+ * Compute BOTH baseline (raw count) and RAHC (effective count) historical propensity statistics
+ * from eligible staff-verified clusters, with explicit leakage prevention:
+ *   - Only clusters with status === "confirmed" and verified === true are eligible
+ *   - Excludes excludeClusterId (no self-inclusion)
+ *   - When cutoffDate is set, excludes clusters after cutoffDate and strips member reports after cutoffDate
+ *
+ * Baseline:
+ *   y_g = (sum of n_i in group g) / m_g,     y_bar = (sum of n_i across all eligible clusters) / M
+ * RAHC:
+ *   y_g_star = (sum of n_eff_i in group g) / m_g,  y_bar_star = (sum of n_eff_i across all eligible clusters) / M
+ */
+export function computeHistoricalPropensityStats(
+  clusters = [],
+  {
+    excludeClusterId = null,
+    cutoffDate = null,
+    priorK = HDPS_CONFIG.PRIOR_K,
+    tauHours = HDPS_CONFIG.TAU_HOURS,
+    reportsByCluster = null,
+  } = {}
+) {
+  const cutoffMs = cutoffDate ? new Date(cutoffDate).getTime() : null;
+  const hasValidCutoff = Number.isFinite(cutoffMs);
+  const excludeId = excludeClusterId !== null && excludeClusterId !== undefined ? Number(excludeClusterId) : null;
+
+  const buckets = new Map();
+  let totalProblems = 0;
+  let totalRawReports = 0;
+  let totalEffectiveReports = 0;
+  let fallbackClusters = 0;
+  let invalidClusters = 0;
+  let excludedSelf = 0;
+  let excludedAfterCutoff = 0;
+
+  for (const cl of clusters || []) {
+    if (!cl || cl.status !== "confirmed" || !cl.verified) continue;
+
+    const cid = cl._id ?? cl.id ?? null;
+    if (excludeId !== null && cid !== null && Number(cid) === excludeId) {
+      excludedSelf += 1;
+      continue;
+    }
+
+    // Chronological cutoff: use verifiedAt if present, else createdAt
+    const clTimestamp = cl.verifiedAt || cl.createdAt || null;
+    if (hasValidCutoff && clTimestamp) {
+      const clMs = new Date(clTimestamp).getTime();
+      if (Number.isFinite(clMs) && clMs > cutoffMs) {
+        excludedAfterCutoff += 1;
+        continue;
+      }
+    }
+
+    // Resolve member reports if available and enforce report-level cutoff to avoid future report leakage
+    let eligibleReports = null;
+    const rawReports =
+      (reportsByCluster && cid !== null ? reportsByCluster.get(Number(cid)) : null) ||
+      (Array.isArray(cl.reports) ? cl.reports : null);
+    if (Array.isArray(rawReports)) {
+      eligibleReports = hasValidCutoff
+        ? rawReports.filter((rep) => {
+            const ms = new Date(rep.createdAt).getTime();
+            return Number.isFinite(ms) && ms <= cutoffMs;
+          })
+        : rawReports;
+      if (eligibleReports.length === 0) {
+        // All reports in this cluster occurred after the cutoff -> not yet historical
+        excludedAfterCutoff += 1;
+        continue;
+      }
+    }
+
+    const { n, nEff, usedFallback, hadInvalidValue } = resolveClusterEffectiveCount(cl, {
+      reports: eligibleReports,
+      tauHours,
+    });
+    if (usedFallback) fallbackClusters += 1;
+    if (hadInvalidValue) invalidClusters += 1;
+
+    const g = cl.group || "General";
+    totalProblems += 1;
+    totalRawReports += n;
+    totalEffectiveReports += nEff;
+
+    const prev = buckets.get(g) || { count: 0, rawReports: 0, effReports: 0 };
+    prev.count += 1;
+    prev.rawReports += n;
+    prev.effReports += nEff;
+    buckets.set(g, prev);
+  }
+
+  const yBar = totalProblems > 0 ? totalRawReports / totalProblems : 1;
+  const yBarStar = totalProblems > 0 ? totalEffectiveReports / totalProblems : 1;
+
+  const byGroup = {};
+  for (const [g, b] of buckets.entries()) {
+    byGroup[g] = {
+      mG: b.count,
+      totalReports: round(b.rawReports, 6),
+      totalEffectiveReports: round(b.effReports, 6),
+      yG: round(b.rawReports / b.count, 6),
+      yGStar: round(b.effReports / b.count, 6),
+    };
+  }
+
+  return {
+    totalVerifiedProblems: totalProblems,
+    totalVerifiedReports: round(totalRawReports, 6),
+    totalVerifiedEffectiveReports: round(totalEffectiveReports, 6),
+    yBar: round(yBar, 6),
+    yBarStar: round(yBarStar, 6),
+    priorK: Math.max(0, Number(priorK) || 0),
+    excludedClusterId: excludeId,
+    excludedSelf,
+    cutoffDate: hasValidCutoff ? new Date(cutoffMs).toISOString() : null,
+    excludedAfterCutoff,
+    fallbackClusters,
+    invalidClusters,
+    byGroup,
+  };
+}
 
 /**
  * Section 3.2: Coordination-robust effective reporters.
@@ -56,30 +251,67 @@ export function computeCopyScores(reports = [], tauHours = HDPS_CONFIG.TAU_HOURS
 }
 
 /**
- * Section 3.3: Reporting-propensity calibration.
+ * Section 3.3: Reporting-propensity calibration (supports BASELINE_HDPS and RAHC_HDPS).
  *
- * b_g = (m_g * y_g + k * y_bar) / (m_g + k)
+ * BASELINE_HDPS:
+ *   b_g = (m_g * y_g + k * y_bar) / (m_g + k)
  *
- * Cold start (m_g = 0) uses the campus mean y_bar (fallback 1.0 if no verified clusters exist yet).
+ * RAHC_HDPS (Reliability-Aware Historical Calibration):
+ *   b_g_star = (m_g * y_g_star + k * y_bar_star) / (m_g + k)
+ *
+ * Cold start (m_g = 0) falls back to the respective campus mean (y_bar or y_bar_star;
+ * fallback 1.0 if no eligible verified historical clusters exist).
  */
-export function computePropensity(group, stats = {}, priorK = HDPS_CONFIG.PRIOR_K) {
+export function computePropensity(
+  group,
+  stats = {},
+  priorK = HDPS_CONFIG.PRIOR_K,
+  mode = HDPS_CONFIG.DEFAULT_MODE
+) {
+  const safeMode = normalizeHdpsMode(mode);
   const byGroup = stats.byGroup || {};
-  const gStat = byGroup[group] || { mG: 0, yG: null };
-  const mG = Number(gStat.mG) || 0;
-  const yBar = Number(stats.yBar) > 0 ? Number(stats.yBar) : 1;
-  const yG = mG > 0 && Number(gStat.yG) > 0 ? Number(gStat.yG) : null;
-  const k = Math.max(0, Number(priorK) || 0);
+  const gStat = byGroup[group] || { mG: 0, yG: null, yGStar: null };
+  const mG = Number.isFinite(Number(gStat.mG)) && Number(gStat.mG) > 0 ? Number(gStat.mG) : 0;
+  const k = Math.max(0, Number.isFinite(Number(priorK)) ? Number(priorK) : 0);
 
-  const bG = mG > 0 && yG !== null ? (mG * yG + k * yBar) / (mG + k) : yBar;
+  // Baseline raw-count historical stats
+  const yBar = Number.isFinite(Number(stats.yBar)) && Number(stats.yBar) > 0 ? Number(stats.yBar) : 1;
+  const yG = mG > 0 && Number.isFinite(Number(gStat.yG)) && Number(gStat.yG) > 0 ? Number(gStat.yG) : null;
+  const bGBaselineRaw = mG > 0 && yG !== null ? (mG * yG + k * yBar) / (mG + k) : yBar;
+  const bGBaseline = Math.max(1e-6, bGBaselineRaw);
+
+  // RAHC effective-count historical stats (falls back safely to baseline if missing/invalid)
+  const hasValidYBarStar = Number.isFinite(Number(stats.yBarStar)) && Number(stats.yBarStar) > 0;
+  const yBarStar = hasValidYBarStar ? Number(stats.yBarStar) : yBar;
+  const hasValidYGStar = mG > 0 && Number.isFinite(Number(gStat.yGStar)) && Number(gStat.yGStar) > 0;
+  const yGStar = hasValidYGStar ? Number(gStat.yGStar) : null;
+  const propensityFallback =
+    safeMode === HDPS_MODES.RAHC && (!hasValidYBarStar || (mG > 0 && !hasValidYGStar));
+
+  const bGRahcRaw =
+    mG > 0 && yGStar !== null
+      ? (mG * yGStar + k * yBarStar) / (mG + k)
+      : mG > 0 && yG !== null && propensityFallback
+      ? bGBaseline
+      : yBarStar;
+  const bGRahc = Math.max(1e-6, bGRahcRaw);
+
+  const selectedBG = safeMode === HDPS_MODES.RAHC ? bGRahc : bGBaseline;
 
   return {
+    mode: safeMode,
     group: group || "General",
     mG,
     yG: yG !== null ? round(yG, 6) : null,
     yBar: round(yBar, 6),
-    bG: round(Math.max(1e-6, bG), 6),
+    yGStar: yGStar !== null ? round(yGStar, 6) : null,
+    yBarStar: round(yBarStar, 6),
+    bGBaseline: round(bGBaseline, 6),
+    bGRahc: round(bGRahc, 6),
+    bG: round(selectedBG, 6),
     priorK: k,
     coldStart: mG === 0,
+    propensityFallback,
   };
 }
 
@@ -247,6 +479,7 @@ export function buildEvidenceExplanation({
 
 /**
  * Full end-to-end HDPS scoring for a complaint within its duplicate cluster.
+ * Supports selectable mode: "BASELINE_HDPS" (default, original) or "RAHC_HDPS".
  */
 export function scoreComplaintInCluster({
   complaint,
@@ -254,11 +487,13 @@ export function scoreComplaintInCluster({
   groupStats,
   now = new Date(),
   config = HDPS_CONFIG,
+  mode = config.DEFAULT_MODE || HDPS_MODES.BASELINE,
 }) {
+  const safeMode = normalizeHdpsMode(mode);
   const group = complaint.group || "General";
   const clusterReports = reports?.length ? reports : [complaint];
   const { copyScores, meanRho, nEff, n } = computeCopyScores(clusterReports, config.TAU_HOURS);
-  const propensity = computePropensity(group, groupStats, config.PRIOR_K);
+  const propensity = computePropensity(group, groupStats, config.PRIOR_K, safeMode);
   const iScope = typeof complaint.scopeImpact === "number" ? complaint.scopeImpact : 0.25;
   const safetyFlagged = Boolean(complaint.safetyFlagged);
 
@@ -283,7 +518,7 @@ export function scoreComplaintInCluster({
     config,
   });
 
-  const explanation = buildEvidenceExplanation({
+  let explanation = buildEvidenceExplanation({
     n,
     nEff,
     meanRho,
@@ -300,18 +535,27 @@ export function scoreComplaintInCluster({
     safetyFlagged,
     needsReview: calibrated.needsReview,
   });
+  if (safeMode === HDPS_MODES.RAHC) {
+    explanation += ` [Mode: RAHC_HDPS; historical baseline uses effective counts b_g*=${propensity.bG.toFixed(2)} vs raw b_g=${propensity.bGBaseline.toFixed(2)}.]`;
+  }
 
   return {
+    mode: safeMode,
     n,
     meanRho,
     nEff,
     copyScores,
     group: propensity.group,
     bG: propensity.bG,
+    bGBaseline: propensity.bGBaseline,
+    bGRahc: propensity.bGRahc,
     yG: propensity.yG,
+    yGStar: propensity.yGStar,
     mG: propensity.mG,
     yBar: propensity.yBar,
+    yBarStar: propensity.yBarStar,
     coldStart: propensity.coldStart,
+    propensityFallback: propensity.propensityFallback,
     nCal: calibrated.nCal,
     iCrowd: calibrated.iCrowd,
     iScope: calibrated.iScope,
@@ -323,5 +567,122 @@ export function scoreComplaintInCluster({
     ...scoring,
     explanation,
     scoredAt: now instanceof Date ? now : new Date(now),
+  };
+}
+
+/**
+ * Step 5: Side-by-side explainability comparison between BASELINE_HDPS and RAHC_HDPS.
+ */
+export function compareHdpsModes({
+  complaint,
+  reports,
+  groupStats,
+  now = new Date(),
+  config = HDPS_CONFIG,
+}) {
+  const baseline = scoreComplaintInCluster({
+    complaint,
+    reports,
+    groupStats,
+    now,
+    config,
+    mode: HDPS_MODES.BASELINE,
+  });
+  const rahc = scoreComplaintInCluster({
+    complaint,
+    reports,
+    groupStats,
+    now,
+    config,
+    mode: HDPS_MODES.RAHC,
+  });
+  const scoreDiff = round(rahc.agedScore - baseline.agedScore, 6);
+  const pctChange = baseline.agedScore > 0 ? round(((rahc.agedScore - baseline.agedScore) / baseline.agedScore) * 100, 4) : 0;
+
+  return {
+    complaint_id: complaint._id ?? complaint.id ?? null,
+    group: baseline.group,
+    raw_report_count: baseline.n,
+    mean_dependence_score: baseline.meanRho,
+    effective_report_count: baseline.nEff,
+    historical_cluster_count: baseline.mG,
+    baseline_group_historical_mean: baseline.yG,
+    proposed_effective_historical_mean: rahc.yGStar,
+    baseline_campus_historical_mean: baseline.yBar,
+    proposed_campus_effective_mean: rahc.yBarStar,
+    baseline_propensity: baseline.bG,
+    proposed_propensity: rahc.bG,
+    baseline_calibrated_count: baseline.nCal,
+    proposed_calibrated_count: rahc.nCal,
+    baseline_impact_score: baseline.impactScore,
+    proposed_impact_score: rahc.impactScore,
+    baseline_final_priority_score: baseline.agedScore,
+    proposed_final_priority_score: rahc.agedScore,
+    baseline_priority_level: baseline.priorityLevel,
+    proposed_priority_level: rahc.priorityLevel,
+    score_diff: scoreDiff,
+    pct_change: pctChange,
+    baseline,
+    rahc,
+  };
+}
+
+/**
+ * Step 8: Experiment-level ablation scoring variants (M1–M5).
+ * Reuses production computeCopyScores(), computePropensity(), computeCalibratedImpact(), and computeAgedScore().
+ */
+export function scoreAblationVariant({
+  variant,
+  complaint,
+  reports,
+  groupStats,
+  now = new Date(),
+  config = HDPS_CONFIG,
+}) {
+  const clusterReports = reports?.length ? reports : [complaint];
+  const group = complaint.group || "General";
+  const { meanRho, nEff, n } = computeCopyScores(clusterReports, config.TAU_HOURS);
+  const propBase = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.BASELINE);
+  const propRahc = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.RAHC);
+
+  let nInput = nEff;
+  let bGInput = propBase.bG;
+  if (variant === "M1_raw_no_calib") { nInput = n; bGInput = 1.0; }
+  else if (variant === "M2_neff_only") { nInput = nEff; bGInput = 1.0; }
+  else if (variant === "M3_raw_propensity_only") { nInput = n; bGInput = propBase.bG; }
+  else if (variant === "M4_baseline_hdps") { nInput = nEff; bGInput = propBase.bG; }
+  else if (variant === "M5_rahc_hdps") { nInput = nEff; bGInput = propRahc.bG; }
+
+  const iScope = typeof complaint.scopeImpact === "number" ? complaint.scopeImpact : 0.25;
+  const safetyFlagged = Boolean(complaint.safetyFlagged);
+  const cal = computeCalibratedImpact({
+    nEff: nInput,
+    bG: bGInput,
+    iScope,
+    dMax: config.D_MAX,
+    kC: config.CONFIDENCE_KC,
+    safetyFlagged,
+  });
+  const age = computeAgedScore({
+    priority: complaint.priority,
+    impactScore: cal.impactScore,
+    createdAt: complaint.createdAt,
+    now,
+    safetyFlagged,
+    override: complaint.scoreOverride,
+    config,
+  });
+  return {
+    variant,
+    n,
+    meanRho,
+    nEff,
+    nInput: round(nInput, 6),
+    bGInput: round(bGInput, 6),
+    nCal: cal.nCal,
+    iCrowd: cal.iCrowd,
+    evidenceConfidence: cal.evidenceConfidence,
+    impactScore: cal.impactScore,
+    ...age,
   };
 }
