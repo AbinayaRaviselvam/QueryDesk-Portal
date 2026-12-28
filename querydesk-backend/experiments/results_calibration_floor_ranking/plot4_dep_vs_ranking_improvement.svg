@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 4: NDCG@5 Across Isolation Stages S0 (Dep-Only) → S3 (Full Production)</text>
+<text x="70" y="45" class="s">Context estimator gains shine in S0 (no floor/sev/scope), then collapse once floor activates.</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#64748b"/>
+<text x="85" y="63" class="l">Lexical</text>
+<rect x="148.5" y="54" width="11" height="11" rx="2" fill="#0f766e"/>
+<text x="163.5" y="63" class="l">Sem+Loc+Unit</text>
+<rect x="259.5" y="54" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="274.5" y="63" class="l">Oracle</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">0.21</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">0.42</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">0.63</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">0.84</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">1.05</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">NDCG@5</text>
+<rect x="94.3" y="187.1" width="56.0" height="140.9" rx="1.5" fill="#64748b"/>
+<rect x="152.3" y="160.1" width="56.0" height="167.9" rx="1.5" fill="#0f766e"/>
+<rect x="210.2" y="128.6" width="56.0" height="199.4" rx="1.5" fill="#2563eb"/>
+<text x="180.2" y="342" text-anchor="end" transform="rotate(-28 180.2 342)" class="a">S0_ONLY_DEP_CO</text>
+<rect x="314.8" y="161.5" width="56.0" height="166.5" rx="1.5" fill="#64748b"/>
+<rect x="372.8" y="149.9" width="56.0" height="178.1" rx="1.5" fill="#0f766e"/>
+<rect x="430.7" y="136.3" width="56.0" height="191.7" rx="1.5" fill="#2563eb"/>
+<text x="400.8" y="342" text-anchor="end" transform="rotate(-28 400.8 342)" class="a">S1_PLUS_SEV_UR</text>
+<rect x="535.3" y="136.9" width="56.0" height="191.1" rx="1.5" fill="#64748b"/>
+<rect x="593.3" y="136.9" width="56.0" height="191.1" rx="1.5" fill="#0f766e"/>
+<rect x="651.2" y="119.1" width="56.0" height="208.9" rx="1.5" fill="#2563eb"/>
+<text x="621.2" y="342" text-anchor="end" transform="rotate(-28 621.2 342)" class="a">S2_PLUS_SCOPE</text>
+<rect x="755.8" y="136.9" width="56.0" height="191.1" rx="1.5" fill="#64748b"/>
+<rect x="813.8" y="136.9" width="56.0" height="191.1" rx="1.5" fill="#0f766e"/>
+<rect x="871.7" y="119.1" width="56.0" height="208.9" rx="1.5" fill="#2563eb"/>
+<text x="841.8" y="342" text-anchor="end" transform="rotate(-28 841.8 342)" class="a">S3_FULL_PROD_W</text>
+</svg>

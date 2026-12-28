@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 6: Subunit Robustness — PR-AUC, F1 &amp; HN06 False-Positive Rate</text>
+<text x="70" y="45" class="s">Template-disjoint TEST split (t = 0.32). Missing subunit collapses HN06 FPR back to 100%.</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#0f766e"/>
+<text x="85" y="63" class="l">PR-AUC</text>
+<rect x="142.0" y="54" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="157.0" y="63" class="l">F1</text>
+<rect x="188.0" y="54" width="11" height="11" rx="2" fill="#dc2626"/>
+<text x="203.0" y="63" class="l">HN06 FPR</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">0.21</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">0.42</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">0.63</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">0.84</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">1.05</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">Metric Value (0–1)</text>
+<rect x="89.4" y="149.9" width="44.5" height="178.1" rx="1.5" fill="#0f766e"/>
+<rect x="135.9" y="158.3" width="44.5" height="169.7" rx="1.5" fill="#2563eb"/>
+<rect x="182.5" y="328.0" width="44.5" height="0.0" rx="1.5" fill="#dc2626"/>
+<text x="158.2" y="342" text-anchor="end" transform="rotate(-28 158.2 342)" class="a">explicit_corr</text>
+<rect x="265.8" y="149.9" width="44.5" height="178.1" rx="1.5" fill="#0f766e"/>
+<rect x="312.3" y="158.3" width="44.5" height="169.7" rx="1.5" fill="#2563eb"/>
+<rect x="358.9" y="328.0" width="44.5" height="0.0" rx="1.5" fill="#dc2626"/>
+<text x="334.6" y="342" text-anchor="end" transform="rotate(-28 334.6 342)" class="a">auto_extracte</text>
+<rect x="442.2" y="200.4" width="44.5" height="127.6" rx="1.5" fill="#0f766e"/>
+<rect x="488.7" y="173.3" width="44.5" height="154.7" rx="1.5" fill="#2563eb"/>
+<rect x="535.3" y="91.8" width="44.5" height="236.2" rx="1.5" fill="#dc2626"/>
+<text x="511.0" y="342" text-anchor="end" transform="rotate(-28 511.0 342)" class="a">missing_subun</text>
+<rect x="618.6" y="199.1" width="44.5" height="128.9" rx="1.5" fill="#0f766e"/>
+<rect x="665.1" y="191.2" width="44.5" height="136.8" rx="1.5" fill="#2563eb"/>
+<rect x="711.7" y="251.6" width="44.5" height="76.4" rx="1.5" fill="#dc2626"/>
+<text x="687.4" y="342" text-anchor="end" transform="rotate(-28 687.4 342)" class="a">incorrect_sub</text>
+<rect x="795.0" y="246.6" width="44.5" height="81.4" rx="1.5" fill="#0f766e"/>
+<rect x="841.5" y="191.5" width="44.5" height="136.5" rx="1.5" fill="#2563eb"/>
+<rect x="888.1" y="328.0" width="44.5" height="0.0" rx="1.5" fill="#dc2626"/>
+<text x="863.8" y="342" text-anchor="end" transform="rotate(-28 863.8 342)" class="a">ambiguous_loc</text>
+</svg>

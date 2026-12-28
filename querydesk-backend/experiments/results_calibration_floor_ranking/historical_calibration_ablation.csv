@@ -1,0 +1,15 @@
+estimator,variant,floor_activation_pct,ndcg5_mean,ndcg5_sd,recall5_mean,mean_rank_disp_vs_oracle
+semantic_plus_location_subunit,RAW_COUNT_ONLY,0.0,0.8091,0.0,0.6,0.62
+semantic_plus_location_subunit,EFF_COUNT_ONLY,0.0,0.8994,0.0,0.8,0.9667
+semantic_plus_location_subunit,EFF_PLUS_RAW_HIST,100.0,0.8091,0.0,0.6,0.78
+semantic_plus_location_subunit,EFF_PLUS_RAHC,81.33,0.8091,0.0,0.6,0.7067
+semantic_plus_location_subunit,CONTROLLED_LINEAR,100.0,0.8091,0.0,0.6,0.78
+semantic_plus_location_subunit,GEOMETRIC_RAHC,100.0,0.8091,0.0,0.6,0.78
+semantic_plus_location_subunit,RB_GRAHC,100.0,0.8091,0.0,0.6,0.78
+oracle,RAW_COUNT_ONLY,0.0,0.8091,0.0,0.6,0.62
+oracle,EFF_COUNT_ONLY,40.0,0.8994,0.0,0.8,0.7267
+oracle,EFF_PLUS_RAW_HIST,78.33,0.8091,0.0,0.6,0.7333
+oracle,EFF_PLUS_RAHC,40.0,0.8874,0.0245,0.76,0.5933
+oracle,CONTROLLED_LINEAR,50.33,0.8743,0.0396,0.74,0.2133
+oracle,GEOMETRIC_RAHC,40.0,0.8844,0.0314,0.76,0.0
+oracle,RB_GRAHC,40.0,0.8844,0.0314,0.76,0.0

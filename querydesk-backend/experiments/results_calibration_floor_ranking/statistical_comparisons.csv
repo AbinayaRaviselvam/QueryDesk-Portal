@@ -1,0 +1,9 @@
+family,comparison,n_seeds,n_eff_pairs,zero_pairs,mean_diff,median_diff,boot_ci95_low,boot_ci95_high,wilcoxon_W,p_raw,rank_biserial_r,p_holm
+S0_DEP_ONLY_NDCG5,semantic_plus_location_subunit_minus_lexical_only,30,30,0,0.114467,0.114467,0.114467,0.114467,0.0,4.3205e-08,1.0,1.7282e-07
+S0_DEP_ONLY_NDCG5,semantic_plus_location_subunit_minus_semantic_plus_temporal,30,30,0,0.116646,0.125819,0.111549,0.121742,0.0,5.5299e-07,1.0,1.106e-06
+S0_DEP_ONLY_NDCG5,existing_context_aware_minus_lexical_only,30,30,0,-0.075326,-0.086195,-0.085056,-0.063439,5.0,2.3492e-06,0.9785,2.3492e-06
+S0_DEP_ONLY_NDCG5,oracle_minus_semantic_plus_location_subunit,30,30,0,0.133468,0.133468,0.133468,0.133468,0.0,4.3205e-08,1.0,1.7282e-07
+S3_CALIB_ABLATION_NDCG5,EFF_PLUS_RAHC_minus_EFF_PLUS_RAW_HIST,30,0,30,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
+S3_CALIB_ABLATION_NDCG5,RB_GRAHC_minus_EFF_PLUS_RAW_HIST,30,0,30,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
+S3_CALIB_ABLATION_NDCG5,RAW_COUNT_ONLY_minus_EFF_PLUS_RAW_HIST,30,0,30,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0
+S3_CALIB_ABLATION_NDCG5,EFF_COUNT_ONLY_minus_EFF_PLUS_RAW_HIST,30,30,0,0.090348,0.090348,0.090348,0.090348,0.0,4.3205e-08,1.0,1.7282e-07

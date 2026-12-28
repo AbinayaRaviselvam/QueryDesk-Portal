@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+<rect width="980" height="450" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10px;fill:#334155}.l{font-size:10.5px}</style>
+<text x="70" y="27" class="t">Plot 1: Floor Activation Rate (n_cal = 1.0) Across 7 HDPS Variants (n=30 Seeds)</text>
+<text x="70" y="45" class="s">Percentage of cluster-seed evaluations where n_eff / b_g &lt;= 1.0 forces i_crowd = 0.</text>
+<rect x="70" y="54" width="11" height="11" rx="2" fill="#dc2626"/>
+<text x="85" y="63" class="l">Floor Active (%)</text>
+<line x1="70" y1="328.0" x2="952" y2="328.0" stroke="#475569" stroke-width="1"/>
+<text x="62" y="332.0" text-anchor="end" class="a">0.00</text>
+<line x1="70" y1="278.4" x2="952" y2="278.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="282.4" text-anchor="end" class="a">21.00</text>
+<line x1="70" y1="228.8" x2="952" y2="228.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="232.8" text-anchor="end" class="a">42.00</text>
+<line x1="70" y1="179.2" x2="952" y2="179.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="183.2" text-anchor="end" class="a">63.00</text>
+<line x1="70" y1="129.6" x2="952" y2="129.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="133.6" text-anchor="end" class="a">84.00</text>
+<line x1="70" y1="80.0" x2="952" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="84.0" text-anchor="end" class="a">105.00</text>
+<line x1="70" y1="80" x2="70" y2="328" stroke="#475569" stroke-width="1.2"/>
+<text x="16" y="204.0" text-anchor="middle" transform="rotate(-90 16 204.0)" class="a" font-weight="600">Floor Activation (%)</text>
+<rect x="83.9" y="328.0" width="98.3" height="0.0" rx="1.5" fill="#dc2626"/>
+<text x="133.0" y="342" text-anchor="end" transform="rotate(-28 133.0 342)" class="a">RAW_COUNT_ONL</text>
+<rect x="209.9" y="328.0" width="98.3" height="0.0" rx="1.5" fill="#dc2626"/>
+<text x="259.0" y="342" text-anchor="end" transform="rotate(-28 259.0 342)" class="a">EFF_COUNT_ONL</text>
+<rect x="335.9" y="91.8" width="98.3" height="236.2" rx="1.5" fill="#dc2626"/>
+<text x="385.0" y="342" text-anchor="end" transform="rotate(-28 385.0 342)" class="a">RAW_HIST</text>
+<rect x="461.9" y="135.9" width="98.3" height="192.1" rx="1.5" fill="#dc2626"/>
+<text x="511.0" y="342" text-anchor="end" transform="rotate(-28 511.0 342)" class="a">RAHC</text>
+<rect x="587.9" y="91.8" width="98.3" height="236.2" rx="1.5" fill="#dc2626"/>
+<text x="637.0" y="342" text-anchor="end" transform="rotate(-28 637.0 342)" class="a">CTRL_LINEAR</text>
+<rect x="713.9" y="91.8" width="98.3" height="236.2" rx="1.5" fill="#dc2626"/>
+<text x="763.0" y="342" text-anchor="end" transform="rotate(-28 763.0 342)" class="a">GEOMETRIC_RAH</text>
+<rect x="839.9" y="91.8" width="98.3" height="236.2" rx="1.5" fill="#dc2626"/>
+<text x="889.0" y="342" text-anchor="end" transform="rotate(-28 889.0 342)" class="a">RB_GRAHC</text>
+</svg>

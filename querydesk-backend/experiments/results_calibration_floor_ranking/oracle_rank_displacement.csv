@@ -1,0 +1,11 @@
+scenario,est_rank,oracle_rank,rank_displacement_est_minus_oracle,est_score_unclipped,oracle_score_unclipped,est_score_clipped,oracle_score_clipped
+HN01_indep_same_incident,2,2,0,0.841,0.8566,0.841,0.8566
+HN02_diff_inc_identical_tpl,7,5,2,0.4983,0.5165,0.4983,0.5165
+HN03_same_inc_diff_vocab,3,3,0,0.826,0.8405,0.826,0.8405
+HN04_coord_paraphrase_delayed,5,7,-2,0.5133,0.5133,0.5133,0.5133
+HN05_coord_tanglish,6,8,-2,0.5133,0.5133,0.5133,0.5133
+HN06_same_loc_similar_diff_inc,8,9,-1,0.4983,0.5058,0.4983,0.5058
+HN07_similar_diff_locations,9,6,3,0.4983,0.514,0.4983,0.514
+HN08_single_reporter_repeat,10,10,0,0.4683,0.4683,0.4683,0.4683
+HN09_legit_burst_actual_inc,1,1,0,0.871,0.8815,0.871,0.8815
+HN10_adversarial_manip,4,4,0,0.6033,0.6033,0.6033,0.6033

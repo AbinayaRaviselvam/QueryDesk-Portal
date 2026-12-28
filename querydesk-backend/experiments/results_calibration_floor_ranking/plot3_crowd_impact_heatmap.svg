@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430">
+<rect width="820" height="430" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.t{font-size:15px;font-weight:700}.s{font-size:11px;fill:#475569}.a{font-size:10.5px;fill:#334155}.c{font-size:10px;font-weight:600}</style>
+<text x="100" y="27" class="t">Plot 3: Crowd Impact (i_crowd) Heatmap — n_eff vs Historical Propensity b_g</text>
+<text x="100" y="45" class="s">Values equal 0.00 whenever n_eff &lt;= b_g (exact structural floor zone in lower-right triangle).</text>
+<rect x="100.0" y="74.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="162.0" y="102.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="224.0" y="74.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.0" y="102.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="348.0" y="74.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="102.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="472.0" y="74.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="534.0" y="102.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="596.0" y="74.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="658.0" y="102.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<text x="90" y="102.0" text-anchor="end" class="a">1</text>
+<rect x="100.0" y="122.0" width="124.0" height="48.0" fill="rgb(155,195,221)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="162.0" y="150.0" text-anchor="middle" class="c" fill="#0f172a">0.40</text>
+<rect x="224.0" y="122.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.0" y="150.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="348.0" y="122.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="150.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="472.0" y="122.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="534.0" y="150.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="596.0" y="122.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="658.0" y="150.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<text x="90" y="150.0" text-anchor="end" class="a">3</text>
+<rect x="100.0" y="170.0" width="124.0" height="48.0" fill="rgb(115,172,208)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="162.0" y="198.0" text-anchor="middle" class="c" fill="#ffffff">0.58</text>
+<rect x="224.0" y="170.0" width="124.0" height="48.0" fill="rgb(201,222,236)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.0" y="198.0" text-anchor="middle" class="c" fill="#0f172a">0.18</text>
+<rect x="348.0" y="170.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="198.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="472.0" y="170.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="534.0" y="198.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="596.0" y="170.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="658.0" y="198.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<text x="90" y="198.0" text-anchor="end" class="a">5</text>
+<rect x="100.0" y="218.0" width="124.0" height="48.0" fill="rgb(61,141,190)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="162.0" y="246.0" text-anchor="middle" class="c" fill="#ffffff">0.83</text>
+<rect x="224.0" y="218.0" width="124.0" height="48.0" fill="rgb(147,190,218)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.0" y="246.0" text-anchor="middle" class="c" fill="#0f172a">0.43</text>
+<rect x="348.0" y="218.0" width="124.0" height="48.0" fill="rgb(187,213,231)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="246.0" text-anchor="middle" class="c" fill="#0f172a">0.25</text>
+<rect x="472.0" y="218.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="534.0" y="246.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<rect x="596.0" y="218.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="658.0" y="246.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<text x="90" y="246.0" text-anchor="end" class="a">10</text>
+<rect x="100.0" y="266.0" width="124.0" height="48.0" fill="rgb(25,120,179)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="162.0" y="294.0" text-anchor="middle" class="c" fill="#ffffff">1.00</text>
+<rect x="224.0" y="266.0" width="124.0" height="48.0" fill="rgb(93,159,201)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.0" y="294.0" text-anchor="middle" class="c" fill="#ffffff">0.68</text>
+<rect x="348.0" y="266.0" width="124.0" height="48.0" fill="rgb(133,182,214)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="294.0" text-anchor="middle" class="c" fill="#0f172a">0.50</text>
+<rect x="472.0" y="266.0" width="124.0" height="48.0" fill="rgb(187,213,231)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="534.0" y="294.0" text-anchor="middle" class="c" fill="#0f172a">0.25</text>
+<rect x="596.0" y="266.0" width="124.0" height="48.0" fill="rgb(241,245,249)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="658.0" y="294.0" text-anchor="middle" class="c" fill="#0f172a">0.00</text>
+<text x="90" y="294.0" text-anchor="end" class="a">20</text>
+<rect x="100.0" y="314.0" width="124.0" height="48.0" fill="rgb(25,120,179)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="162.0" y="342.0" text-anchor="middle" class="c" fill="#ffffff">1.00</text>
+<rect x="224.0" y="314.0" width="124.0" height="48.0" fill="rgb(39,128,183)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="286.0" y="342.0" text-anchor="middle" class="c" fill="#ffffff">0.93</text>
+<rect x="348.0" y="314.0" width="124.0" height="48.0" fill="rgb(79,151,196)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="342.0" text-anchor="middle" class="c" fill="#ffffff">0.75</text>
+<rect x="472.0" y="314.0" width="124.0" height="48.0" fill="rgb(133,182,214)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="534.0" y="342.0" text-anchor="middle" class="c" fill="#0f172a">0.50</text>
+<rect x="596.0" y="314.0" width="124.0" height="48.0" fill="rgb(187,213,231)" stroke="#ffffff" stroke-width="1.5"/>
+<text x="658.0" y="342.0" text-anchor="middle" class="c" fill="#0f172a">0.25</text>
+<text x="90" y="342.0" text-anchor="end" class="a">40</text>
+<text x="162.0" y="382" text-anchor="middle" class="a">1</text>
+<text x="286.0" y="382" text-anchor="middle" class="a">3</text>
+<text x="410.0" y="382" text-anchor="middle" class="a">5</text>
+<text x="534.0" y="382" text-anchor="middle" class="a">10</text>
+<text x="658.0" y="382" text-anchor="middle" class="a">20</text>
+<text x="410.0" y="414" text-anchor="middle" class="a" font-weight="600">Historical Group Propensity (b_g)</text>
+<text x="24" y="218.0" text-anchor="middle" transform="rotate(-90 24 218.0)" class="a" font-weight="600">Effective Count (n_eff)</text>
+</svg>
