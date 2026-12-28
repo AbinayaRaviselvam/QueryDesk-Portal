@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
+<rect width="920" height="430" fill="#ffffff"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e293b}.title{font-size:15.5px;font-weight:700}.subtitle{font-size:11px;fill:#475569}.axis{font-size:11px;fill:#334155}.legend{font-size:11px;fill:#1e293b}</style>
+<text x="78" y="27" class="title">Plot 2: Alpha vs Coordinated-Report Score Inflation (C, D, S16)</text>
+<text x="78" y="45" class="subtitle">Score difference relative to single-report complaint under identical group, age, and priority.</text>
+<line x1="78" y1="60" x2="98" y2="60" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="88" cy="60" r="3.2" fill="#0f766e"/>
+<text x="104" y="64" class="legend">lambda = 1</text>
+<line x1="192" y1="60" x2="212" y2="60" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,3"/>
+<circle cx="202" cy="60" r="3.2" fill="#2563eb"/>
+<text x="218" y="64" class="legend">lambda = 1.5</text>
+<line x1="319.6" y1="60" x2="339.6" y2="60" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,2"/>
+<circle cx="329.6" cy="60" r="3.2" fill="#7c3aed"/>
+<text x="345.6" y="64" class="legend">lambda = 2</text>
+<line x1="433.6" y1="60" x2="453.6" y2="60" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="2,2"/>
+<circle cx="443.6" cy="60" r="3.2" fill="#dc2626"/>
+<text x="459.6" y="64" class="legend">lambda = 3</text>
+<line x1="78" y1="362.0" x2="884" y2="362.0" stroke="#475569" stroke-width="1"/>
+<text x="68" y="366.0" text-anchor="end" class="axis">0.000</text>
+<line x1="78" y1="304.8" x2="884" y2="304.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="308.8" text-anchor="end" class="axis">0.022</text>
+<line x1="78" y1="247.6" x2="884" y2="247.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="251.6" text-anchor="end" class="axis">0.045</text>
+<line x1="78" y1="190.4" x2="884" y2="190.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="194.4" text-anchor="end" class="axis">0.067</text>
+<line x1="78" y1="133.2" x2="884" y2="133.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="137.2" text-anchor="end" class="axis">0.090</text>
+<line x1="78" y1="76.0" x2="884" y2="76.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="68" y="80.0" text-anchor="end" class="axis">0.112</text>
+<line x1="78.0" y1="76" x2="78.0" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="78.0" y="380" text-anchor="middle" class="axis">0</text>
+<line x1="279.5" y1="76" x2="279.5" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="279.5" y="380" text-anchor="middle" class="axis">0.25</text>
+<line x1="481.0" y1="76" x2="481.0" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="481.0" y="380" text-anchor="middle" class="axis">0.5</text>
+<line x1="682.5" y1="76" x2="682.5" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="682.5" y="380" text-anchor="middle" class="axis">0.75</text>
+<line x1="884.0" y1="76" x2="884.0" y2="362" stroke="#f1f5f9" stroke-width="1"/>
+<text x="884.0" y="380" text-anchor="middle" class="axis">1</text>
+<line x1="78" y1="76" x2="78" y2="362" stroke="#475569" stroke-width="1.2"/>
+<line x1="78" y1="362" x2="884" y2="362" stroke="#475569" stroke-width="1.2"/>
+<text x="481" y="414" text-anchor="middle" class="axis" font-weight="600">Historical Correction Strength (alpha)</text>
+<text x="20" y="219" text-anchor="middle" transform="rotate(-90 20 219)" class="axis" font-weight="600">Mean Score Inflation (Δ P(t))</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="" points="78.0,362.0 279.5,362.0 481.0,362.0 682.5,362.0 884.0,362.0"/>
+<circle cx="78.0" cy="362.0" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="279.5" cy="362.0" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="481.0" cy="362.0" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="682.5" cy="362.0" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="362.0" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6,3" points="78.0,362.0 279.5,362.0 481.0,362.0 682.5,362.0 884.0,362.0"/>
+<circle cx="78.0" cy="362.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="279.5" cy="362.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="481.0" cy="362.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="682.5" cy="362.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="362.0" r="3.6" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="4,2" points="78.0,362.0 279.5,362.0 481.0,362.0 682.5,362.0 884.0,362.0"/>
+<circle cx="78.0" cy="362.0" r="3.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="279.5" cy="362.0" r="3.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="481.0" cy="362.0" r="3.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="682.5" cy="362.0" r="3.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="362.0" r="3.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="2,2" points="78.0,362.0 279.5,362.0 481.0,362.0 682.5,362.0 884.0,362.0"/>
+<circle cx="78.0" cy="362.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="279.5" cy="362.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="481.0" cy="362.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="682.5" cy="362.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="884.0" cy="362.0" r="3.6" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+</svg>

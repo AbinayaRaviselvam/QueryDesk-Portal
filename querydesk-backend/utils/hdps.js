@@ -1,4 +1,4 @@
-import { HDPS_CONFIG, HDPS_MODES, SLA_HOURS, hoursBetween } from "./constants.js";
+import { HDPS_CONFIG, HDPS_MODES, CONTROLLED_RAHC_CONFIG, SLA_HOURS, hoursBetween } from "./constants.js";
 import { similarity } from "./nlp.js";
 
 const round = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
@@ -9,7 +9,77 @@ const round = (x, d = 6) => (Number.isFinite(x) ? Number(x.toFixed(d)) : 0);
  */
 export function normalizeHdpsMode(mode) {
   if (mode === HDPS_MODES.RAHC) return HDPS_MODES.RAHC;
+  if (mode === HDPS_MODES.CONTROLLED_RAHC) return HDPS_MODES.CONTROLLED_RAHC;
   return HDPS_MODES.BASELINE;
+}
+
+/**
+ * Validate CB-RAHC-HDPS parameters (alpha in [0, 1], lambda finite and >= 1).
+ *
+ * When strict === true, throws RangeError on invalid inputs.
+ * Otherwise safely falls back/clamps and sets explicit validity flags:
+ *   - invalid/missing alpha -> 0 (original historical calibration)
+ *   - finite alpha < 0 or > 1 -> clamped to [0, 1]
+ *   - invalid/missing lambda (< 1 or non-finite) -> 1 (prevents upward amplification)
+ */
+export function resolveControlledRahcParams({
+  alpha = HDPS_CONFIG.CONTROLLED_RAHC?.alpha ?? CONTROLLED_RAHC_CONFIG.alpha,
+  maxMultiplier = HDPS_CONFIG.CONTROLLED_RAHC?.maxMultiplier ?? CONTROLLED_RAHC_CONFIG.maxMultiplier,
+  strict = false,
+} = {}) {
+  const alphaRaw = alpha;
+  const maxMultiplierRaw = maxMultiplier;
+  let alphaInvalid = false;
+  let maxMultiplierInvalid = false;
+  const reasons = [];
+
+  const aNum =
+    alpha === null || alpha === undefined || alpha === "" || typeof alpha === "boolean"
+      ? NaN
+      : Number(alpha);
+  let safeAlpha;
+  if (!Number.isFinite(aNum)) {
+    alphaInvalid = true;
+    reasons.push(`Invalid alpha (${String(alpha)}); defaulted to 0`);
+    safeAlpha = 0;
+  } else if (aNum < 0) {
+    alphaInvalid = true;
+    reasons.push(`alpha (${aNum}) < 0; clamped to 0`);
+    safeAlpha = 0;
+  } else if (aNum > 1) {
+    alphaInvalid = true;
+    reasons.push(`alpha (${aNum}) > 1; clamped to 1`);
+    safeAlpha = 1;
+  } else {
+    safeAlpha = aNum;
+  }
+
+  const lNum =
+    maxMultiplier === null || maxMultiplier === undefined || maxMultiplier === "" || typeof maxMultiplier === "boolean"
+      ? NaN
+      : Number(maxMultiplier);
+  let safeMaxMultiplier;
+  if (!Number.isFinite(lNum) || lNum < 1) {
+    maxMultiplierInvalid = true;
+    reasons.push(`Invalid maxMultiplier/lambda (${String(maxMultiplier)}); defaulted to 1`);
+    safeMaxMultiplier = 1;
+  } else {
+    safeMaxMultiplier = lNum;
+  }
+
+  if (strict && (alphaInvalid || maxMultiplierInvalid)) {
+    throw new RangeError(reasons.join("; "));
+  }
+
+  return {
+    alpha: round(safeAlpha, 6),
+    alphaRaw,
+    alphaInvalid,
+    maxMultiplier: round(safeMaxMultiplier, 6),
+    maxMultiplierRaw,
+    maxMultiplierInvalid,
+    paramFallbackReason: reasons.length ? reasons.join("; ") : null,
+  };
 }
 
 /**
@@ -251,13 +321,19 @@ export function computeCopyScores(reports = [], tauHours = HDPS_CONFIG.TAU_HOURS
 }
 
 /**
- * Section 3.3: Reporting-propensity calibration (supports BASELINE_HDPS and RAHC_HDPS).
+ * Section 3.3: Reporting-propensity calibration (supports BASELINE_HDPS, RAHC_HDPS, and CONTROLLED_RAHC_HDPS).
  *
  * BASELINE_HDPS:
  *   b_g = (m_g * y_g + k * y_bar) / (m_g + k)
  *
  * RAHC_HDPS (Reliability-Aware Historical Calibration):
  *   b_g_star = (m_g * y_g_star + k * y_bar_star) / (m_g + k)
+ *
+ * CONTROLLED_RAHC_HDPS (CB-RAHC-HDPS):
+ *   b_g_controlled = (1 - alpha) * b_g + alpha * b_g_star,   alpha in [0, 1]
+ *   Note: Since b_g_star <= b_g for the same eligible historical clusters,
+ *   b_g_controlled <= b_g still holds and can amplify calibrated counts when
+ *   not separately bounded.
  *
  * Cold start (m_g = 0) falls back to the respective campus mean (y_bar or y_bar_star;
  * fallback 1.0 if no eligible verified historical clusters exist).
@@ -266,9 +342,11 @@ export function computePropensity(
   group,
   stats = {},
   priorK = HDPS_CONFIG.PRIOR_K,
-  mode = HDPS_CONFIG.DEFAULT_MODE
+  mode = HDPS_CONFIG.DEFAULT_MODE,
+  controlledOptions = {}
 ) {
   const safeMode = normalizeHdpsMode(mode);
+  const ctrl = resolveControlledRahcParams(controlledOptions);
   const byGroup = stats.byGroup || {};
   const gStat = byGroup[group] || { mG: 0, yG: null, yGStar: null };
   const mG = Number.isFinite(Number(gStat.mG)) && Number(gStat.mG) > 0 ? Number(gStat.mG) : 0;
@@ -285,8 +363,9 @@ export function computePropensity(
   const yBarStar = hasValidYBarStar ? Number(stats.yBarStar) : yBar;
   const hasValidYGStar = mG > 0 && Number.isFinite(Number(gStat.yGStar)) && Number(gStat.yGStar) > 0;
   const yGStar = hasValidYGStar ? Number(gStat.yGStar) : null;
+  const usesEffectiveHistory = safeMode === HDPS_MODES.RAHC || safeMode === HDPS_MODES.CONTROLLED_RAHC;
   const propensityFallback =
-    safeMode === HDPS_MODES.RAHC && (!hasValidYBarStar || (mG > 0 && !hasValidYGStar));
+    usesEffectiveHistory && (!hasValidYBarStar || (mG > 0 && !hasValidYGStar));
 
   const bGRahcRaw =
     mG > 0 && yGStar !== null
@@ -296,7 +375,15 @@ export function computePropensity(
       : yBarStar;
   const bGRahc = Math.max(1e-6, bGRahcRaw);
 
-  const selectedBG = safeMode === HDPS_MODES.RAHC ? bGRahc : bGBaseline;
+  // Controlled historical propensity interpolation
+  const bGControlled = Math.max(1e-6, (1 - ctrl.alpha) * bGBaseline + ctrl.alpha * bGRahc);
+
+  const selectedBG =
+    safeMode === HDPS_MODES.CONTROLLED_RAHC
+      ? bGControlled
+      : safeMode === HDPS_MODES.RAHC
+      ? bGRahc
+      : bGBaseline;
 
   return {
     mode: safeMode,
@@ -308,7 +395,13 @@ export function computePropensity(
     yBarStar: round(yBarStar, 6),
     bGBaseline: round(bGBaseline, 6),
     bGRahc: round(bGRahc, 6),
+    bGControlled: round(bGControlled, 6),
     bG: round(selectedBG, 6),
+    alpha: ctrl.alpha,
+    alphaInvalid: ctrl.alphaInvalid,
+    maxMultiplier: ctrl.maxMultiplier,
+    maxMultiplierInvalid: ctrl.maxMultiplierInvalid,
+    paramFallbackReason: ctrl.paramFallbackReason,
     priorK: k,
     coldStart: mG === 0,
     propensityFallback,
@@ -318,10 +411,17 @@ export function computePropensity(
 /**
  * Sections 3.3 & 3.4: Calibrated crowd impact, evidence confidence, and review routing.
  *
- * n_cal = max(1, n_eff / b_g)
- * i_crowd = min(1, log2(n_cal) / log2(d_max))
- * c = n_eff / (n_eff + k_c)
- * i = 1 - (1 - i_scope) * (1 - c * i_crowd)
+ * Unbounded (BASELINE_HDPS and RAHC_HDPS):
+ *   n_cal = max(1, n_eff / b_g)
+ *
+ * Bounded (CONTROLLED_RAHC_HDPS only, applyBound === true):
+ *   n_cal_controlled = max(1, min(n_eff / b_g_controlled, lambda * n_eff))
+ *   where lambda >= 1. The lower bound of 1 means lambda = 1 prevents upward
+ *   amplification (n_cal <= n_eff) while still allowing downward calibration.
+ *
+ *   i_crowd = min(1, log2(n_cal) / log2(d_max))
+ *   c = n_eff / (n_eff + k_c)
+ *   i = 1 - (1 - i_scope) * (1 - c * i_crowd)
  *
  * Low confidence never lowers the priority of a safety-flagged complaint.
  */
@@ -334,14 +434,28 @@ export function computeCalibratedImpact({
   safetyFlagged = false,
   reviewImpactThreshold = HDPS_CONFIG.REVIEW_IMPACT_THRESHOLD,
   reviewConfidenceThreshold = HDPS_CONFIG.REVIEW_CONFIDENCE_THRESHOLD,
+  applyBound = false,
+  maxMultiplier = null,
 }) {
-  const safeNEff = Math.max(1, Number(nEff) || 1);
-  const safeBG = Math.max(1e-6, Number(bG) || 1);
+  const safeNEff = Math.max(1, Number.isFinite(Number(nEff)) ? Number(nEff) : 1);
+  const safeBG = Math.max(1e-6, Number.isFinite(Number(bG)) && Number(bG) > 0 ? Number(bG) : 1);
   const safeScope = Math.min(1, Math.max(0, Number(iScope) || 0));
   const safeDMax = Math.max(2, Number(dMax) || 16);
   const safeKC = Math.max(1e-6, Number(kC) || 2);
 
-  const nCal = Math.max(1, safeNEff / safeBG);
+  const rawRatio = safeNEff / safeBG;
+  const unboundedNCal = Math.max(1, rawRatio);
+  let nCal = unboundedNCal;
+  let maxAllowedNCal = null;
+  let boundApplied = false;
+
+  if (applyBound) {
+    const resolved = resolveControlledRahcParams({ maxMultiplier: maxMultiplier ?? 1 });
+    maxAllowedNCal = resolved.maxMultiplier * safeNEff;
+    nCal = Math.max(1, Math.min(rawRatio, maxAllowedNCal));
+    boundApplied = nCal < unboundedNCal - 1e-12;
+  }
+
   const iCrowd = Math.min(1, Math.max(0, Math.log2(nCal) / Math.log2(safeDMax)));
   const c = safeNEff / (safeNEff + safeKC);
   const impactScore = 1 - (1 - safeScope) * (1 - c * iCrowd);
@@ -356,6 +470,10 @@ export function computeCalibratedImpact({
 
   return {
     nCal: round(nCal, 6),
+    unboundedNCal: round(unboundedNCal, 6),
+    maxAllowedNCal: maxAllowedNCal !== null ? round(maxAllowedNCal, 6) : null,
+    boundApplied,
+    calibrationMultiplier: round(nCal / safeNEff, 6),
     iCrowd: round(iCrowd, 6),
     iScope: round(safeScope, 6),
     evidenceConfidence: round(c, 6),
@@ -479,7 +597,10 @@ export function buildEvidenceExplanation({
 
 /**
  * Full end-to-end HDPS scoring for a complaint within its duplicate cluster.
- * Supports selectable mode: "BASELINE_HDPS" (default, original) or "RAHC_HDPS".
+ * Supports selectable mode:
+ *   - "BASELINE_HDPS" (default, original)
+ *   - "RAHC_HDPS" (full effective-count historical calibration)
+ *   - "CONTROLLED_RAHC_HDPS" (interpolated propensity + bounded n_cal)
  */
 export function scoreComplaintInCluster({
   complaint,
@@ -488,15 +609,23 @@ export function scoreComplaintInCluster({
   now = new Date(),
   config = HDPS_CONFIG,
   mode = config.DEFAULT_MODE || HDPS_MODES.BASELINE,
+  controlledOptions = null,
 }) {
   const safeMode = normalizeHdpsMode(mode);
+  const mergedCtrlOpts = {
+    alpha: controlledOptions?.alpha ?? config.CONTROLLED_RAHC?.alpha ?? CONTROLLED_RAHC_CONFIG.alpha,
+    maxMultiplier:
+      controlledOptions?.maxMultiplier ?? config.CONTROLLED_RAHC?.maxMultiplier ?? CONTROLLED_RAHC_CONFIG.maxMultiplier,
+    strict: Boolean(controlledOptions?.strict),
+  };
   const group = complaint.group || "General";
   const clusterReports = reports?.length ? reports : [complaint];
   const { copyScores, meanRho, nEff, n } = computeCopyScores(clusterReports, config.TAU_HOURS);
-  const propensity = computePropensity(group, groupStats, config.PRIOR_K, safeMode);
+  const propensity = computePropensity(group, groupStats, config.PRIOR_K, safeMode, mergedCtrlOpts);
   const iScope = typeof complaint.scopeImpact === "number" ? complaint.scopeImpact : 0.25;
   const safetyFlagged = Boolean(complaint.safetyFlagged);
 
+  const isControlled = safeMode === HDPS_MODES.CONTROLLED_RAHC;
   const calibrated = computeCalibratedImpact({
     nEff,
     bG: propensity.bG,
@@ -506,6 +635,8 @@ export function scoreComplaintInCluster({
     safetyFlagged,
     reviewImpactThreshold: config.REVIEW_IMPACT_THRESHOLD,
     reviewConfidenceThreshold: config.REVIEW_CONFIDENCE_THRESHOLD,
+    applyBound: isControlled,
+    maxMultiplier: isControlled ? propensity.maxMultiplier : null,
   });
 
   const scoring = computeAgedScore({
@@ -537,6 +668,8 @@ export function scoreComplaintInCluster({
   });
   if (safeMode === HDPS_MODES.RAHC) {
     explanation += ` [Mode: RAHC_HDPS; historical baseline uses effective counts b_g*=${propensity.bG.toFixed(2)} vs raw b_g=${propensity.bGBaseline.toFixed(2)}.]`;
+  } else if (safeMode === HDPS_MODES.CONTROLLED_RAHC) {
+    explanation += ` [Mode: CONTROLLED_RAHC_HDPS; alpha=${propensity.alpha}, lambda=${propensity.maxMultiplier}, b_g_ctrl=${propensity.bG.toFixed(2)} (raw=${propensity.bGBaseline.toFixed(2)}, rahc=${propensity.bGRahc.toFixed(2)})${calibrated.boundApplied ? ", bound applied" : ""}.]`;
   }
 
   return {
@@ -549,6 +682,11 @@ export function scoreComplaintInCluster({
     bG: propensity.bG,
     bGBaseline: propensity.bGBaseline,
     bGRahc: propensity.bGRahc,
+    bGControlled: propensity.bGControlled,
+    alpha: isControlled ? propensity.alpha : null,
+    maxMultiplier: isControlled ? propensity.maxMultiplier : null,
+    alphaInvalid: isControlled ? propensity.alphaInvalid : false,
+    maxMultiplierInvalid: isControlled ? propensity.maxMultiplierInvalid : false,
     yG: propensity.yG,
     yGStar: propensity.yGStar,
     mG: propensity.mG,
@@ -557,6 +695,10 @@ export function scoreComplaintInCluster({
     coldStart: propensity.coldStart,
     propensityFallback: propensity.propensityFallback,
     nCal: calibrated.nCal,
+    unboundedNCal: calibrated.unboundedNCal,
+    maxAllowedNCal: calibrated.maxAllowedNCal,
+    boundApplied: calibrated.boundApplied,
+    calibrationMultiplier: calibrated.calibrationMultiplier,
     iCrowd: calibrated.iCrowd,
     iScope: calibrated.iScope,
     evidenceConfidence: calibrated.evidenceConfidence,
@@ -571,7 +713,8 @@ export function scoreComplaintInCluster({
 }
 
 /**
- * Step 5: Side-by-side explainability comparison between BASELINE_HDPS and RAHC_HDPS.
+ * Step 5: Side-by-side explainability comparison between BASELINE_HDPS, RAHC_HDPS,
+ * and optionally CONTROLLED_RAHC_HDPS (preserves all existing baseline/rahc fields).
  */
 export function compareHdpsModes({
   complaint,
@@ -579,6 +722,7 @@ export function compareHdpsModes({
   groupStats,
   now = new Date(),
   config = HDPS_CONFIG,
+  controlledOptions = null,
 }) {
   const baseline = scoreComplaintInCluster({
     complaint,
@@ -596,8 +740,20 @@ export function compareHdpsModes({
     config,
     mode: HDPS_MODES.RAHC,
   });
+  const controlled = scoreComplaintInCluster({
+    complaint,
+    reports,
+    groupStats,
+    now,
+    config,
+    mode: HDPS_MODES.CONTROLLED_RAHC,
+    controlledOptions,
+  });
   const scoreDiff = round(rahc.agedScore - baseline.agedScore, 6);
   const pctChange = baseline.agedScore > 0 ? round(((rahc.agedScore - baseline.agedScore) / baseline.agedScore) * 100, 4) : 0;
+  const controlledScoreDiff = round(controlled.agedScore - baseline.agedScore, 6);
+  const controlledPctChange =
+    baseline.agedScore > 0 ? round(((controlled.agedScore - baseline.agedScore) / baseline.agedScore) * 100, 4) : 0;
 
   return {
     complaint_id: complaint._id ?? complaint.id ?? null,
@@ -612,23 +768,36 @@ export function compareHdpsModes({
     proposed_campus_effective_mean: rahc.yBarStar,
     baseline_propensity: baseline.bG,
     proposed_propensity: rahc.bG,
+    controlled_propensity: controlled.bG,
+    controlled_alpha: controlled.alpha,
+    controlled_max_multiplier: controlled.maxMultiplier,
     baseline_calibrated_count: baseline.nCal,
     proposed_calibrated_count: rahc.nCal,
+    controlled_calibrated_count: controlled.nCal,
+    controlled_unbounded_calibrated_count: controlled.unboundedNCal,
+    controlled_bound_applied: controlled.boundApplied,
     baseline_impact_score: baseline.impactScore,
     proposed_impact_score: rahc.impactScore,
+    controlled_impact_score: controlled.impactScore,
     baseline_final_priority_score: baseline.agedScore,
     proposed_final_priority_score: rahc.agedScore,
+    controlled_final_priority_score: controlled.agedScore,
     baseline_priority_level: baseline.priorityLevel,
     proposed_priority_level: rahc.priorityLevel,
+    controlled_priority_level: controlled.priorityLevel,
     score_diff: scoreDiff,
     pct_change: pctChange,
+    controlled_score_diff: controlledScoreDiff,
+    controlled_pct_change: controlledPctChange,
     baseline,
     rahc,
+    controlled,
   };
 }
 
 /**
- * Step 8: Experiment-level ablation scoring variants (M1–M5).
+ * Extended experiment-level ablation scoring variants (M1–M6).
+ * Preserves M1–M5 definitions identically and adds M6_controlled_rahc_hdps.
  * Reuses production computeCopyScores(), computePropensity(), computeCalibratedImpact(), and computeAgedScore().
  */
 export function scoreAblationVariant({
@@ -638,20 +807,38 @@ export function scoreAblationVariant({
   groupStats,
   now = new Date(),
   config = HDPS_CONFIG,
+  controlledOptions = null,
 }) {
   const clusterReports = reports?.length ? reports : [complaint];
   const group = complaint.group || "General";
   const { meanRho, nEff, n } = computeCopyScores(clusterReports, config.TAU_HOURS);
+  const mergedCtrlOpts = {
+    alpha: controlledOptions?.alpha ?? config.CONTROLLED_RAHC?.alpha ?? CONTROLLED_RAHC_CONFIG.alpha,
+    maxMultiplier:
+      controlledOptions?.maxMultiplier ?? config.CONTROLLED_RAHC?.maxMultiplier ?? CONTROLLED_RAHC_CONFIG.maxMultiplier,
+    strict: Boolean(controlledOptions?.strict),
+  };
+
   const propBase = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.BASELINE);
   const propRahc = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.RAHC);
+  const propCtrl = computePropensity(group, groupStats, config.PRIOR_K, HDPS_MODES.CONTROLLED_RAHC, mergedCtrlOpts);
 
   let nInput = nEff;
   let bGInput = propBase.bG;
+  let applyBound = false;
+  let maxMultiplier = null;
+
   if (variant === "M1_raw_no_calib") { nInput = n; bGInput = 1.0; }
   else if (variant === "M2_neff_only") { nInput = nEff; bGInput = 1.0; }
   else if (variant === "M3_raw_propensity_only") { nInput = n; bGInput = propBase.bG; }
   else if (variant === "M4_baseline_hdps") { nInput = nEff; bGInput = propBase.bG; }
   else if (variant === "M5_rahc_hdps") { nInput = nEff; bGInput = propRahc.bG; }
+  else if (variant === "M6_controlled_rahc_hdps") {
+    nInput = nEff;
+    bGInput = propCtrl.bGControlled;
+    applyBound = true;
+    maxMultiplier = propCtrl.maxMultiplier;
+  }
 
   const iScope = typeof complaint.scopeImpact === "number" ? complaint.scopeImpact : 0.25;
   const safetyFlagged = Boolean(complaint.safetyFlagged);
@@ -662,6 +849,8 @@ export function scoreAblationVariant({
     dMax: config.D_MAX,
     kC: config.CONFIDENCE_KC,
     safetyFlagged,
+    applyBound,
+    maxMultiplier,
   });
   const age = computeAgedScore({
     priority: complaint.priority,
@@ -679,6 +868,11 @@ export function scoreAblationVariant({
     nEff,
     nInput: round(nInput, 6),
     bGInput: round(bGInput, 6),
+    alpha: applyBound ? propCtrl.alpha : null,
+    maxMultiplier: applyBound ? propCtrl.maxMultiplier : null,
+    boundApplied: cal.boundApplied,
+    unboundedNCal: cal.unboundedNCal,
+    calibrationMultiplier: cal.calibrationMultiplier,
     nCal: cal.nCal,
     iCrowd: cal.iCrowd,
     evidenceConfidence: cal.evidenceConfidence,

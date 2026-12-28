@@ -119,8 +119,15 @@ async function hydrateCluster(cl, { includeAudit = false } = {}) {
 
 // GET /complaints/queue  (staff / admin)
 export async function getRankedQueue(req, res) {
-  const { priority, category, group, needs_review, include_done, log, mode, cutoff_date } = req.query;
+  const { priority, category, group, needs_review, include_done, log, mode, cutoff_date, alpha, max_multiplier } = req.query;
   const activeMode = normalizeHdpsMode(mode || HDPS_CONFIG.DEFAULT_MODE);
+  const controlledOptions =
+    alpha !== undefined || max_multiplier !== undefined
+      ? {
+          alpha: alpha !== undefined ? alpha : undefined,
+          maxMultiplier: max_multiplier !== undefined ? max_multiplier : undefined,
+        }
+      : null;
   const { items, stats, generatedAt } = await buildRankedQueue(visibilityFilter(req.user), {
     priority,
     category,
@@ -129,6 +136,7 @@ export async function getRankedQueue(req, res) {
     includeDone: include_done === "true" || include_done === "1",
     mode: activeMode,
     cutoffDate: cutoff_date || null,
+    controlledOptions,
   });
 
   const shouldLog = log === "true" || log === "1";
@@ -148,6 +156,11 @@ export async function getRankedQueue(req, res) {
       b_g: score.bG,
       b_g_baseline: score.bGBaseline,
       b_g_rahc: score.bGRahc,
+      b_g_controlled: score.bGControlled,
+      alpha: score.alpha,
+      max_multiplier: score.maxMultiplier,
+      bound_applied: score.boundApplied,
+      calibration_multiplier: score.calibrationMultiplier,
       y_g: score.yG,
       y_g_star: score.yGStar,
       m_g: score.mG,
@@ -156,6 +169,7 @@ export async function getRankedQueue(req, res) {
       cold_start: score.coldStart,
       propensity_fallback: score.propensityFallback,
       n_cal: score.nCal,
+      unbounded_n_cal: score.unboundedNCal,
       i_crowd: score.iCrowd,
       i_scope: score.iScope,
       evidence_confidence: score.evidenceConfidence,
@@ -392,13 +406,20 @@ export async function splitCluster(req, res) {
 // GET /hdps/propensity  (staff / admin)
 export async function getPropensityReport(req, res) {
   const mode = normalizeHdpsMode(req.query?.mode || HDPS_CONFIG.DEFAULT_MODE);
+  const controlledOptions =
+    req.query?.alpha !== undefined || req.query?.max_multiplier !== undefined
+      ? {
+          alpha: req.query?.alpha !== undefined ? req.query.alpha : undefined,
+          maxMultiplier: req.query?.max_multiplier !== undefined ? req.query.max_multiplier : undefined,
+        }
+      : undefined;
   const stats = await getGroupPropensityStats();
   const activeGroups = await DuplicateCluster.distinct("group", { status: { $ne: "split" } });
   const allGroups = [...new Set([...Object.keys(stats.byGroup), ...activeGroups])].sort();
 
   const groups = allGroups.map((group) => {
     const g = stats.byGroup[group] || { mG: 0, totalReports: 0, totalEffectiveReports: 0, yG: null, yGStar: null };
-    const p = computePropensity(group, stats, stats.priorK, mode);
+    const p = computePropensity(group, stats, stats.priorK, mode, controlledOptions);
     return {
       group,
       m_g: g.mG,
@@ -409,6 +430,7 @@ export async function getPropensityReport(req, res) {
       b_g: p.bG,
       b_g_baseline: p.bGBaseline,
       b_g_rahc: p.bGRahc,
+      b_g_controlled: p.bGControlled,
       cold_start: p.coldStart,
       propensity_fallback: p.propensityFallback,
     };

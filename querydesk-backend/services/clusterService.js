@@ -88,7 +88,7 @@ export async function getGroupPropensityStats({
  */
 export async function recomputeCluster(
   clusterId,
-  { actor = null, reason = "recompute", writeAudit = true, mode = HDPS_CONFIG.DEFAULT_MODE } = {}
+  { actor = null, reason = "recompute", writeAudit = true, mode = HDPS_CONFIG.DEFAULT_MODE, controlledOptions = null } = {}
 ) {
   const safeMode = normalizeHdpsMode(mode);
   const cluster = await DuplicateCluster.findById(clusterId);
@@ -114,6 +114,7 @@ export async function recomputeCluster(
     groupStats: stats,
     now,
     mode: safeMode,
+    controlledOptions,
   });
 
   cluster.memberComplaintIds = reports.map((r) => r._id);
@@ -150,6 +151,7 @@ export async function recomputeCluster(
       groupStats: stats,
       now,
       mode: safeMode,
+      controlledOptions,
     });
     const snapshot = {
       n: score.n,
@@ -467,7 +469,7 @@ export async function splitCluster(clusterId, complaintIds, actor, { mode = "new
  */
 export async function buildRankedQueue(
   visibilityFilter,
-  { priority, category, group, needsReview, includeDone = false, mode = HDPS_CONFIG.DEFAULT_MODE, cutoffDate = null } = {}
+  { priority, category, group, needsReview, includeDone = false, mode = HDPS_CONFIG.DEFAULT_MODE, cutoffDate = null, controlledOptions = null } = {}
 ) {
   const safeMode = normalizeHdpsMode(mode);
   const queryParts = [visibilityFilter];
@@ -547,6 +549,7 @@ export async function buildRankedQueue(
       groupStats: getStatsForCluster(c.clusterId ?? null),
       now,
       mode: safeMode,
+      controlledOptions,
     });
     return {
       complaint: c,
