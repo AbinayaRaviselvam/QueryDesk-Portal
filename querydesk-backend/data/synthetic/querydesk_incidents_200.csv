@@ -1,0 +1,201 @@
+incident_id,category,title,location,subunit,complaint_count,distinct_reporters,severity,urgency,safety_risk,ground_truth_scope,ground_truth_priority,ranking_relevance,scenario_type,split,first_timestamp,is_synthetic
+INC_001,Infrastructure,Concrete step edge chipped on main staircase,Main Block,Corridor East,1,1,Critical,Critical,True,0.65,Critical,3,single_report_critical_safety,test,2026-11-22T06:34:00Z,True
+INC_002,Infrastructure,Rainwater gutter downspout detached from facade,Campus Grounds,Lobby Gate,1,1,Low,High,False,0.65,Medium,1,standard_singleton,test,2026-11-14T18:17:00Z,True
+INC_003,Infrastructure,Lobby glass entry door hydraulic closer leaking,Hostel Block A,Lobby Gate,2,2,Medium,Medium,False,0.35,Medium,1,same_issue_diff_rooms,test,2026-11-20T16:51:00Z,True
+INC_004,Infrastructure,Exterior paving blocks settled into deep puddle,Hostel Block B,near corner,2,2,High,Low,False,0.25,Medium,1,missing_ambiguous_subunit,validation,2026-11-25T17:05:00Z,True
+INC_005,Infrastructure,Overhead walkway canopy sheet rattling in gusts,Academic Block,Stairwell B,3,3,High,High,False,0.65,Critical,3,same_vocab_diff_incident,validation,2026-11-21T10:38:00Z,True
+INC_006,Infrastructure,Handrail bracket sheared off stairwell wall,Main Block,Passage 3,4,4,Low,Medium,False,0.35,Low,0,same_facility_diff_objects,validation,2026-11-03T14:36:00Z,True
+INC_007,Infrastructure,Expansion joint seal split across foyer floor,Campus Grounds,Corridor East,4,4,Low,High,False,0.55,Medium,1,same_subunit_diff_issues,train,2026-11-03T20:24:00Z,True
+INC_008,Infrastructure,Roof parapet plaster spalling near entrance,Hostel Block A,Corridor East,4,4,Medium,Medium,False,0.25,Medium,1,unrelated_similar_timestamp,train,2026-11-11T10:11:00Z,True
+INC_009,Infrastructure,Steel storm drain grate bent below grade,Hostel Block B,Lobby Gate,5,5,Low,Medium,False,0.2,Low,0,negated_scope,train,2026-11-18T03:27:00Z,True
+INC_010,Infrastructure,Ramp anti-slip tread strips peeled completely,Academic Block,Ramp 2,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,train,2026-11-20T02:30:00Z,True
+INC_011,Infrastructure,Automatic sliding gate track jammed with grit,Main Block,Passage 3,5,5,Low,High,False,0.55,Medium,1,similar_hours_apart,train,2026-11-04T09:41:00Z,True
+INC_012,Infrastructure,Ceiling acoustic panel sagging after moisture,Campus Grounds,Stairwell B,6,6,Medium,High,False,0.25,Medium,1,diff_vocab_same_incident,train,2026-11-03T00:05:00Z,True
+INC_013,Infrastructure,Window louver blade bent out of aluminum frame,Hostel Block A,Terrace Deck,6,6,Medium,Medium,False,0.15,Medium,1,tanglish_english_paraphrase,train,2026-11-01T22:39:00Z,True
+INC_014,Infrastructure,Boundary wall mesh fencing torn open at back,Hostel Block B,Foyer North,6,1,Low,Medium,False,0.25,Low,0,repeated_same_reporter,train,2026-11-23T18:13:00Z,True
+INC_015,Infrastructure,External notice board acrylic cover shattered,Academic Block,Corridor East,7,7,Low,Low,False,0.15,Low,0,multi_report_low_severity,train,2026-11-22T11:22:00Z,True
+INC_016,Infrastructure,Speed breaker asphalt ridge eroded heavily,Main Block,Lobby Gate,7,7,High,Medium,False,0.35,High,2,same_vocab_diff_incident,train,2026-11-28T10:49:00Z,True
+INC_017,Infrastructure,Bench concrete leg cracked on lawn seating,Campus Grounds,Ramp 2,7,7,Medium,Low,False,0.65,Medium,1,diff_vocab_same_incident,train,2026-11-14T05:47:00Z,True
+INC_018,Infrastructure,Water fountain drainage spout rusted through,Hostel Block A,Passage 3,8,8,High,Low,False,0.25,Medium,1,standard_multi_independent,train,2026-11-05T08:02:00Z,True
+INC_019,Infrastructure,Fire hose cabinet glass pane cracked diagonally,Hostel Block B,Stairwell B,8,8,Medium,Medium,False,0.15,Medium,1,tanglish_english_paraphrase,train,2026-11-23T17:15:00Z,True
+INC_020,Infrastructure,Car park bollard knocked off anchor bolts,Academic Block,Terrace Deck,9,9,High,Medium,False,0.25,High,2,standard_multi_independent,train,2026-11-27T22:08:00Z,True
+INC_021,Electrical,Main distribution breaker keeps tripping repeatedly,Hostel Block C,Room 218,1,1,Critical,Critical,True,0.35,Critical,3,single_report_critical_safety,train,2026-11-18T04:21:00Z,True
+INC_022,Electrical,Ceiling tube ballast buzzing with heavy flicker,Lab Complex,Panel 2B,1,1,Critical,Medium,False,0.4,High,2,standard_singleton,train,2026-11-23T12:27:00Z,True
+INC_023,Electrical,Wall socket faceplate warm with acrid odor,Main Block,Panel 2B,2,2,Medium,Medium,False,0.4,Medium,1,same_issue_diff_rooms,train,2026-11-28T02:17:00Z,True
+INC_024,Electrical,Earthing terminal detached behind equipment rack,Academic Block,,2,2,High,Medium,False,0.4,High,2,missing_ambiguous_subunit,test,2026-11-28T18:11:00Z,True
+INC_025,Electrical,UPS backup bank emitting continuous fault beep,Hostel Block A,Bay 3,3,3,Medium,Low,False,0.25,Medium,1,same_vocab_diff_incident,test,2026-11-24T21:31:00Z,True
+INC_026,Electrical,Ceiling fan shaft wobbling violently at speed,Hostel Block A,Cabin 5,4,4,Medium,Medium,False,0.65,High,2,same_facility_diff_objects,test,2026-11-18T18:22:00Z,True
+INC_027,Electrical,Exhaust fan jammed producing humming current draw,Lab Complex,Room 104,4,4,Medium,Critical,False,0.55,High,2,same_subunit_diff_issues,validation,2026-11-11T06:08:00Z,True
+INC_028,Electrical,Wall regulator knob spinning without changing speed,Main Block,Room 218,4,4,Medium,High,False,0.25,Medium,1,unrelated_similar_timestamp,validation,2026-11-11T10:16:00Z,True
+INC_029,Electrical,Corridor emergency exit luminaire stays dark,Academic Block,Panel 2B,5,5,Medium,Medium,False,0.2,Medium,1,negated_scope,validation,2026-11-02T15:18:00Z,True
+INC_030,Electrical,Water seepage dripping directly onto switchboard,Hostel Block A,Suite 11,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,train,2026-11-24T18:38:00Z,True
+INC_031,Electrical,Sub-meter display blank with pulsing red LED,Hostel Block C,Room 104,5,5,Medium,High,False,0.35,Medium,1,similar_hours_apart,train,2026-11-22T20:52:00Z,True
+INC_032,Electrical,Overhead busbar trunking emitting buzzing hum,Lab Complex,Bay 3,6,6,Low,Critical,False,0.55,Medium,1,diff_vocab_same_incident,train,2026-11-26T15:45:00Z,True
+INC_033,Electrical,Outdoor floodlight photocell stuck on in daylight,Main Block,Corridor 2,6,6,Medium,Medium,False,0.55,Medium,1,tanglish_english_paraphrase,train,2026-11-17T12:55:00Z,True
+INC_034,Electrical,Extension junction box cover snapped off wall,Academic Block,Cabin 5,6,1,High,High,False,0.4,High,2,repeated_same_reporter,train,2026-11-23T04:09:00Z,True
+INC_035,Electrical,Air conditioner stabilizer cutting off erratically,Hostel Block A,Room 218,7,7,Low,Low,False,0.2,Low,0,multi_report_low_severity,train,2026-11-29T01:02:00Z,True
+INC_036,Electrical,Two-way stairwell light switch stuck mid-toggle,Hostel Block C,Panel 2B,7,7,Medium,Medium,False,0.65,High,2,same_vocab_diff_incident,train,2026-11-01T22:18:00Z,True
+INC_037,Electrical,Power factor capacitor bank showing fault code,Lab Complex,Suite 11,7,7,High,Medium,False,0.4,High,2,diff_vocab_same_incident,train,2026-11-03T02:23:00Z,True
+INC_038,Electrical,Projector ceiling socket lost voltage completely,Main Block,Room 104,8,8,High,High,False,0.4,High,2,standard_multi_independent,train,2026-11-29T01:23:00Z,True
+INC_039,Electrical,Battery charger station outlet pins bent inward,Academic Block,Bay 3,8,8,Medium,Critical,False,0.35,High,2,tanglish_english_paraphrase,train,2026-11-05T05:23:00Z,True
+INC_040,Electrical,Water heater isolator switch arcing faintly,Hostel Block A,Corridor 2,9,9,Medium,Medium,False,0.25,Medium,1,standard_multi_independent,train,2026-11-09T09:08:00Z,True
+INC_041,Network,Wi-Fi access point stuck in amber boot loop,Hostel Block B,Room 312,1,1,Critical,Critical,True,0.65,Critical,3,single_report_critical_safety,train,2026-11-25T21:55:00Z,True
+INC_042,Network,Ethernet wall jack dead with no link light,Hostel Block C,Bay 7,1,1,Medium,Low,False,0.65,Medium,1,standard_singleton,train,2026-11-16T15:54:00Z,True
+INC_043,Network,Packet loss spiking severely during evening peak,Academic Block,Bay 7,2,2,Medium,Low,False,0.4,Medium,1,same_issue_diff_rooms,train,2026-11-29T01:49:00Z,True
+INC_044,Network,Captive portal login page failing to redirect,Library,near corner,2,2,High,High,False,0.35,High,2,missing_ambiguous_subunit,train,2026-11-01T13:55:00Z,True
+INC_045,Network,Optical fiber patch cord bent inside IDF rack,Lab Complex,Zone C,3,3,Medium,Low,False,0.35,Medium,1,same_vocab_diff_incident,train,2026-11-24T18:49:00Z,True
+INC_046,Network,DNS resolver returning NXDOMAIN on portal hosts,Library,Wing 1,4,4,Medium,High,False,0.15,Medium,1,same_facility_diff_objects,train,2026-11-12T21:07:00Z,True
+INC_047,Network,Core switch uplink port flapping up and down,Hostel Block C,Floor 2,4,4,Medium,Medium,False,0.35,Medium,1,same_subunit_diff_issues,test,2026-11-03T20:55:00Z,True
+INC_048,Network,Dead Wi-Fi coverage pocket along corner desks,Academic Block,Room 312,4,4,Medium,Medium,False,0.35,Medium,1,unrelated_similar_timestamp,test,2026-11-11T10:10:00Z,True
+INC_049,Network,IPv4 DHCP pool exhausted refusing new devices,Library,Bay 7,5,5,Low,Medium,False,0.2,Low,0,negated_scope,test,2026-11-16T02:48:00Z,True
+INC_050,Network,Rogue broadcast storm slowing local switch,Lab Complex,Wing 1,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,validation,2026-11-21T14:20:00Z,True
+INC_051,Network,Proxy certificate expired throwing browser warning,Hostel Block B,Lab 204,5,5,Medium,High,False,0.55,High,2,similar_hours_apart,validation,2026-11-28T12:21:00Z,True
+INC_052,Network,Outdoor bridge dish misaligned after wind gust,Hostel Block C,Zone C,6,6,Low,Medium,False,0.15,Low,0,diff_vocab_same_incident,validation,2026-11-18T01:53:00Z,True
+INC_053,Network,Eduroam RADIUS authentication rejecting valid creds,Academic Block,Reading Table 4,6,6,Medium,Medium,False,0.35,Medium,1,tanglish_english_paraphrase,train,2026-11-26T23:53:00Z,True
+INC_054,Network,PoE injector dead leaving ceiling AP unpowered,Library,Floor 2,6,1,High,High,False,0.15,High,2,repeated_same_reporter,train,2026-11-14T09:25:00Z,True
+INC_055,Network,Floor patch panel port labels completely swapped,Lab Complex,Room 312,7,7,Low,Low,False,0.2,Low,0,multi_report_low_severity,train,2026-11-04T09:15:00Z,True
+INC_056,Network,Bandwidth throttling capping downloads at 100 kbps,Hostel Block B,Bay 7,7,7,Low,Low,False,0.65,Medium,1,same_vocab_diff_incident,train,2026-11-21T11:49:00Z,True
+INC_057,Network,Multicast traffic failing for lecture stream,Hostel Block C,Wing 1,7,7,Medium,Critical,False,0.35,High,2,diff_vocab_same_incident,train,2026-11-06T23:44:00Z,True
+INC_058,Network,Firewall rule blocking outbound SSH port 22,Academic Block,Lab 204,8,8,High,High,False,0.55,High,2,standard_multi_independent,train,2026-11-23T04:25:00Z,True
+INC_059,Network,Switch cooling fan screaming with thermal alert,Library,Zone C,8,8,High,Medium,False,0.15,Medium,1,tanglish_english_paraphrase,train,2026-11-27T05:54:00Z,True
+INC_060,Network,VoIP desk phone stuck displaying registering,Lab Complex,Reading Table 4,9,9,Medium,High,False,0.7,High,2,standard_multi_independent,train,2026-11-22T02:11:00Z,True
+INC_061,Sanitation,Washbasin P-trap leaking dirty water onto floor,Academic Block,Washroom 3B,1,1,Critical,High,True,0.65,Critical,3,single_report_critical_safety,train,2026-11-18T11:20:00Z,True
+INC_062,Sanitation,Blocked urinal overflowing onto tiled walkway,Campus Grounds,Bay 6,1,1,Low,Low,False,0.4,Low,0,standard_singleton,train,2026-11-29T03:26:00Z,True
+INC_063,Sanitation,Overflowing waste bin attracting flies near entry,Hostel Block A,Bay 6,2,2,Critical,High,False,0.25,High,2,same_issue_diff_rooms,train,2026-11-25T13:31:00Z,True
+INC_064,Sanitation,Open sewer manhole emitting severe foul stench,Hostel Block B,,2,2,Critical,Low,False,0.35,High,2,missing_ambiguous_subunit,train,2026-11-02T09:18:00Z,True
+INC_065,Sanitation,Flush cistern valve running water continuously,Mess Hall,Drain Gate 4,3,3,High,High,False,0.4,High,2,same_vocab_diff_incident,train,2026-11-12T09:25:00Z,True
+INC_066,Sanitation,Stagnant puddle breeding mosquitoes behind block,Hostel Block A,Restroom East,4,4,Low,Medium,False,0.35,Low,0,same_facility_diff_objects,train,2026-11-18T19:48:00Z,True
+INC_067,Sanitation,Grease trap overflowing beside dishwash zone,Campus Grounds,Sink 1,4,4,Medium,Medium,False,0.55,Medium,1,same_subunit_diff_issues,train,2026-11-10T23:52:00Z,True
+INC_068,Sanitation,Broken floor drain grating letting debris enter,Hostel Block A,Washroom 3B,4,4,Low,Critical,False,0.15,Medium,1,unrelated_similar_timestamp,train,2026-11-11T10:06:00Z,True
+INC_069,Sanitation,Soap dispenser cracked dripping gel on counter,Hostel Block B,Bay 6,5,5,Medium,Medium,False,0.2,Medium,1,negated_scope,train,2026-11-07T15:17:00Z,True
+INC_070,Sanitation,Sludge buildup coating drinking water tank lip,Mess Hall,Sink 1,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,test,2026-11-07T14:52:00Z,True
+INC_071,Sanitation,Blocked balcony pipe flooding corridor sill,Academic Block,Washroom 2A,5,5,Medium,Medium,False,0.15,Medium,1,similar_hours_apart,test,2026-11-25T10:41:00Z,True
+INC_072,Sanitation,Mold patches spreading rapidly across damp ceiling,Campus Grounds,Drain Gate 4,6,6,Medium,Medium,False,0.15,Medium,1,diff_vocab_same_incident,test,2026-11-11T13:46:00Z,True
+INC_073,Sanitation,Broken toilet seat hinge pinching and shifting,Hostel Block A,Restroom East,6,6,Medium,High,False,0.35,Medium,1,tanglish_english_paraphrase,validation,2026-11-11T02:46:00Z,True
+INC_074,Sanitation,Foul sewer gas backflow rising from dry trap,Hostel Block B,Sink 5,6,1,High,High,False,0.65,Critical,3,repeated_same_reporter,validation,2026-11-26T03:55:00Z,True
+INC_075,Sanitation,Stray dog overturned unsecured garbage skip,Mess Hall,Washroom 3B,7,7,Low,Low,False,0.15,Low,0,multi_report_low_severity,validation,2026-11-13T16:52:00Z,True
+INC_076,Sanitation,Bio-waste bin missing lid near sickbay corner,Academic Block,Bay 6,7,7,Medium,Low,False,0.55,Medium,1,same_vocab_diff_incident,train,2026-11-14T00:08:00Z,True
+INC_077,Sanitation,Dirty mop bucket water left stagnant in alcove,Campus Grounds,Sink 1,7,7,Critical,Medium,False,0.4,High,2,diff_vocab_same_incident,train,2026-11-10T16:03:00Z,True
+INC_078,Sanitation,Hand dryer unit blowing cold air with grit,Hostel Block A,Washroom 2A,8,8,Medium,Critical,False,0.55,High,2,standard_multi_independent,train,2026-11-17T12:24:00Z,True
+INC_079,Sanitation,Clogged kitchen floor trench backing vegetable waste,Hostel Block B,Drain Gate 4,8,8,Medium,High,False,0.25,Medium,1,tanglish_english_paraphrase,train,2026-11-12T18:26:00Z,True
+INC_080,Sanitation,Broken cistern supply braided hose spraying mist,Mess Hall,Restroom East,9,9,High,Medium,False,0.65,High,2,standard_multi_independent,train,2026-11-08T10:45:00Z,True
+INC_081,Transport,Morning shuttle tire burst on perimeter lane,East Shuttle Bay,Bus 22,1,1,Critical,Critical,True,0.35,Critical,3,single_report_critical_safety,train,2026-11-19T12:48:00Z,True
+INC_082,Transport,Route bus arrived twenty-five minutes overdue,Transport,Van 2,1,1,Medium,High,False,0.4,High,2,standard_singleton,train,2026-11-23T01:21:00Z,True
+INC_083,Transport,Driver bypassed pickup stop without slowing,Main Gate,Van 2,2,2,High,Medium,False,0.35,High,2,same_issue_diff_rooms,train,2026-11-02T11:27:00Z,True
+INC_084,Transport,Severe brake squeal noticed on downhill curve,Ring Road Stop,near corner,2,2,Medium,Low,False,0.55,Medium,1,missing_ambiguous_subunit,train,2026-11-13T21:11:00Z,True
+INC_085,Transport,Air-conditioning vents blowing warm humid air,South Gate Depot,Shuttle 4,3,3,High,Medium,False,0.65,High,2,same_vocab_diff_incident,train,2026-11-13T18:23:00Z,True
+INC_086,Transport,Severe overcrowding leaving doorway blocked,Transport,Van 2,4,4,Low,Medium,False,0.55,Medium,1,same_facility_diff_objects,train,2026-11-20T18:55:00Z,True
+INC_087,Transport,Rear emergency exit door latch rattling loose,Transport,Route 3,4,4,Medium,Low,False,0.35,Medium,1,same_subunit_diff_issues,train,2026-11-09T04:31:00Z,True
+INC_088,Transport,Front wiper blades tearing streaking windshield,Main Gate,Bus 22,4,4,Medium,High,False,0.4,High,2,unrelated_similar_timestamp,train,2026-11-11T10:18:00Z,True
+INC_089,Transport,Headlight low beam dead on evening return run,Ring Road Stop,Van 2,5,5,Medium,Medium,False,0.2,Medium,1,negated_scope,train,2026-11-06T04:19:00Z,True
+INC_090,Transport,Loose passenger seat backrest wobbling backward,South Gate Depot,Route 7,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,train,2026-11-14T11:00:00Z,True
+INC_091,Transport,GPS tracker offline on student live-map app,East Shuttle Bay,Bus 14,5,5,High,Medium,False,0.35,High,2,similar_hours_apart,train,2026-11-03T06:07:00Z,True
+INC_092,Transport,Diesel exhaust billowing dark smoke on climb,Transport,Shuttle 4,6,6,Medium,Medium,False,0.35,Medium,1,diff_vocab_same_incident,train,2026-11-22T23:33:00Z,True
+INC_093,Transport,Handrail grab straps torn off ceiling bar,Main Gate,Route 3,6,6,Low,Medium,False,0.55,Medium,1,tanglish_english_paraphrase,test,2026-11-06T02:24:00Z,True
+INC_094,Transport,Hydraulic step ramp jammed halfway down,Ring Road Stop,Route 11,6,1,Medium,Low,False,0.4,Medium,1,repeated_same_reporter,test,2026-11-19T23:35:00Z,True
+INC_095,Transport,Shuttle fuel gauge stuck reading half tank,South Gate Depot,Bus 22,7,7,Low,Low,False,0.25,Low,0,multi_report_low_severity,test,2026-11-13T06:39:00Z,True
+INC_096,Transport,Side mirror bracket knocked loose by branch,East Shuttle Bay,Van 2,7,7,Medium,Medium,False,0.4,Medium,1,same_vocab_diff_incident,validation,2026-11-13T22:04:00Z,True
+INC_097,Transport,Horn switch stuck silent at blind exit curve,Transport,Route 7,7,7,Medium,Low,False,0.4,Medium,1,diff_vocab_same_incident,validation,2026-11-08T06:08:00Z,True
+INC_098,Transport,Speed governor alert chiming falsely at 30 kmph,Main Gate,Bus 14,8,8,High,Medium,False,0.55,High,2,standard_multi_independent,validation,2026-11-28T21:44:00Z,True
+INC_099,Transport,Ticket QR scanner unresponsive during rush,Ring Road Stop,Shuttle 4,8,8,Medium,Medium,False,0.55,Medium,1,tanglish_english_paraphrase,train,2026-11-07T20:18:00Z,True
+INC_100,Transport,Roof luggage hatch leaking rain onto rear seats,South Gate Depot,Route 3,9,9,High,High,False,0.55,High,2,standard_multi_independent,train,2026-11-18T18:25:00Z,True
+INC_101,Mess,Foreign plastic shard found inside lunch curry,Mess Hall,Salad Bar,1,1,Critical,Critical,True,0.65,Critical,3,single_report_critical_safety,validation,2026-11-02T13:14:00Z,True
+INC_102,Mess,Drinking water cooler dispensing warm flat water,South Canteen,Counter 1,1,1,Medium,Medium,False,0.35,Medium,1,standard_singleton,train,2026-11-11T10:35:00Z,True
+INC_103,Mess,Undercooked rice batch served at dinner line,North Dining Annex,Counter 1,2,2,High,High,False,0.25,High,2,same_issue_diff_rooms,train,2026-11-15T19:37:00Z,True
+INC_104,Mess,Insect spotted floating in breakfast sambar,Mess Hall,,2,2,High,Low,False,0.35,Medium,1,missing_ambiguous_subunit,train,2026-11-02T05:24:00Z,True
+INC_105,Mess,Steel plates returning greasy with food film,Hostel Block C,Serving Line 2,3,3,Low,High,False,0.55,Medium,1,same_vocab_diff_incident,train,2026-11-15T06:23:00Z,True
+INC_106,Mess,Milk curdled inside tea dispenser before nine,Mess Hall,Serving Line 2,4,4,High,High,False,0.4,High,2,same_facility_diff_objects,train,2026-11-23T18:20:00Z,True
+INC_107,Mess,Exhaust hood dripping condensation into fry pan,South Canteen,Counter 1,4,4,High,High,False,0.15,High,2,same_subunit_diff_issues,train,2026-11-07T18:09:00Z,True
+INC_108,Mess,Wet slippery rice spill beside exit tray rack,North Dining Annex,Salad Bar,4,4,Medium,Low,False,0.4,Medium,1,unrelated_similar_timestamp,train,2026-11-11T10:11:00Z,True
+INC_109,Mess,Breakfast stock ran out forty minutes early,Mess Hall,Counter 1,5,5,Medium,Low,False,0.2,Low,0,negated_scope,train,2026-11-12T14:11:00Z,True
+INC_110,Mess,Refrigerator seal torn warming dairy shelves,Hostel Block C,Kitchen Bay,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,train,2026-11-11T20:17:00Z,True
+INC_111,Mess,Chapati dough overly salty across whole line,Mess Hall,Dining Row 4,5,5,High,Medium,False,0.55,High,2,similar_hours_apart,train,2026-11-02T06:44:00Z,True
+INC_112,Mess,Handwash tap lever snapped off dining entrance,South Canteen,Serving Line 2,6,6,High,Low,False,0.15,Medium,1,diff_vocab_same_incident,train,2026-11-29T00:55:00Z,True
+INC_113,Mess,Chipping enamel edge on large steel cooking vat,North Dining Annex,Counter 3,6,6,High,High,False,0.4,High,2,tanglish_english_paraphrase,train,2026-11-11T06:18:00Z,True
+INC_114,Mess,Severe kitchen smoke billowing into dining hall,Mess Hall,Wash Station,6,1,High,High,False,0.15,High,2,repeated_same_reporter,train,2026-11-13T22:46:00Z,True
+INC_115,Mess,Canteen POS billing machine double-charged card,Hostel Block C,Salad Bar,7,7,Low,Low,False,0.25,Low,0,multi_report_low_severity,train,2026-11-07T03:27:00Z,True
+INC_116,Mess,Insect screen mesh torn on rear kitchen window,Mess Hall,Counter 1,7,7,Medium,Medium,False,0.65,High,2,same_vocab_diff_incident,test,2026-11-09T10:41:00Z,True
+INC_117,Mess,Water purifier filter overdue indicator blinking red,South Canteen,Kitchen Bay,7,7,Low,Critical,False,0.25,Medium,1,diff_vocab_same_incident,test,2026-11-26T14:08:00Z,True
+INC_118,Mess,Dining bench weld cracked tilting seated students,North Dining Annex,Dining Row 4,8,8,High,High,False,0.55,High,2,standard_multi_independent,test,2026-11-19T11:50:00Z,True
+INC_119,Mess,Food waste compost bin leaking sour leachate,Mess Hall,Serving Line 2,8,8,High,High,False,0.55,High,2,tanglish_english_paraphrase,validation,2026-11-26T13:04:00Z,True
+INC_120,Mess,Broken electric insect zapper humming intermittently,Hostel Block C,Counter 3,9,9,Medium,High,False,0.65,High,2,standard_multi_independent,validation,2026-11-02T13:54:00Z,True
+INC_121,Safety,Exposed live cable hanging at shoulder height,Hostel Block B,Corridor 4,1,1,Critical,Critical,True,0.65,Critical,3,single_report_critical_safety,test,2026-11-26T23:42:00Z,True
+INC_122,Safety,Smoke scent and sparking observed near lab bench,Campus Grounds,Lab 108,1,1,Critical,High,True,0.35,Critical,3,standard_singleton,validation,2026-11-10T11:30:00Z,True
+INC_123,Safety,LPG cylinder regulator hissing gas leak odor,Main Block,Lab 108,2,2,Critical,Critical,True,0.5,Critical,3,same_issue_diff_rooms,validation,2026-11-08T17:26:00Z,True
+INC_124,Safety,Chemical reagent bottle cracked spilling fumes,Parking Yard,near corner,2,2,Critical,Critical,True,0.65,Critical,3,missing_ambiguous_subunit,validation,2026-11-03T23:12:00Z,True
+INC_125,Safety,Broken stairwell glass pane overhanging exit,Lab Complex,Gate 1,3,3,Low,Medium,False,0.55,Medium,1,same_vocab_diff_incident,train,2026-11-15T12:20:00Z,True
+INC_126,Safety,Dark unlit alley stretch raising harassment risk,Lab Complex,Corridor 4,4,4,Low,High,False,0.15,Low,0,same_facility_diff_objects,train,2026-11-06T03:27:00Z,True
+INC_127,Safety,Slippery oil slick spilled across entry ramp,Campus Grounds,Gate 1,4,4,High,Medium,False,0.35,High,2,same_subunit_diff_issues,train,2026-11-15T05:08:00Z,True
+INC_128,Safety,Fire extinguisher gauge reading zero empty red,Main Block,Corridor 4,4,4,Medium,Low,False,0.15,Low,0,unrelated_similar_timestamp,train,2026-11-11T10:20:00Z,True
+INC_129,Safety,Aggressive stray dog pack chasing cyclists,Parking Yard,Lab 108,5,5,Medium,Low,False,0.2,Low,0,negated_scope,train,2026-11-20T14:49:00Z,True
+INC_130,Safety,Blocked fire exit door chained shut inside,Lab Complex,Walkway West,5,5,Critical,High,True,0.5,Critical,3,unsupported_population_claim,train,2026-11-13T05:20:00Z,True
+INC_131,Safety,Deep uncovered excavation pit lacking barricades,Hostel Block B,Parking Slot 9,5,5,Critical,High,True,0.35,Critical,3,similar_hours_apart,train,2026-11-04T21:37:00Z,True
+INC_132,Safety,Loose heavy ceiling projector bracket tilting,Campus Grounds,Gate 1,6,6,Medium,Medium,False,0.65,High,2,diff_vocab_same_incident,train,2026-11-13T12:53:00Z,True
+INC_133,Safety,Eye-wash safety shower valve seized shut,Main Block,Staircase C,6,6,Medium,Low,False,0.4,Medium,1,tanglish_english_paraphrase,train,2026-11-15T18:07:00Z,True
+INC_134,Safety,First-aid wall kit completely empty of bandages,Parking Yard,Generator Yard,6,1,Medium,Medium,False,0.65,High,2,repeated_same_reporter,train,2026-11-26T17:35:00Z,True
+INC_135,Safety,Broken security CCTV dome pointed at ceiling,Lab Complex,Corridor 4,7,7,Low,Low,False,0.2,Low,0,multi_report_low_severity,train,2026-11-28T02:30:00Z,True
+INC_136,Safety,Sharp rusted rebar protruding beside lawn path,Hostel Block B,Lab 108,7,7,Medium,Medium,False,0.35,Medium,1,same_vocab_diff_incident,train,2026-11-22T12:45:00Z,True
+INC_137,Safety,Unauthorized intruder tailgated past hostel gate,Campus Grounds,Walkway West,7,7,Medium,Critical,False,0.65,High,2,diff_vocab_same_incident,train,2026-11-12T01:03:00Z,True
+INC_138,Safety,Fume hood sash alarm sounding airflow failure,Main Block,Parking Slot 9,8,8,Medium,Medium,False,0.35,Medium,1,standard_multi_independent,train,2026-11-16T06:09:00Z,True
+INC_139,Safety,Loose stone cornice hovering above walkway,Parking Yard,Gate 1,8,8,Medium,High,False,0.35,Medium,1,tanglish_english_paraphrase,test,2026-11-18T00:28:00Z,True
+INC_140,Safety,Bio-safety cabinet UV lamp stuck ON with door open,Lab Complex,Staircase C,9,9,Medium,Medium,False,0.4,Medium,1,standard_multi_independent,test,2026-11-22T11:34:00Z,True
+INC_141,Classroom,Projector lamp dimmed to unreadable yellow haze,Seminar Wing,Room 101,1,1,Critical,High,True,0.5,Critical,3,single_report_critical_safety,train,2026-11-06T05:41:00Z,True
+INC_142,Classroom,Smartboard touch calibration drifted ten inches,Lab Complex,Room 308,1,1,Medium,Medium,False,0.55,Medium,1,standard_singleton,test,2026-11-22T17:44:00Z,True
+INC_143,Classroom,Podium microphone emitting loud feedback whine,Academic Block,Room 308,2,2,Critical,Low,False,0.35,High,2,same_issue_diff_rooms,test,2026-11-08T15:45:00Z,True
+INC_144,Classroom,Broken desk hinge dumping notebook shelf flat,Academic Block,,2,2,Medium,Medium,False,0.55,Medium,1,missing_ambiguous_subunit,test,2026-11-04T13:41:00Z,True
+INC_145,Classroom,Window blackout curtain jammed halfway open,Main Block,Room 204,3,3,High,High,False,0.65,Critical,3,same_vocab_diff_incident,validation,2026-11-02T02:37:00Z,True
+INC_146,Classroom,Whiteboard surface stained permanently grey,Academic Block,Bench 6,4,4,High,High,False,0.35,High,2,same_facility_diff_objects,validation,2026-11-05T22:32:00Z,True
+INC_147,Classroom,Wall air conditioner rattling plastic louver loudly,Lab Complex,Room 101,4,4,Medium,Low,False,0.65,Medium,1,same_subunit_diff_issues,validation,2026-11-08T00:50:00Z,True
+INC_148,Classroom,Ceiling projector remote control missing batteries,Academic Block,Room 101,4,4,Medium,Medium,False,0.35,Medium,1,unrelated_similar_timestamp,train,2026-11-11T10:15:00Z,True
+INC_149,Classroom,HDMI wall faceplate socket pins bent inside,Academic Block,Room 308,5,5,Medium,Low,False,0.2,Low,0,negated_scope,train,2026-11-08T09:08:00Z,True
+INC_150,Classroom,Classroom wall clock stopped two hours behind,Main Block,Hall Beta,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,train,2026-11-07T03:42:00Z,True
+INC_151,Classroom,Loose floor electrical hatch flapping underfoot,Seminar Wing,Bench 6,5,5,High,Medium,False,0.35,High,2,similar_hours_apart,train,2026-11-28T09:44:00Z,True
+INC_152,Classroom,Acoustic echo panel unglued and tilted forward,Lab Complex,Room 204,6,6,High,Medium,False,0.55,High,2,diff_vocab_same_incident,train,2026-11-15T02:23:00Z,True
+INC_153,Classroom,Podium cabinet door stuck locked with key bent,Academic Block,Hall Alpha,6,6,Low,Low,False,0.4,Low,0,tanglish_english_paraphrase,train,2026-11-26T18:51:00Z,True
+INC_154,Classroom,Chalk dust tray choked with wet soggy paste,Academic Block,Desk 12,6,1,High,High,False,0.35,High,2,repeated_same_reporter,train,2026-11-07T09:50:00Z,True
+INC_155,Classroom,Swivel seminar chair pneumatic cylinder sinking,Main Block,Room 101,7,7,Low,Low,False,0.15,Low,0,multi_report_low_severity,train,2026-11-09T13:26:00Z,True
+INC_156,Classroom,Lecture recording camera frozen mid-capture,Seminar Wing,Room 308,7,7,Medium,Medium,False,0.65,High,2,same_vocab_diff_incident,train,2026-11-27T16:15:00Z,True
+INC_157,Classroom,Corridor door transom glass rattling loudly,Lab Complex,Hall Beta,7,7,High,Medium,False,0.25,High,2,diff_vocab_same_incident,train,2026-11-26T02:08:00Z,True
+INC_158,Classroom,Front ceiling fan blade visibly bent downward,Academic Block,Bench 6,8,8,Medium,Medium,False,0.35,Medium,1,standard_multi_independent,train,2026-11-06T23:27:00Z,True
+INC_159,Classroom,Markerboard lighting spotlight burnt out dark,Academic Block,Room 204,8,8,Medium,High,False,0.55,High,2,tanglish_english_paraphrase,train,2026-11-08T02:36:00Z,True
+INC_160,Classroom,Tiered gallery step strip missing fluorescent tape,Main Block,Hall Alpha,9,9,Medium,High,False,0.65,High,2,standard_multi_independent,train,2026-11-03T14:10:00Z,True
+INC_161,Hostel,Overhead water tank empty since early morning,Hostel Block A,Room 215,1,1,Critical,Critical,True,0.35,Critical,3,single_report_critical_safety,train,2026-11-24T04:24:00Z,True
+INC_162,Hostel,Bedroom wardrobe steel latch snapped clean off,Hostel Block B,Suite 22,1,1,Medium,High,False,0.55,High,2,standard_singleton,train,2026-11-27T06:43:00Z,True
+INC_163,Hostel,Window mosquito mesh torn leaving wide opening,Hostel Block A,Suite 22,2,2,High,Low,False,0.35,Medium,1,same_issue_diff_rooms,train,2026-11-05T04:29:00Z,True
+INC_164,Hostel,Hot water geyser tripping power after two minutes,Hostel Block B,near corner,2,2,Low,Critical,False,0.35,Medium,1,missing_ambiguous_subunit,train,2026-11-09T12:45:00Z,True
+INC_165,Hostel,Washing machine stuck in endless spin cycle,Hostel Block C,Room 304,3,3,High,Critical,False,0.4,Critical,3,same_vocab_diff_incident,test,2026-11-23T09:21:00Z,True
+INC_166,Hostel,Ceiling paint flaking directly onto study beds,Hostel Block A,Floor 3,4,4,Low,High,False,0.25,Medium,1,same_facility_diff_objects,test,2026-11-13T22:15:00Z,True
+INC_167,Hostel,Corridor drinking water purifier tank leaking,Hostel Block B,Room 112,4,4,Medium,Low,False,0.35,Medium,1,same_subunit_diff_issues,test,2026-11-19T11:25:00Z,True
+INC_168,Hostel,Bathroom door bolt misaligned failing to slide,Hostel Block A,Room 215,4,4,Medium,Medium,False,0.35,Medium,1,unrelated_similar_timestamp,validation,2026-11-11T10:14:00Z,True
+INC_169,Hostel,Metal bunk bed ladder rung weld fractured,Hostel Block B,Suite 22,5,5,Medium,Medium,False,0.2,Medium,1,negated_scope,validation,2026-11-18T19:29:00Z,True
+INC_170,Hostel,Balcony drain clogged flooding bedroom threshold,Hostel Block C,Dorm Wing B,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,validation,2026-11-04T09:36:00Z,True
+INC_171,Hostel,Curtain rod bracket ripped out of brick wall,Hostel Block A,Room 112,5,5,Critical,Low,False,0.65,High,2,similar_hours_apart,train,2026-11-09T01:24:00Z,True
+INC_172,Hostel,Study table drawer runner jammed shut solidly,Hostel Block B,Room 304,6,6,High,Medium,False,0.25,High,2,diff_vocab_same_incident,train,2026-11-20T01:13:00Z,True
+INC_173,Hostel,Common room television remote and HDMI dead,Hostel Block A,Suite 41,6,6,High,Medium,False,0.55,High,2,tanglish_english_paraphrase,train,2026-11-19T12:06:00Z,True
+INC_174,Hostel,Corridor night lamp burning out leaving hall dim,Hostel Block B,Floor 3,6,1,Medium,High,False,0.4,High,2,repeated_same_reporter,train,2026-11-28T11:55:00Z,True
+INC_175,Hostel,Mattress springs poking through torn fabric cover,Hostel Block C,Room 215,7,7,Low,Low,False,0.25,Low,0,multi_report_low_severity,train,2026-11-05T12:30:00Z,True
+INC_176,Hostel,Towel rail anchor pulled loose from shower tile,Hostel Block A,Suite 22,7,7,Medium,High,False,0.25,Medium,1,same_vocab_diff_incident,train,2026-11-08T05:23:00Z,True
+INC_177,Hostel,Roof exhaust turbine squeaking nonstop at night,Hostel Block B,Dorm Wing B,7,7,High,Medium,False,0.15,Medium,1,diff_vocab_same_incident,train,2026-11-01T17:55:00Z,True
+INC_178,Hostel,Intercom handset receiver silent on floor desk,Hostel Block A,Room 112,8,8,Critical,Critical,False,0.35,Critical,3,standard_multi_independent,train,2026-11-26T09:40:00Z,True
+INC_179,Hostel,Bicycle parking rack weld snapped leaning bikes,Hostel Block B,Room 304,8,8,Low,Low,False,0.35,Low,0,tanglish_english_paraphrase,train,2026-11-14T21:19:00Z,True
+INC_180,Hostel,Room keycard RFID lock beeping low battery,Hostel Block C,Suite 41,9,9,High,Medium,False,0.35,High,2,standard_multi_independent,train,2026-11-28T22:15:00Z,True
+INC_181,Library,Study carrel power socket dead on reading desk,Library,Cabin 2,1,1,Critical,Critical,True,0.5,Critical,3,single_report_critical_safety,train,2026-11-02T13:21:00Z,True
+INC_182,Library,HVAC chill wind blasting cold air on quiet bay,Library,Rack Row 5,1,1,Low,High,False,0.15,Low,0,standard_singleton,train,2026-11-14T17:19:00Z,True
+INC_183,Library,RFID self-checkout kiosk rejecting barcode scans,Library Annex,Rack Row 5,2,2,Low,Low,False,0.55,Low,0,same_issue_diff_rooms,train,2026-11-25T16:00:00Z,True
+INC_184,Library,Overhead desk task lamp flickering steadily,Digital Reading Wing,,2,2,Medium,Medium,False,0.15,Medium,1,missing_ambiguous_subunit,train,2026-11-21T03:00:00Z,True
+INC_185,Library,Book rolling trolley wheel seized and screeching,Library,Cabin 8,3,3,High,Medium,False,0.55,High,2,same_vocab_diff_incident,train,2026-11-10T18:05:00Z,True
+INC_186,Library,Quiet zone glass partition door slamming hard,Library,Stack 7,4,4,Medium,Medium,False,0.4,Medium,1,same_facility_diff_objects,train,2026-11-27T10:48:00Z,True
+INC_187,Library,Digital archive terminal PC frozen at login,Library,Desk 3,4,4,Medium,Medium,False,0.55,Medium,1,same_subunit_diff_issues,train,2026-11-12T12:39:00Z,True
+INC_188,Library,Metal bookshelf row brace leaning slightly off,Library Annex,Cabin 2,4,4,Medium,High,False,0.35,Medium,1,unrelated_similar_timestamp,test,2026-11-11T10:09:00Z,True
+INC_189,Library,Water seepage staining ceiling near rare stacks,Digital Reading Wing,Rack Row 5,5,5,Medium,Medium,False,0.2,Medium,1,negated_scope,test,2026-11-26T21:47:00Z,True
+INC_190,Library,Network printer jammed shredding paper edges,Library,Stack 7,5,5,Medium,Low,False,0.15,Low,0,unsupported_population_claim,test,2026-11-16T15:23:00Z,True
+INC_191,Library,Ergonomic reading chair armrest cracked open,Library,Desk 14,5,5,High,Medium,False,0.15,Medium,1,similar_hours_apart,validation,2026-11-10T09:43:00Z,True
+INC_192,Library,Periodicals display rack hinge broke off slat,Library,Cabin 8,6,6,Critical,High,False,0.55,Critical,3,diff_vocab_same_incident,validation,2026-11-08T13:04:00Z,True
+INC_193,Library,Drinking water corner tap splashing floor mat,Library Annex,Study Bay A,6,6,High,High,False,0.55,High,2,tanglish_english_paraphrase,validation,2026-11-03T22:36:00Z,True
+INC_194,Library,Study cabin soundproof foam peeling off seam,Digital Reading Wing,Desk 3,6,1,Medium,Medium,False,0.55,Medium,1,repeated_same_reporter,train,2026-11-06T00:06:00Z,True
+INC_195,Library,OPAC touchscreen unresponsive along bottom edge,Library,Cabin 2,7,7,Low,Low,False,0.15,Low,0,multi_report_low_severity,train,2026-11-27T22:11:00Z,True
+INC_196,Library,Emergency exit corridor obstructed by packed boxes,Library,Rack Row 5,7,7,Medium,Medium,False,0.25,Medium,1,same_vocab_diff_incident,train,2026-11-28T17:03:00Z,True
+INC_197,Library,Reading desk drawer divider snapped inside cabinet,Library,Stack 7,7,7,Low,High,False,0.4,Medium,1,diff_vocab_same_incident,train,2026-11-27T06:38:00Z,True
+INC_198,Library,Blinds chain snapped exposing desks to glare,Library Annex,Desk 14,8,8,High,Low,False,0.65,High,2,standard_multi_independent,train,2026-11-17T16:29:00Z,True
+INC_199,Library,Charging locker compartment door failed to open,Digital Reading Wing,Cabin 8,8,8,Low,Medium,False,0.35,Low,0,tanglish_english_paraphrase,train,2026-11-01T11:38:00Z,True
+INC_200,Library,Microfilm reader lens blurred with dust speck,Library,Study Bay A,9,9,Medium,Low,False,0.4,Medium,1,standard_multi_independent,train,2026-11-01T17:51:00Z,True
