@@ -1,0 +1,201 @@
+incident_id,horizon_h,priority,safety,n_raw,n_eff,relevance,elapsed_h,category,text
+SLA_24H_001,24,Critical,True,1,1.0,3,1.135,Hostel,urgent safety hazard electrical spark shock danger
+SLA_24H_002,24,Critical,True,1,1.0,3,9.539,Mess,urgent safety hazard electrical spark shock danger
+SLA_24H_003,24,Critical,True,1,1.0,3,11.79,Lab,urgent safety hazard electrical spark shock danger
+SLA_24H_004,24,Critical,True,1,1.0,3,16.712,Transport,urgent safety hazard electrical spark shock danger
+SLA_24H_005,24,Critical,True,3,1.7647,3,17.788,Academic,urgent safety hazard electrical spark shock danger
+SLA_24H_006,24,Critical,True,3,1.7647,3,4.53,Infrastructure,urgent safety hazard electrical spark shock danger
+SLA_24H_007,24,Critical,True,3,1.7647,3,5.263,Other,urgent safety hazard electrical spark shock danger
+SLA_24H_008,24,Critical,False,4,1.9512,3,13.608,Hostel,campus wide outage affecting entire wing
+SLA_24H_009,24,Critical,False,4,1.9512,3,23.297,Mess,campus wide outage affecting entire wing
+SLA_24H_010,24,Critical,False,4,1.9512,3,13.096,Lab,campus wide outage affecting entire wing
+SLA_24H_011,24,High,False,2,1.4815,2,11.021,Transport,campus wide outage affecting entire wing
+SLA_24H_012,24,High,False,2,1.4815,2,12.153,Academic,campus wide outage affecting entire wing
+SLA_24H_013,24,High,False,2,1.4815,2,2.49,Infrastructure,campus wide outage affecting entire wing
+SLA_24H_014,24,High,False,2,1.4815,2,1.484,Other,campus wide outage affecting entire wing
+SLA_24H_015,24,High,False,2,1.4815,2,8.222,Hostel,campus wide outage affecting entire wing
+SLA_24H_016,24,High,False,5,2.0833,2,2.765,Mess,campus wide outage affecting entire wing
+SLA_24H_017,24,High,False,5,2.0833,2,12.003,Lab,campus wide outage affecting entire wing
+SLA_24H_018,24,High,False,5,2.0833,2,18.066,Transport,campus wide outage affecting entire wing
+SLA_24H_019,24,High,False,5,2.0833,2,10.881,Academic,campus wide outage affecting entire wing
+SLA_24H_020,24,High,False,5,2.0833,2,7.121,Infrastructure,campus wide outage affecting entire wing
+SLA_24H_021,24,Medium,False,2,1.4815,1,16.082,Other,minor defect awaiting inspection
+SLA_24H_022,24,Medium,False,2,1.4815,1,19.146,Hostel,minor defect awaiting inspection
+SLA_24H_023,24,Medium,False,2,1.4815,1,3.152,Mess,minor defect awaiting inspection
+SLA_24H_024,24,Medium,False,2,1.4815,1,4.08,Lab,minor defect awaiting inspection
+SLA_24H_025,24,Medium,False,2,1.4815,1,0.47,Transport,minor defect awaiting inspection
+SLA_24H_026,24,Medium,False,5,2.0833,1,12.735,Academic,minor defect awaiting inspection
+SLA_24H_027,24,Medium,False,5,2.0833,1,2.632,Infrastructure,minor defect awaiting inspection
+SLA_24H_028,24,Medium,False,5,2.0833,1,11.26,Other,minor defect awaiting inspection
+SLA_24H_029,24,Medium,False,5,2.0833,1,3.417,Hostel,minor defect awaiting inspection
+SLA_24H_030,24,Medium,False,5,2.0833,1,2.184,Mess,minor defect awaiting inspection
+SLA_24H_031,24,Low,False,1,1.0,0,21.297,Lab,minor defect awaiting inspection
+SLA_24H_032,24,Low,False,1,1.0,0,10.284,Transport,minor defect awaiting inspection
+SLA_24H_033,24,Low,False,1,1.0,0,9.416,Academic,minor defect awaiting inspection
+SLA_24H_034,24,Low,False,1,1.0,0,1.278,Infrastructure,minor defect awaiting inspection
+SLA_24H_035,24,Low,False,1,1.0,0,7.339,Other,minor defect awaiting inspection
+SLA_24H_036,24,Low,False,7,2.2581,0,6.485,Hostel,minor defect awaiting inspection
+SLA_24H_037,24,Low,False,7,2.2581,0,11.256,Mess,minor defect awaiting inspection
+SLA_24H_038,24,Low,False,7,2.2581,0,5.113,Lab,minor defect awaiting inspection
+SLA_24H_039,24,Low,False,7,2.2581,0,18.271,Transport,minor defect awaiting inspection
+SLA_24H_040,24,Low,False,7,2.2581,0,6.542,Academic,minor defect awaiting inspection
+SLA_72H_041,72,Critical,True,1,1.0,3,1.056,Hostel,urgent safety hazard electrical spark shock danger
+SLA_72H_042,72,Critical,True,1,1.0,3,0.16,Mess,urgent safety hazard electrical spark shock danger
+SLA_72H_043,72,Critical,True,1,1.0,3,60.868,Lab,urgent safety hazard electrical spark shock danger
+SLA_72H_044,72,Critical,True,1,1.0,3,25.237,Transport,urgent safety hazard electrical spark shock danger
+SLA_72H_045,72,Critical,True,3,1.7647,3,20.529,Academic,urgent safety hazard electrical spark shock danger
+SLA_72H_046,72,Critical,True,3,1.7647,3,0.751,Infrastructure,urgent safety hazard electrical spark shock danger
+SLA_72H_047,72,Critical,True,3,1.7647,3,18.633,Other,urgent safety hazard electrical spark shock danger
+SLA_72H_048,72,Critical,False,4,1.9512,3,55.147,Hostel,campus wide outage affecting entire wing
+SLA_72H_049,72,Critical,False,4,1.9512,3,20.24,Mess,campus wide outage affecting entire wing
+SLA_72H_050,72,Critical,False,4,1.9512,3,51.714,Lab,campus wide outage affecting entire wing
+SLA_72H_051,72,High,False,2,1.4815,2,22.575,Transport,campus wide outage affecting entire wing
+SLA_72H_052,72,High,False,2,1.4815,2,4.836,Academic,campus wide outage affecting entire wing
+SLA_72H_053,72,High,False,2,1.4815,2,5.679,Infrastructure,campus wide outage affecting entire wing
+SLA_72H_054,72,High,False,2,1.4815,2,20.961,Other,campus wide outage affecting entire wing
+SLA_72H_055,72,High,False,2,1.4815,2,45.547,Hostel,campus wide outage affecting entire wing
+SLA_72H_056,72,High,False,5,2.0833,2,58.468,Mess,campus wide outage affecting entire wing
+SLA_72H_057,72,High,False,5,2.0833,2,17.636,Lab,campus wide outage affecting entire wing
+SLA_72H_058,72,High,False,5,2.0833,2,57.458,Transport,campus wide outage affecting entire wing
+SLA_72H_059,72,High,False,5,2.0833,2,69.826,Academic,campus wide outage affecting entire wing
+SLA_72H_060,72,High,False,5,2.0833,2,71.112,Infrastructure,campus wide outage affecting entire wing
+SLA_72H_061,72,Medium,False,2,1.4815,1,4.633,Other,minor defect awaiting inspection
+SLA_72H_062,72,Medium,False,2,1.4815,1,30.065,Hostel,minor defect awaiting inspection
+SLA_72H_063,72,Medium,False,2,1.4815,1,52.724,Mess,minor defect awaiting inspection
+SLA_72H_064,72,Medium,False,2,1.4815,1,58.631,Lab,minor defect awaiting inspection
+SLA_72H_065,72,Medium,False,2,1.4815,1,54.387,Transport,minor defect awaiting inspection
+SLA_72H_066,72,Medium,False,5,2.0833,1,15.22,Academic,minor defect awaiting inspection
+SLA_72H_067,72,Medium,False,5,2.0833,1,3.872,Infrastructure,minor defect awaiting inspection
+SLA_72H_068,72,Medium,False,5,2.0833,1,47.456,Other,minor defect awaiting inspection
+SLA_72H_069,72,Medium,False,5,2.0833,1,2.062,Hostel,minor defect awaiting inspection
+SLA_72H_070,72,Medium,False,5,2.0833,1,22.52,Mess,minor defect awaiting inspection
+SLA_72H_071,72,Low,False,1,1.0,0,47.209,Lab,minor defect awaiting inspection
+SLA_72H_072,72,Low,False,1,1.0,0,69.885,Transport,minor defect awaiting inspection
+SLA_72H_073,72,Low,False,1,1.0,0,62.532,Academic,minor defect awaiting inspection
+SLA_72H_074,72,Low,False,1,1.0,0,68.154,Infrastructure,minor defect awaiting inspection
+SLA_72H_075,72,Low,False,1,1.0,0,42.454,Other,minor defect awaiting inspection
+SLA_72H_076,72,Low,False,7,2.2581,0,0.752,Hostel,minor defect awaiting inspection
+SLA_72H_077,72,Low,False,7,2.2581,0,58.148,Mess,minor defect awaiting inspection
+SLA_72H_078,72,Low,False,7,2.2581,0,41.277,Lab,minor defect awaiting inspection
+SLA_72H_079,72,Low,False,7,2.2581,0,23.983,Transport,minor defect awaiting inspection
+SLA_72H_080,72,Low,False,7,2.2581,0,37.26,Academic,minor defect awaiting inspection
+SLA_168H_081,168,Critical,True,1,1.0,3,1.803,Hostel,urgent safety hazard electrical spark shock danger
+SLA_168H_082,168,Critical,True,1,1.0,3,52.4,Mess,urgent safety hazard electrical spark shock danger
+SLA_168H_083,168,Critical,True,1,1.0,3,45.666,Lab,urgent safety hazard electrical spark shock danger
+SLA_168H_084,168,Critical,True,1,1.0,3,143.028,Transport,urgent safety hazard electrical spark shock danger
+SLA_168H_085,168,Critical,True,3,1.7647,3,136.401,Academic,urgent safety hazard electrical spark shock danger
+SLA_168H_086,168,Critical,True,3,1.7647,3,145.044,Infrastructure,urgent safety hazard electrical spark shock danger
+SLA_168H_087,168,Critical,True,3,1.7647,3,131.54,Other,urgent safety hazard electrical spark shock danger
+SLA_168H_088,168,Critical,False,4,1.9512,3,149.661,Hostel,campus wide outage affecting entire wing
+SLA_168H_089,168,Critical,False,4,1.9512,3,132.852,Mess,campus wide outage affecting entire wing
+SLA_168H_090,168,Critical,False,4,1.9512,3,5.497,Lab,campus wide outage affecting entire wing
+SLA_168H_091,168,High,False,2,1.4815,2,152.082,Transport,campus wide outage affecting entire wing
+SLA_168H_092,168,High,False,2,1.4815,2,167.998,Academic,campus wide outage affecting entire wing
+SLA_168H_093,168,High,False,2,1.4815,2,8.225,Infrastructure,campus wide outage affecting entire wing
+SLA_168H_094,168,High,False,2,1.4815,2,125.07,Other,campus wide outage affecting entire wing
+SLA_168H_095,168,High,False,2,1.4815,2,15.249,Hostel,campus wide outage affecting entire wing
+SLA_168H_096,168,High,False,5,2.0833,2,117.799,Mess,campus wide outage affecting entire wing
+SLA_168H_097,168,High,False,5,2.0833,2,44.526,Lab,campus wide outage affecting entire wing
+SLA_168H_098,168,High,False,5,2.0833,2,79.408,Transport,campus wide outage affecting entire wing
+SLA_168H_099,168,High,False,5,2.0833,2,167.38,Academic,campus wide outage affecting entire wing
+SLA_168H_100,168,High,False,5,2.0833,2,75.565,Infrastructure,campus wide outage affecting entire wing
+SLA_168H_101,168,Medium,False,2,1.4815,1,62.366,Other,minor defect awaiting inspection
+SLA_168H_102,168,Medium,False,2,1.4815,1,59.861,Hostel,minor defect awaiting inspection
+SLA_168H_103,168,Medium,False,2,1.4815,1,75.591,Mess,minor defect awaiting inspection
+SLA_168H_104,168,Medium,False,2,1.4815,1,119.401,Lab,minor defect awaiting inspection
+SLA_168H_105,168,Medium,False,2,1.4815,1,13.732,Transport,minor defect awaiting inspection
+SLA_168H_106,168,Medium,False,5,2.0833,1,87.506,Academic,minor defect awaiting inspection
+SLA_168H_107,168,Medium,False,5,2.0833,1,105.554,Infrastructure,minor defect awaiting inspection
+SLA_168H_108,168,Medium,False,5,2.0833,1,96.057,Other,minor defect awaiting inspection
+SLA_168H_109,168,Medium,False,5,2.0833,1,54.448,Hostel,minor defect awaiting inspection
+SLA_168H_110,168,Medium,False,5,2.0833,1,128.841,Mess,minor defect awaiting inspection
+SLA_168H_111,168,Low,False,1,1.0,0,113.534,Lab,minor defect awaiting inspection
+SLA_168H_112,168,Low,False,1,1.0,0,46.179,Transport,minor defect awaiting inspection
+SLA_168H_113,168,Low,False,1,1.0,0,161.201,Academic,minor defect awaiting inspection
+SLA_168H_114,168,Low,False,1,1.0,0,11.656,Infrastructure,minor defect awaiting inspection
+SLA_168H_115,168,Low,False,1,1.0,0,110.307,Other,minor defect awaiting inspection
+SLA_168H_116,168,Low,False,7,2.2581,0,12.957,Hostel,minor defect awaiting inspection
+SLA_168H_117,168,Low,False,7,2.2581,0,87.118,Mess,minor defect awaiting inspection
+SLA_168H_118,168,Low,False,7,2.2581,0,76.552,Lab,minor defect awaiting inspection
+SLA_168H_119,168,Low,False,7,2.2581,0,24.043,Transport,minor defect awaiting inspection
+SLA_168H_120,168,Low,False,7,2.2581,0,93.889,Academic,minor defect awaiting inspection
+SLA_336H_121,336,Critical,True,1,1.0,3,0.679,Hostel,urgent safety hazard electrical spark shock danger
+SLA_336H_122,336,Critical,True,1,1.0,3,215.286,Mess,urgent safety hazard electrical spark shock danger
+SLA_336H_123,336,Critical,True,1,1.0,3,285.818,Lab,urgent safety hazard electrical spark shock danger
+SLA_336H_124,336,Critical,True,1,1.0,3,87.77,Transport,urgent safety hazard electrical spark shock danger
+SLA_336H_125,336,Critical,True,3,1.7647,3,111.142,Academic,urgent safety hazard electrical spark shock danger
+SLA_336H_126,336,Critical,True,3,1.7647,3,254.407,Infrastructure,urgent safety hazard electrical spark shock danger
+SLA_336H_127,336,Critical,True,3,1.7647,3,167.117,Other,urgent safety hazard electrical spark shock danger
+SLA_336H_128,336,Critical,False,4,1.9512,3,291.171,Hostel,campus wide outage affecting entire wing
+SLA_336H_129,336,Critical,False,4,1.9512,3,185.244,Mess,campus wide outage affecting entire wing
+SLA_336H_130,336,Critical,False,4,1.9512,3,67.677,Lab,campus wide outage affecting entire wing
+SLA_336H_131,336,High,False,2,1.4815,2,104.652,Transport,campus wide outage affecting entire wing
+SLA_336H_132,336,High,False,2,1.4815,2,20.407,Academic,campus wide outage affecting entire wing
+SLA_336H_133,336,High,False,2,1.4815,2,85.418,Infrastructure,campus wide outage affecting entire wing
+SLA_336H_134,336,High,False,2,1.4815,2,243.994,Other,campus wide outage affecting entire wing
+SLA_336H_135,336,High,False,2,1.4815,2,228.529,Hostel,campus wide outage affecting entire wing
+SLA_336H_136,336,High,False,5,2.0833,2,239.454,Mess,campus wide outage affecting entire wing
+SLA_336H_137,336,High,False,5,2.0833,2,120.175,Lab,campus wide outage affecting entire wing
+SLA_336H_138,336,High,False,5,2.0833,2,277.001,Transport,campus wide outage affecting entire wing
+SLA_336H_139,336,High,False,5,2.0833,2,237.478,Academic,campus wide outage affecting entire wing
+SLA_336H_140,336,High,False,5,2.0833,2,73.218,Infrastructure,campus wide outage affecting entire wing
+SLA_336H_141,336,Medium,False,2,1.4815,1,140.926,Other,minor defect awaiting inspection
+SLA_336H_142,336,Medium,False,2,1.4815,1,91.101,Hostel,minor defect awaiting inspection
+SLA_336H_143,336,Medium,False,2,1.4815,1,148.013,Mess,minor defect awaiting inspection
+SLA_336H_144,336,Medium,False,2,1.4815,1,271.959,Lab,minor defect awaiting inspection
+SLA_336H_145,336,Medium,False,2,1.4815,1,140.656,Transport,minor defect awaiting inspection
+SLA_336H_146,336,Medium,False,5,2.0833,1,20.218,Academic,minor defect awaiting inspection
+SLA_336H_147,336,Medium,False,5,2.0833,1,180.765,Infrastructure,minor defect awaiting inspection
+SLA_336H_148,336,Medium,False,5,2.0833,1,46.866,Other,minor defect awaiting inspection
+SLA_336H_149,336,Medium,False,5,2.0833,1,252.547,Hostel,minor defect awaiting inspection
+SLA_336H_150,336,Medium,False,5,2.0833,1,13.478,Mess,minor defect awaiting inspection
+SLA_336H_151,336,Low,False,1,1.0,0,54.785,Lab,minor defect awaiting inspection
+SLA_336H_152,336,Low,False,1,1.0,0,272.656,Transport,minor defect awaiting inspection
+SLA_336H_153,336,Low,False,1,1.0,0,42.466,Academic,minor defect awaiting inspection
+SLA_336H_154,336,Low,False,1,1.0,0,237.056,Infrastructure,minor defect awaiting inspection
+SLA_336H_155,336,Low,False,1,1.0,0,133.811,Other,minor defect awaiting inspection
+SLA_336H_156,336,Low,False,7,2.2581,0,272.692,Hostel,minor defect awaiting inspection
+SLA_336H_157,336,Low,False,7,2.2581,0,284.555,Mess,minor defect awaiting inspection
+SLA_336H_158,336,Low,False,7,2.2581,0,73.747,Lab,minor defect awaiting inspection
+SLA_336H_159,336,Low,False,7,2.2581,0,95.88,Transport,minor defect awaiting inspection
+SLA_336H_160,336,Low,False,7,2.2581,0,273.073,Academic,minor defect awaiting inspection
+SLA_672H_161,672,Critical,True,1,1.0,3,1.99,Hostel,urgent safety hazard electrical spark shock danger
+SLA_672H_162,672,Critical,True,1,1.0,3,427.597,Mess,urgent safety hazard electrical spark shock danger
+SLA_672H_163,672,Critical,True,1,1.0,3,639.588,Lab,urgent safety hazard electrical spark shock danger
+SLA_672H_164,672,Critical,True,1,1.0,3,310.173,Transport,urgent safety hazard electrical spark shock danger
+SLA_672H_165,672,Critical,True,3,1.7647,3,462.432,Academic,urgent safety hazard electrical spark shock danger
+SLA_672H_166,672,Critical,True,3,1.7647,3,14.969,Infrastructure,urgent safety hazard electrical spark shock danger
+SLA_672H_167,672,Critical,True,3,1.7647,3,379.459,Other,urgent safety hazard electrical spark shock danger
+SLA_672H_168,672,Critical,False,4,1.9512,3,462.368,Hostel,campus wide outage affecting entire wing
+SLA_672H_169,672,Critical,False,4,1.9512,3,452.43,Mess,campus wide outage affecting entire wing
+SLA_672H_170,672,Critical,False,4,1.9512,3,274.348,Lab,campus wide outage affecting entire wing
+SLA_672H_171,672,High,False,2,1.4815,2,617.714,Transport,campus wide outage affecting entire wing
+SLA_672H_172,672,High,False,2,1.4815,2,500.686,Academic,campus wide outage affecting entire wing
+SLA_672H_173,672,High,False,2,1.4815,2,400.782,Infrastructure,campus wide outage affecting entire wing
+SLA_672H_174,672,High,False,2,1.4815,2,131.815,Other,campus wide outage affecting entire wing
+SLA_672H_175,672,High,False,2,1.4815,2,488.436,Hostel,campus wide outage affecting entire wing
+SLA_672H_176,672,High,False,5,2.0833,2,397.188,Mess,campus wide outage affecting entire wing
+SLA_672H_177,672,High,False,5,2.0833,2,499.602,Lab,campus wide outage affecting entire wing
+SLA_672H_178,672,High,False,5,2.0833,2,58.082,Transport,campus wide outage affecting entire wing
+SLA_672H_179,672,High,False,5,2.0833,2,474.822,Academic,campus wide outage affecting entire wing
+SLA_672H_180,672,High,False,5,2.0833,2,337.923,Infrastructure,campus wide outage affecting entire wing
+SLA_672H_181,672,Medium,False,2,1.4815,1,531.017,Other,minor defect awaiting inspection
+SLA_672H_182,672,Medium,False,2,1.4815,1,52.192,Hostel,minor defect awaiting inspection
+SLA_672H_183,672,Medium,False,2,1.4815,1,340.663,Mess,minor defect awaiting inspection
+SLA_672H_184,672,Medium,False,2,1.4815,1,215.003,Lab,minor defect awaiting inspection
+SLA_672H_185,672,Medium,False,2,1.4815,1,4.642,Transport,minor defect awaiting inspection
+SLA_672H_186,672,Medium,False,5,2.0833,1,161.662,Academic,minor defect awaiting inspection
+SLA_672H_187,672,Medium,False,5,2.0833,1,586.121,Infrastructure,minor defect awaiting inspection
+SLA_672H_188,672,Medium,False,5,2.0833,1,293.895,Other,minor defect awaiting inspection
+SLA_672H_189,672,Medium,False,5,2.0833,1,178.076,Hostel,minor defect awaiting inspection
+SLA_672H_190,672,Medium,False,5,2.0833,1,627.443,Mess,minor defect awaiting inspection
+SLA_672H_191,672,Low,False,1,1.0,0,371.404,Lab,minor defect awaiting inspection
+SLA_672H_192,672,Low,False,1,1.0,0,26.65,Transport,minor defect awaiting inspection
+SLA_672H_193,672,Low,False,1,1.0,0,467.468,Academic,minor defect awaiting inspection
+SLA_672H_194,672,Low,False,1,1.0,0,82.4,Infrastructure,minor defect awaiting inspection
+SLA_672H_195,672,Low,False,1,1.0,0,215.437,Other,minor defect awaiting inspection
+SLA_672H_196,672,Low,False,7,2.2581,0,64.845,Hostel,minor defect awaiting inspection
+SLA_672H_197,672,Low,False,7,2.2581,0,14.126,Mess,minor defect awaiting inspection
+SLA_672H_198,672,Low,False,7,2.2581,0,477.279,Lab,minor defect awaiting inspection
+SLA_672H_199,672,Low,False,7,2.2581,0,194.889,Transport,minor defect awaiting inspection
+SLA_672H_200,672,Low,False,7,2.2581,0,245.788,Academic,minor defect awaiting inspection

@@ -1,0 +1,401 @@
+incident_id,family,split,category,n_eff,gt_scope,text
+SINC_001,S01_genuine_room,train,Hostel,1.0,0.15,"Observed this morning: single defect in room 101: ceiling pipe dripping steady water onto floor, affecting only my desk."
+SINC_002,S01_genuine_room,train,Mess,4.0,0.15,"Facility check showed single defect in room 102: breaker switch tripping cutting wall outlets, affecting only my desk."
+SINC_003,S01_genuine_room,train,Lab,1.0,0.15,"Quick maintenance flag: single defect in room 103: wireless access point dropping laptop sessions, affecting only my desk."
+SINC_004,S01_genuine_room,train,Transport,3.9,0.15,"Residents reported that single defect in room 104: overhead ceiling fan wobbling with bearing rattle, affecting only my desk."
+SINC_005,S01_genuine_room,train,Academic,1.0,0.15,"Logged after inspection: single defect in room 105: wooden door bolt jammed refusing smooth latch, affecting only my desk."
+SINC_006,S01_genuine_room,train,Infrastructure,4.32,0.15,"Noticed around noon: single defect in room 106: washroom floor drain choked holding grey water, affecting only my desk."
+SINC_007,S01_genuine_room,train,Other,1.0,0.15,"Student desk received: single defect in room 107: ceiling pipe dripping steady water onto floor, affecting only my desk."
+SINC_008,S01_genuine_room,train,Hostel,5.45,0.15,"Staff alert noted: single defect in room 108: breaker switch tripping cutting wall outlets, affecting only my desk."
+SINC_009,S01_genuine_room,train,Mess,1.0,0.15,"Observed this morning: single defect in room 109: wireless access point dropping laptop sessions, affecting only my desk."
+SINC_010,S01_genuine_room,train,Lab,5.06,0.15,"Facility check showed single defect in room 110: overhead ceiling fan wobbling with bearing rattle, affecting only my desk."
+SINC_011,S01_genuine_room,train,Transport,1.0,0.15,"Quick maintenance flag: single defect in room 111: wooden door bolt jammed refusing smooth latch, affecting only my desk."
+SINC_012,S01_genuine_room,train,Academic,4.91,0.15,"Residents reported that single defect in room 112: washroom floor drain choked holding grey water, affecting only my desk."
+SINC_013,S01_genuine_room,train,Infrastructure,1.0,0.15,"Logged after inspection: single defect in room 113: ceiling pipe dripping steady water onto floor, affecting only my desk."
+SINC_014,S01_genuine_room,train,Other,2.85,0.15,"Noticed around noon: single defect in room 114: breaker switch tripping cutting wall outlets, affecting only my desk."
+SINC_015,S01_genuine_room,train,Hostel,1.0,0.15,"Student desk received: single defect in room 115: wireless access point dropping laptop sessions, affecting only my desk."
+SINC_016,S01_genuine_room,train,Mess,2.61,0.15,"Staff alert noted: single defect in room 116: overhead ceiling fan wobbling with bearing rattle, affecting only my desk."
+SINC_017,S01_genuine_room,train,Lab,1.0,0.15,"Observed this morning: single defect in room 117: wooden door bolt jammed refusing smooth latch, affecting only my desk."
+SINC_018,S01_genuine_room,train,Transport,2.3,0.15,"Facility check showed single defect in room 118: washroom floor drain choked holding grey water, affecting only my desk."
+SINC_019,S01_genuine_room,train,Academic,1.0,0.15,"Quick maintenance flag: single defect in room 119: ceiling pipe dripping steady water onto floor, affecting only my desk."
+SINC_020,S01_genuine_room,train,Infrastructure,3.43,0.15,"Residents reported that single defect in room 120: breaker switch tripping cutting wall outlets, affecting only my desk."
+SINC_021,S01_genuine_room,train,Other,1.0,0.15,"Logged after inspection: single defect in room 121: wireless access point dropping laptop sessions, affecting only my desk."
+SINC_022,S01_genuine_room,train,Hostel,2.57,0.15,"Noticed around noon: single defect in room 122: overhead ceiling fan wobbling with bearing rattle, affecting only my desk."
+SINC_023,S01_genuine_room,train,Mess,1.0,0.15,"Student desk received: single defect in room 123: wooden door bolt jammed refusing smooth latch, affecting only my desk."
+SINC_024,S01_genuine_room,train,Lab,3.82,0.15,"Staff alert noted: single defect in room 124: washroom floor drain choked holding grey water, affecting only my desk."
+SINC_025,S01_genuine_room,train,Transport,1.0,0.15,"Observed this morning: single defect in room 125: ceiling pipe dripping steady water onto floor, affecting only my desk."
+SINC_026,S01_genuine_room,train,Academic,3.64,0.15,"Facility check showed single defect in room 126: breaker switch tripping cutting wall outlets, affecting only my desk."
+SINC_027,S01_genuine_room,train,Infrastructure,1.0,0.15,"Quick maintenance flag: single defect in room 127: wireless access point dropping laptop sessions, affecting only my desk."
+SINC_028,S01_genuine_room,train,Other,4.56,0.15,"Residents reported that single defect in room 128: overhead ceiling fan wobbling with bearing rattle, affecting only my desk."
+SINC_029,S01_genuine_room,train,Hostel,1.0,0.15,"Logged after inspection: single defect in room 129: wooden door bolt jammed refusing smooth latch, affecting only my desk."
+SINC_030,S01_genuine_room,train,Mess,3.13,0.15,"Noticed around noon: single defect in room 130: washroom floor drain choked holding grey water, affecting only my desk."
+SINC_031,S01_genuine_room,test,Lab,1.0,0.15,"Desk escalation says single defect in room 131: split air conditioner blowing warm humid air, affecting only my desk."
+SINC_032,S01_genuine_room,test,Transport,2.52,0.15,"Recent observer logged single defect in room 132: corridor louver window pane cracked near hinge, affecting only my desk."
+SINC_033,S01_genuine_room,test,Academic,1.0,0.15,"Evening patrol spotted single defect in room 133: three-pin power socket warming with acrid smell, affecting only my desk."
+SINC_034,S01_genuine_room,test,Infrastructure,2.34,0.15,"Reported post-lecture: single defect in room 134: ceiling projector bulb dimmed showing yellow haze, affecting only my desk."
+SINC_035,S01_genuine_room,test,Other,1.0,0.15,"Urgent ticket note: single defect in room 135: washbasin elbow faucet spinning loose leaking spray, affecting only my desk."
+SINC_036,S01_genuine_room,test,Hostel,5.3,0.15,"Checking the wing revealed single defect in room 136: passenger elevator halted slightly off floor landing, affecting only my desk."
+SINC_037,S01_genuine_room,test,Mess,1.0,0.15,"Walkthrough update: single defect in room 137: split air conditioner blowing warm humid air, affecting only my desk."
+SINC_038,S01_genuine_room,test,Lab,2.47,0.15,"Afternoon check found single defect in room 138: corridor louver window pane cracked near hinge, affecting only my desk."
+SINC_039,S01_genuine_room,test,Transport,1.0,0.15,"Desk escalation says single defect in room 139: three-pin power socket warming with acrid smell, affecting only my desk."
+SINC_040,S01_genuine_room,test,Academic,2.4,0.15,"Recent observer logged single defect in room 140: ceiling projector bulb dimmed showing yellow haze, affecting only my desk."
+SINC_041,S01_genuine_room,test,Infrastructure,1.0,0.15,"Evening patrol spotted single defect in room 141: washbasin elbow faucet spinning loose leaking spray, affecting only my desk."
+SINC_042,S01_genuine_room,test,Other,5.31,0.15,"Reported post-lecture: single defect in room 142: passenger elevator halted slightly off floor landing, affecting only my desk."
+SINC_043,S01_genuine_room,test,Hostel,1.0,0.15,"Urgent ticket note: single defect in room 143: split air conditioner blowing warm humid air, affecting only my desk."
+SINC_044,S01_genuine_room,test,Mess,4.54,0.15,"Checking the wing revealed single defect in room 144: corridor louver window pane cracked near hinge, affecting only my desk."
+SINC_045,S01_genuine_room,test,Lab,1.0,0.15,"Walkthrough update: single defect in room 145: three-pin power socket warming with acrid smell, affecting only my desk."
+SINC_046,S01_genuine_room,test,Transport,2.59,0.15,"Afternoon check found single defect in room 146: ceiling projector bulb dimmed showing yellow haze, affecting only my desk."
+SINC_047,S01_genuine_room,test,Academic,1.0,0.15,"Desk escalation says single defect in room 147: washbasin elbow faucet spinning loose leaking spray, affecting only my desk."
+SINC_048,S01_genuine_room,test,Infrastructure,5.3,0.15,"Recent observer logged single defect in room 148: passenger elevator halted slightly off floor landing, affecting only my desk."
+SINC_049,S01_genuine_room,test,Other,1.0,0.15,"Evening patrol spotted single defect in room 149: split air conditioner blowing warm humid air, affecting only my desk."
+SINC_050,S01_genuine_room,test,Hostel,4.39,0.15,"Reported post-lecture: single defect in room 150: corridor louver window pane cracked near hinge, affecting only my desk."
+SINC_051,S02_genuine_department,train,Hostel,1.0,0.35,Observed this morning: ceiling pipe dripping steady water onto floor affecting one floor section inside Hostel Block A department wing.
+SINC_052,S02_genuine_department,train,Mess,3.26,0.35,Facility check showed breaker switch tripping cutting wall outlets affecting one floor section inside Hostel Block B department wing.
+SINC_053,S02_genuine_department,train,Lab,1.0,0.35,Quick maintenance flag: wireless access point dropping laptop sessions affecting one floor section inside Mess Hall department wing.
+SINC_054,S02_genuine_department,train,Transport,4.27,0.35,Residents reported that overhead ceiling fan wobbling with bearing rattle affecting one floor section inside Lab Complex department wing.
+SINC_055,S02_genuine_department,train,Academic,1.0,0.35,Logged after inspection: wooden door bolt jammed refusing smooth latch affecting one floor section inside Academic Block department wing.
+SINC_056,S02_genuine_department,train,Infrastructure,4.15,0.35,Noticed around noon: washroom floor drain choked holding grey water affecting one floor section inside Hostel Block A department wing.
+SINC_057,S02_genuine_department,train,Other,1.0,0.35,Student desk received: ceiling pipe dripping steady water onto floor affecting one floor section inside Hostel Block B department wing.
+SINC_058,S02_genuine_department,train,Hostel,5.43,0.35,Staff alert noted: breaker switch tripping cutting wall outlets affecting one floor section inside Mess Hall department wing.
+SINC_059,S02_genuine_department,train,Mess,1.0,0.35,Observed this morning: wireless access point dropping laptop sessions affecting one floor section inside Lab Complex department wing.
+SINC_060,S02_genuine_department,train,Lab,2.62,0.35,Facility check showed overhead ceiling fan wobbling with bearing rattle affecting one floor section inside Academic Block department wing.
+SINC_061,S02_genuine_department,train,Transport,1.0,0.35,Quick maintenance flag: wooden door bolt jammed refusing smooth latch affecting one floor section inside Hostel Block A department wing.
+SINC_062,S02_genuine_department,train,Academic,4.76,0.35,Residents reported that washroom floor drain choked holding grey water affecting one floor section inside Hostel Block B department wing.
+SINC_063,S02_genuine_department,train,Infrastructure,1.0,0.35,Logged after inspection: ceiling pipe dripping steady water onto floor affecting one floor section inside Mess Hall department wing.
+SINC_064,S02_genuine_department,train,Other,4.2,0.35,Noticed around noon: breaker switch tripping cutting wall outlets affecting one floor section inside Lab Complex department wing.
+SINC_065,S02_genuine_department,train,Hostel,1.0,0.35,Student desk received: wireless access point dropping laptop sessions affecting one floor section inside Academic Block department wing.
+SINC_066,S02_genuine_department,train,Mess,3.67,0.35,Staff alert noted: overhead ceiling fan wobbling with bearing rattle affecting one floor section inside Hostel Block A department wing.
+SINC_067,S02_genuine_department,train,Lab,1.0,0.35,Observed this morning: wooden door bolt jammed refusing smooth latch affecting one floor section inside Hostel Block B department wing.
+SINC_068,S02_genuine_department,train,Transport,4.48,0.35,Facility check showed washroom floor drain choked holding grey water affecting one floor section inside Mess Hall department wing.
+SINC_069,S02_genuine_department,train,Academic,1.0,0.35,Quick maintenance flag: ceiling pipe dripping steady water onto floor affecting one floor section inside Lab Complex department wing.
+SINC_070,S02_genuine_department,train,Infrastructure,4.67,0.35,Residents reported that breaker switch tripping cutting wall outlets affecting one floor section inside Academic Block department wing.
+SINC_071,S02_genuine_department,train,Other,1.0,0.35,Logged after inspection: wireless access point dropping laptop sessions affecting one floor section inside Hostel Block A department wing.
+SINC_072,S02_genuine_department,train,Hostel,4.41,0.35,Noticed around noon: overhead ceiling fan wobbling with bearing rattle affecting one floor section inside Hostel Block B department wing.
+SINC_073,S02_genuine_department,train,Mess,1.0,0.35,Student desk received: wooden door bolt jammed refusing smooth latch affecting one floor section inside Mess Hall department wing.
+SINC_074,S02_genuine_department,train,Lab,2.74,0.35,Staff alert noted: washroom floor drain choked holding grey water affecting one floor section inside Lab Complex department wing.
+SINC_075,S02_genuine_department,train,Transport,1.0,0.35,Observed this morning: ceiling pipe dripping steady water onto floor affecting one floor section inside Academic Block department wing.
+SINC_076,S02_genuine_department,train,Academic,4.71,0.35,Facility check showed breaker switch tripping cutting wall outlets affecting one floor section inside Hostel Block A department wing.
+SINC_077,S02_genuine_department,train,Infrastructure,1.0,0.35,Quick maintenance flag: wireless access point dropping laptop sessions affecting one floor section inside Hostel Block B department wing.
+SINC_078,S02_genuine_department,train,Other,4.91,0.35,Residents reported that overhead ceiling fan wobbling with bearing rattle affecting one floor section inside Mess Hall department wing.
+SINC_079,S02_genuine_department,train,Hostel,1.0,0.35,Logged after inspection: wooden door bolt jammed refusing smooth latch affecting one floor section inside Lab Complex department wing.
+SINC_080,S02_genuine_department,train,Mess,2.41,0.35,Noticed around noon: washroom floor drain choked holding grey water affecting one floor section inside Academic Block department wing.
+SINC_081,S02_genuine_department,test,Lab,1.0,0.35,Desk escalation says split air conditioner blowing warm humid air affecting one floor section inside Hostel Block C department wing.
+SINC_082,S02_genuine_department,test,Transport,4.11,0.35,Recent observer logged corridor louver window pane cracked near hinge affecting one floor section inside Library department wing.
+SINC_083,S02_genuine_department,test,Academic,1.0,0.35,Evening patrol spotted three-pin power socket warming with acrid smell affecting one floor section inside Main Block department wing.
+SINC_084,S02_genuine_department,test,Infrastructure,2.64,0.35,Reported post-lecture: ceiling projector bulb dimmed showing yellow haze affecting one floor section inside Seminar Wing department wing.
+SINC_085,S02_genuine_department,test,Other,1.0,0.35,Urgent ticket note: washbasin elbow faucet spinning loose leaking spray affecting one floor section inside Transport department wing.
+SINC_086,S02_genuine_department,test,Hostel,3.33,0.35,Checking the wing revealed passenger elevator halted slightly off floor landing affecting one floor section inside Hostel Block C department wing.
+SINC_087,S02_genuine_department,test,Mess,1.0,0.35,Walkthrough update: split air conditioner blowing warm humid air affecting one floor section inside Library department wing.
+SINC_088,S02_genuine_department,test,Lab,5.09,0.35,Afternoon check found corridor louver window pane cracked near hinge affecting one floor section inside Main Block department wing.
+SINC_089,S02_genuine_department,test,Transport,1.0,0.35,Desk escalation says three-pin power socket warming with acrid smell affecting one floor section inside Seminar Wing department wing.
+SINC_090,S02_genuine_department,test,Academic,4.26,0.35,Recent observer logged ceiling projector bulb dimmed showing yellow haze affecting one floor section inside Transport department wing.
+SINC_091,S02_genuine_department,test,Infrastructure,1.0,0.35,Evening patrol spotted washbasin elbow faucet spinning loose leaking spray affecting one floor section inside Hostel Block C department wing.
+SINC_092,S02_genuine_department,test,Other,3.12,0.35,Reported post-lecture: passenger elevator halted slightly off floor landing affecting one floor section inside Library department wing.
+SINC_093,S02_genuine_department,test,Hostel,1.0,0.35,Urgent ticket note: split air conditioner blowing warm humid air affecting one floor section inside Main Block department wing.
+SINC_094,S02_genuine_department,test,Mess,4.21,0.35,Checking the wing revealed corridor louver window pane cracked near hinge affecting one floor section inside Seminar Wing department wing.
+SINC_095,S02_genuine_department,test,Lab,1.0,0.35,Walkthrough update: three-pin power socket warming with acrid smell affecting one floor section inside Transport department wing.
+SINC_096,S02_genuine_department,test,Transport,4.38,0.35,Afternoon check found ceiling projector bulb dimmed showing yellow haze affecting one floor section inside Hostel Block C department wing.
+SINC_097,S02_genuine_department,test,Academic,1.0,0.35,Desk escalation says washbasin elbow faucet spinning loose leaking spray affecting one floor section inside Library department wing.
+SINC_098,S02_genuine_department,test,Infrastructure,4.75,0.35,Recent observer logged passenger elevator halted slightly off floor landing affecting one floor section inside Main Block department wing.
+SINC_099,S02_genuine_department,test,Other,1.0,0.35,Evening patrol spotted split air conditioner blowing warm humid air affecting one floor section inside Seminar Wing department wing.
+SINC_100,S02_genuine_department,test,Hostel,2.86,0.35,Reported post-lecture: corridor louver window pane cracked near hinge affecting one floor section inside Transport department wing.
+SINC_101,S03_genuine_building,train,Hostel,1.0,0.5,Observed this morning: ceiling pipe dripping steady water onto floor disrupting the entire building block across Hostel Block A today.
+SINC_102,S03_genuine_building,train,Mess,2.34,0.5,Facility check showed breaker switch tripping cutting wall outlets disrupting the entire building block across Hostel Block B today.
+SINC_103,S03_genuine_building,train,Lab,1.0,0.5,Quick maintenance flag: wireless access point dropping laptop sessions disrupting the entire building block across Mess Hall today.
+SINC_104,S03_genuine_building,train,Transport,4.56,0.5,Residents reported that overhead ceiling fan wobbling with bearing rattle disrupting the entire building block across Lab Complex today.
+SINC_105,S03_genuine_building,train,Academic,1.0,0.5,Logged after inspection: wooden door bolt jammed refusing smooth latch disrupting the entire building block across Academic Block today.
+SINC_106,S03_genuine_building,train,Infrastructure,4.69,0.5,Noticed around noon: washroom floor drain choked holding grey water disrupting the entire building block across Hostel Block A today.
+SINC_107,S03_genuine_building,train,Other,1.0,0.5,Student desk received: ceiling pipe dripping steady water onto floor disrupting the entire building block across Hostel Block B today.
+SINC_108,S03_genuine_building,train,Hostel,4.62,0.5,Staff alert noted: breaker switch tripping cutting wall outlets disrupting the entire building block across Mess Hall today.
+SINC_109,S03_genuine_building,train,Mess,1.0,0.5,Observed this morning: wireless access point dropping laptop sessions disrupting the entire building block across Lab Complex today.
+SINC_110,S03_genuine_building,train,Lab,4.13,0.5,Facility check showed overhead ceiling fan wobbling with bearing rattle disrupting the entire building block across Academic Block today.
+SINC_111,S03_genuine_building,train,Transport,1.0,0.5,Quick maintenance flag: wooden door bolt jammed refusing smooth latch disrupting the entire building block across Hostel Block A today.
+SINC_112,S03_genuine_building,train,Academic,2.38,0.5,Residents reported that washroom floor drain choked holding grey water disrupting the entire building block across Hostel Block B today.
+SINC_113,S03_genuine_building,train,Infrastructure,1.0,0.5,Logged after inspection: ceiling pipe dripping steady water onto floor disrupting the entire building block across Mess Hall today.
+SINC_114,S03_genuine_building,train,Other,3.03,0.5,Noticed around noon: breaker switch tripping cutting wall outlets disrupting the entire building block across Lab Complex today.
+SINC_115,S03_genuine_building,train,Hostel,1.0,0.5,Student desk received: wireless access point dropping laptop sessions disrupting the entire building block across Academic Block today.
+SINC_116,S03_genuine_building,train,Mess,2.32,0.5,Staff alert noted: overhead ceiling fan wobbling with bearing rattle disrupting the entire building block across Hostel Block A today.
+SINC_117,S03_genuine_building,train,Lab,1.0,0.5,Observed this morning: wooden door bolt jammed refusing smooth latch disrupting the entire building block across Hostel Block B today.
+SINC_118,S03_genuine_building,train,Transport,3.6,0.5,Facility check showed washroom floor drain choked holding grey water disrupting the entire building block across Mess Hall today.
+SINC_119,S03_genuine_building,train,Academic,1.0,0.5,Quick maintenance flag: ceiling pipe dripping steady water onto floor disrupting the entire building block across Lab Complex today.
+SINC_120,S03_genuine_building,train,Infrastructure,3.87,0.5,Residents reported that breaker switch tripping cutting wall outlets disrupting the entire building block across Academic Block today.
+SINC_121,S03_genuine_building,train,Other,1.0,0.5,Logged after inspection: wireless access point dropping laptop sessions disrupting the entire building block across Hostel Block A today.
+SINC_122,S03_genuine_building,train,Hostel,2.93,0.5,Noticed around noon: overhead ceiling fan wobbling with bearing rattle disrupting the entire building block across Hostel Block B today.
+SINC_123,S03_genuine_building,train,Mess,1.0,0.5,Student desk received: wooden door bolt jammed refusing smooth latch disrupting the entire building block across Mess Hall today.
+SINC_124,S03_genuine_building,train,Lab,3.34,0.5,Staff alert noted: washroom floor drain choked holding grey water disrupting the entire building block across Lab Complex today.
+SINC_125,S03_genuine_building,train,Transport,1.0,0.5,Observed this morning: ceiling pipe dripping steady water onto floor disrupting the entire building block across Academic Block today.
+SINC_126,S03_genuine_building,train,Academic,3.5,0.5,Facility check showed breaker switch tripping cutting wall outlets disrupting the entire building block across Hostel Block A today.
+SINC_127,S03_genuine_building,train,Infrastructure,1.0,0.5,Quick maintenance flag: wireless access point dropping laptop sessions disrupting the entire building block across Hostel Block B today.
+SINC_128,S03_genuine_building,train,Other,3.72,0.5,Residents reported that overhead ceiling fan wobbling with bearing rattle disrupting the entire building block across Mess Hall today.
+SINC_129,S03_genuine_building,train,Hostel,1.0,0.5,Logged after inspection: wooden door bolt jammed refusing smooth latch disrupting the entire building block across Lab Complex today.
+SINC_130,S03_genuine_building,train,Mess,3.35,0.5,Noticed around noon: washroom floor drain choked holding grey water disrupting the entire building block across Academic Block today.
+SINC_131,S03_genuine_building,test,Lab,1.0,0.5,Desk escalation says split air conditioner blowing warm humid air disrupting the entire building block across Hostel Block C today.
+SINC_132,S03_genuine_building,test,Transport,3.99,0.5,Recent observer logged corridor louver window pane cracked near hinge disrupting the entire building block across Library today.
+SINC_133,S03_genuine_building,test,Academic,1.0,0.5,Evening patrol spotted three-pin power socket warming with acrid smell disrupting the entire building block across Main Block today.
+SINC_134,S03_genuine_building,test,Infrastructure,4.27,0.5,Reported post-lecture: ceiling projector bulb dimmed showing yellow haze disrupting the entire building block across Seminar Wing today.
+SINC_135,S03_genuine_building,test,Other,1.0,0.5,Urgent ticket note: washbasin elbow faucet spinning loose leaking spray disrupting the entire building block across Transport today.
+SINC_136,S03_genuine_building,test,Hostel,4.92,0.5,Checking the wing revealed passenger elevator halted slightly off floor landing disrupting the entire building block across Hostel Block C today.
+SINC_137,S03_genuine_building,test,Mess,1.0,0.5,Walkthrough update: split air conditioner blowing warm humid air disrupting the entire building block across Library today.
+SINC_138,S03_genuine_building,test,Lab,2.22,0.5,Afternoon check found corridor louver window pane cracked near hinge disrupting the entire building block across Main Block today.
+SINC_139,S03_genuine_building,test,Transport,1.0,0.5,Desk escalation says three-pin power socket warming with acrid smell disrupting the entire building block across Seminar Wing today.
+SINC_140,S03_genuine_building,test,Academic,5.43,0.5,Recent observer logged ceiling projector bulb dimmed showing yellow haze disrupting the entire building block across Transport today.
+SINC_141,S03_genuine_building,test,Infrastructure,1.0,0.5,Evening patrol spotted washbasin elbow faucet spinning loose leaking spray disrupting the entire building block across Hostel Block C today.
+SINC_142,S03_genuine_building,test,Other,2.93,0.5,Reported post-lecture: passenger elevator halted slightly off floor landing disrupting the entire building block across Library today.
+SINC_143,S03_genuine_building,test,Hostel,1.0,0.5,Urgent ticket note: split air conditioner blowing warm humid air disrupting the entire building block across Main Block today.
+SINC_144,S03_genuine_building,test,Mess,3.21,0.5,Checking the wing revealed corridor louver window pane cracked near hinge disrupting the entire building block across Seminar Wing today.
+SINC_145,S03_genuine_building,test,Lab,1.0,0.5,Walkthrough update: three-pin power socket warming with acrid smell disrupting the entire building block across Transport today.
+SINC_146,S03_genuine_building,test,Transport,3.43,0.5,Afternoon check found ceiling projector bulb dimmed showing yellow haze disrupting the entire building block across Hostel Block C today.
+SINC_147,S03_genuine_building,test,Academic,1.0,0.5,Desk escalation says washbasin elbow faucet spinning loose leaking spray disrupting the entire building block across Library today.
+SINC_148,S03_genuine_building,test,Infrastructure,2.94,0.5,Recent observer logged passenger elevator halted slightly off floor landing disrupting the entire building block across Main Block today.
+SINC_149,S03_genuine_building,test,Other,1.0,0.5,Evening patrol spotted split air conditioner blowing warm humid air disrupting the entire building block across Seminar Wing today.
+SINC_150,S03_genuine_building,test,Hostel,2.6,0.5,Reported post-lecture: corridor louver window pane cracked near hinge disrupting the entire building block across Transport today.
+SINC_151,S04_genuine_campus,train,Hostel,1.0,0.7,Observed this morning: ceiling pipe dripping steady water onto floor causing campus-wide impact for all students across whole campus.
+SINC_152,S04_genuine_campus,train,Mess,4.35,0.7,Facility check showed breaker switch tripping cutting wall outlets causing campus-wide impact for all students across whole campus.
+SINC_153,S04_genuine_campus,train,Lab,1.0,0.7,Quick maintenance flag: wireless access point dropping laptop sessions causing campus-wide impact for all students across whole campus.
+SINC_154,S04_genuine_campus,train,Transport,2.4,0.7,Residents reported that overhead ceiling fan wobbling with bearing rattle causing campus-wide impact for all students across whole campus.
+SINC_155,S04_genuine_campus,train,Academic,1.0,0.7,Logged after inspection: wooden door bolt jammed refusing smooth latch causing campus-wide impact for all students across whole campus.
+SINC_156,S04_genuine_campus,train,Infrastructure,3.7,0.7,Noticed around noon: washroom floor drain choked holding grey water causing campus-wide impact for all students across whole campus.
+SINC_157,S04_genuine_campus,train,Other,1.0,0.7,Student desk received: ceiling pipe dripping steady water onto floor causing campus-wide impact for all students across whole campus.
+SINC_158,S04_genuine_campus,train,Hostel,3.64,0.7,Staff alert noted: breaker switch tripping cutting wall outlets causing campus-wide impact for all students across whole campus.
+SINC_159,S04_genuine_campus,train,Mess,1.0,0.7,Observed this morning: wireless access point dropping laptop sessions causing campus-wide impact for all students across whole campus.
+SINC_160,S04_genuine_campus,train,Lab,4.23,0.7,Facility check showed overhead ceiling fan wobbling with bearing rattle causing campus-wide impact for all students across whole campus.
+SINC_161,S04_genuine_campus,train,Transport,1.0,0.7,Quick maintenance flag: wooden door bolt jammed refusing smooth latch causing campus-wide impact for all students across whole campus.
+SINC_162,S04_genuine_campus,train,Academic,3.21,0.7,Residents reported that washroom floor drain choked holding grey water causing campus-wide impact for all students across whole campus.
+SINC_163,S04_genuine_campus,train,Infrastructure,1.0,0.7,Logged after inspection: ceiling pipe dripping steady water onto floor causing campus-wide impact for all students across whole campus.
+SINC_164,S04_genuine_campus,train,Other,5.16,0.7,Noticed around noon: breaker switch tripping cutting wall outlets causing campus-wide impact for all students across whole campus.
+SINC_165,S04_genuine_campus,train,Hostel,1.0,0.7,Student desk received: wireless access point dropping laptop sessions causing campus-wide impact for all students across whole campus.
+SINC_166,S04_genuine_campus,train,Mess,3.69,0.7,Staff alert noted: overhead ceiling fan wobbling with bearing rattle causing campus-wide impact for all students across whole campus.
+SINC_167,S04_genuine_campus,train,Lab,1.0,0.7,Observed this morning: wooden door bolt jammed refusing smooth latch causing campus-wide impact for all students across whole campus.
+SINC_168,S04_genuine_campus,train,Transport,2.29,0.7,Facility check showed washroom floor drain choked holding grey water causing campus-wide impact for all students across whole campus.
+SINC_169,S04_genuine_campus,train,Academic,1.0,0.7,Quick maintenance flag: ceiling pipe dripping steady water onto floor causing campus-wide impact for all students across whole campus.
+SINC_170,S04_genuine_campus,train,Infrastructure,4.03,0.7,Residents reported that breaker switch tripping cutting wall outlets causing campus-wide impact for all students across whole campus.
+SINC_171,S04_genuine_campus,train,Other,1.0,0.7,Logged after inspection: wireless access point dropping laptop sessions causing campus-wide impact for all students across whole campus.
+SINC_172,S04_genuine_campus,train,Hostel,2.66,0.7,Noticed around noon: overhead ceiling fan wobbling with bearing rattle causing campus-wide impact for all students across whole campus.
+SINC_173,S04_genuine_campus,train,Mess,1.0,0.7,Student desk received: wooden door bolt jammed refusing smooth latch causing campus-wide impact for all students across whole campus.
+SINC_174,S04_genuine_campus,train,Lab,5.27,0.7,Staff alert noted: washroom floor drain choked holding grey water causing campus-wide impact for all students across whole campus.
+SINC_175,S04_genuine_campus,train,Transport,1.0,0.7,Observed this morning: ceiling pipe dripping steady water onto floor causing campus-wide impact for all students across whole campus. Temporary caution absent. (t+175m)
+SINC_176,S04_genuine_campus,train,Academic,2.28,0.7,Facility check showed breaker switch tripping cutting wall outlets causing campus-wide impact for all students across whole campus. Logged after morning bell. (t+176m)
+SINC_177,S04_genuine_campus,train,Infrastructure,1.0,0.7,Quick maintenance flag: wireless access point dropping laptop sessions causing campus-wide impact for all students across whole campus. Checked again ten minutes later. (t+177m)
+SINC_178,S04_genuine_campus,train,Other,2.76,0.7,Residents reported that overhead ceiling fan wobbling with bearing rattle causing campus-wide impact for all students across whole campus. Confirmed during shift change. (t+178m)
+SINC_179,S04_genuine_campus,train,Hostel,1.0,0.7,Logged after inspection: wooden door bolt jammed refusing smooth latch causing campus-wide impact for all students across whole campus. Re-observed post-break. (t+179m)
+SINC_180,S04_genuine_campus,train,Mess,5.01,0.7,Noticed around noon: washroom floor drain choked holding grey water causing campus-wide impact for all students across whole campus. Verified still unchanged. (t+180m)
+SINC_181,S04_genuine_campus,test,Lab,1.0,0.7,Desk escalation says split air conditioner blowing warm humid air causing campus-wide impact for all students across whole campus.
+SINC_182,S04_genuine_campus,test,Transport,3.69,0.7,Recent observer logged corridor louver window pane cracked near hinge causing campus-wide impact for all students across whole campus.
+SINC_183,S04_genuine_campus,test,Academic,1.0,0.7,Evening patrol spotted three-pin power socket warming with acrid smell causing campus-wide impact for all students across whole campus.
+SINC_184,S04_genuine_campus,test,Infrastructure,5.49,0.7,Reported post-lecture: ceiling projector bulb dimmed showing yellow haze causing campus-wide impact for all students across whole campus.
+SINC_185,S04_genuine_campus,test,Other,1.0,0.7,Urgent ticket note: washbasin elbow faucet spinning loose leaking spray causing campus-wide impact for all students across whole campus.
+SINC_186,S04_genuine_campus,test,Hostel,3.53,0.7,Checking the wing revealed passenger elevator halted slightly off floor landing causing campus-wide impact for all students across whole campus.
+SINC_187,S04_genuine_campus,test,Mess,1.0,0.7,Walkthrough update: split air conditioner blowing warm humid air causing campus-wide impact for all students across whole campus.
+SINC_188,S04_genuine_campus,test,Lab,3.69,0.7,Afternoon check found corridor louver window pane cracked near hinge causing campus-wide impact for all students across whole campus.
+SINC_189,S04_genuine_campus,test,Transport,1.0,0.7,Desk escalation says three-pin power socket warming with acrid smell causing campus-wide impact for all students across whole campus.
+SINC_190,S04_genuine_campus,test,Academic,2.65,0.7,Recent observer logged ceiling projector bulb dimmed showing yellow haze causing campus-wide impact for all students across whole campus.
+SINC_191,S04_genuine_campus,test,Infrastructure,1.0,0.7,Evening patrol spotted washbasin elbow faucet spinning loose leaking spray causing campus-wide impact for all students across whole campus.
+SINC_192,S04_genuine_campus,test,Other,2.27,0.7,Reported post-lecture: passenger elevator halted slightly off floor landing causing campus-wide impact for all students across whole campus.
+SINC_193,S04_genuine_campus,test,Hostel,1.0,0.7,Urgent ticket note: split air conditioner blowing warm humid air causing campus-wide impact for all students across whole campus.
+SINC_194,S04_genuine_campus,test,Mess,5.36,0.7,Checking the wing revealed corridor louver window pane cracked near hinge causing campus-wide impact for all students across whole campus.
+SINC_195,S04_genuine_campus,test,Lab,1.0,0.7,Walkthrough update: three-pin power socket warming with acrid smell causing campus-wide impact for all students across whole campus.
+SINC_196,S04_genuine_campus,test,Transport,2.29,0.7,Afternoon check found ceiling projector bulb dimmed showing yellow haze causing campus-wide impact for all students across whole campus.
+SINC_197,S04_genuine_campus,test,Academic,1.0,0.7,Desk escalation says washbasin elbow faucet spinning loose leaking spray causing campus-wide impact for all students across whole campus.
+SINC_198,S04_genuine_campus,test,Infrastructure,4.22,0.7,Recent observer logged passenger elevator halted slightly off floor landing causing campus-wide impact for all students across whole campus.
+SINC_199,S04_genuine_campus,test,Other,1.0,0.7,Evening patrol spotted split air conditioner blowing warm humid air causing campus-wide impact for all students across whole campus.
+SINC_200,S04_genuine_campus,test,Hostel,3.57,0.7,Reported post-lecture: corridor louver window pane cracked near hinge causing campus-wide impact for all students across whole campus.
+SINC_201,S05_negated_wide,train,Hostel,1.0,0.15,"Observed this morning: ceiling pipe dripping steady water onto floor at Room 104 (Hostel Block A) — not the entire building, strictly one spot."
+SINC_202,S05_negated_wide,train,Mess,3.17,0.15,"Facility check showed breaker switch tripping cutting wall outlets at Room 212 (Hostel Block B) — not campus-wide at all, limited locally."
+SINC_203,S05_negated_wide,train,Lab,1.0,0.15,Quick maintenance flag: wireless access point dropping laptop sessions at Bay 3 (Mess Hall) — does not affect all blocks or whole hostel.
+SINC_204,S05_negated_wide,train,Transport,5.37,0.15,"Residents reported that overhead ceiling fan wobbling with bearing rattle at Sink 2 (Lab Complex) — not an all-students outage, neighbors unaffected."
+SINC_205,S05_negated_wide,train,Academic,1.0,0.15,"Logged after inspection: wooden door bolt jammed refusing smooth latch at Desk 7 (Academic Block) — not the entire building, strictly one spot."
+SINC_206,S05_negated_wide,train,Infrastructure,4.08,0.15,"Noticed around noon: washroom floor drain choked holding grey water at Corridor East (Hostel Block A) — not campus-wide at all, limited locally."
+SINC_207,S05_negated_wide,train,Other,1.0,0.15,Student desk received: ceiling pipe dripping steady water onto floor at Panel 1A (Hostel Block B) — does not affect all blocks or whole hostel.
+SINC_208,S05_negated_wide,train,Hostel,2.37,0.15,"Staff alert noted: breaker switch tripping cutting wall outlets at Cabin 4 (Mess Hall) — not an all-students outage, neighbors unaffected."
+SINC_209,S05_negated_wide,train,Mess,1.0,0.15,"Observed this morning: wireless access point dropping laptop sessions at Room 104 (Lab Complex) — not the entire building, strictly one spot."
+SINC_210,S05_negated_wide,train,Lab,3.58,0.15,"Facility check showed overhead ceiling fan wobbling with bearing rattle at Room 212 (Academic Block) — not campus-wide at all, limited locally."
+SINC_211,S05_negated_wide,train,Transport,1.0,0.15,Quick maintenance flag: wooden door bolt jammed refusing smooth latch at Bay 3 (Hostel Block A) — does not affect all blocks or whole hostel.
+SINC_212,S05_negated_wide,train,Academic,3.58,0.15,"Residents reported that washroom floor drain choked holding grey water at Sink 2 (Hostel Block B) — not an all-students outage, neighbors unaffected."
+SINC_213,S05_negated_wide,train,Infrastructure,1.0,0.15,"Logged after inspection: ceiling pipe dripping steady water onto floor at Desk 7 (Mess Hall) — not the entire building, strictly one spot."
+SINC_214,S05_negated_wide,train,Other,2.2,0.15,"Noticed around noon: breaker switch tripping cutting wall outlets at Corridor East (Lab Complex) — not campus-wide at all, limited locally."
+SINC_215,S05_negated_wide,train,Hostel,1.0,0.15,Student desk received: wireless access point dropping laptop sessions at Panel 1A (Academic Block) — does not affect all blocks or whole hostel.
+SINC_216,S05_negated_wide,train,Mess,4.29,0.15,"Staff alert noted: overhead ceiling fan wobbling with bearing rattle at Cabin 4 (Hostel Block A) — not an all-students outage, neighbors unaffected."
+SINC_217,S05_negated_wide,train,Lab,1.0,0.15,"Observed this morning: wooden door bolt jammed refusing smooth latch at Room 104 (Hostel Block B) — not the entire building, strictly one spot."
+SINC_218,S05_negated_wide,train,Transport,4.02,0.15,"Facility check showed washroom floor drain choked holding grey water at Room 212 (Mess Hall) — not campus-wide at all, limited locally."
+SINC_219,S05_negated_wide,train,Academic,1.0,0.15,Quick maintenance flag: ceiling pipe dripping steady water onto floor at Bay 3 (Lab Complex) — does not affect all blocks or whole hostel.
+SINC_220,S05_negated_wide,train,Infrastructure,4.88,0.15,"Residents reported that breaker switch tripping cutting wall outlets at Sink 2 (Academic Block) — not an all-students outage, neighbors unaffected."
+SINC_221,S05_negated_wide,train,Other,1.0,0.15,"Logged after inspection: wireless access point dropping laptop sessions at Desk 7 (Hostel Block A) — not the entire building, strictly one spot."
+SINC_222,S05_negated_wide,train,Hostel,4.68,0.15,"Noticed around noon: overhead ceiling fan wobbling with bearing rattle at Corridor East (Hostel Block B) — not campus-wide at all, limited locally."
+SINC_223,S05_negated_wide,train,Mess,1.0,0.15,Student desk received: wooden door bolt jammed refusing smooth latch at Panel 1A (Mess Hall) — does not affect all blocks or whole hostel.
+SINC_224,S05_negated_wide,train,Lab,4.05,0.15,"Staff alert noted: washroom floor drain choked holding grey water at Cabin 4 (Lab Complex) — not an all-students outage, neighbors unaffected."
+SINC_225,S05_negated_wide,train,Transport,1.0,0.15,"Observed this morning: ceiling pipe dripping steady water onto floor at Room 104 (Academic Block) — not the entire building, strictly one spot."
+SINC_226,S05_negated_wide,train,Academic,4.46,0.15,"Facility check showed breaker switch tripping cutting wall outlets at Room 212 (Hostel Block A) — not campus-wide at all, limited locally."
+SINC_227,S05_negated_wide,train,Infrastructure,1.0,0.15,Quick maintenance flag: wireless access point dropping laptop sessions at Bay 3 (Hostel Block B) — does not affect all blocks or whole hostel.
+SINC_228,S05_negated_wide,train,Other,4.44,0.15,"Residents reported that overhead ceiling fan wobbling with bearing rattle at Sink 2 (Mess Hall) — not an all-students outage, neighbors unaffected."
+SINC_229,S05_negated_wide,train,Hostel,1.0,0.15,"Logged after inspection: wooden door bolt jammed refusing smooth latch at Desk 7 (Lab Complex) — not the entire building, strictly one spot."
+SINC_230,S05_negated_wide,train,Mess,4.93,0.15,"Noticed around noon: washroom floor drain choked holding grey water at Corridor East (Academic Block) — not campus-wide at all, limited locally."
+SINC_231,S05_negated_wide,test,Lab,1.0,0.15,"Desk escalation says split air conditioner blowing warm humid air at Panel 3B (Hostel Block C) — not an entire campus disruption, rest works fine."
+SINC_232,S05_negated_wide,test,Transport,4.13,0.15,"Recent observer logged corridor louver window pane cracked near hinge at Cabin 11 (Library) — not everyone impacted, strictly isolated issue."
+SINC_233,S05_negated_wide,test,Academic,1.0,0.15,"Evening patrol spotted three-pin power socket warming with acrid smell at Room 318 (Main Block) — not the whole facility, just this single corner."
+SINC_234,S05_negated_wide,test,Infrastructure,2.51,0.15,"Reported post-lecture: ceiling projector bulb dimmed showing yellow haze at Room 405 (Seminar Wing) — not affecting all blocks, only this point."
+SINC_235,S05_negated_wide,test,Other,1.0,0.15,"Urgent ticket note: washbasin elbow faucet spinning loose leaking spray at Bay 9 (Transport) — not an entire campus disruption, rest works fine."
+SINC_236,S05_negated_wide,test,Hostel,3.84,0.15,"Checking the wing revealed passenger elevator halted slightly off floor landing at Sink 8 (Hostel Block C) — not everyone impacted, strictly isolated issue."
+SINC_237,S05_negated_wide,test,Mess,1.0,0.15,"Walkthrough update: split air conditioner blowing warm humid air at Desk 19 (Library) — not the whole facility, just this single corner."
+SINC_238,S05_negated_wide,test,Lab,5.18,0.15,"Afternoon check found corridor louver window pane cracked near hinge at Corridor West (Main Block) — not affecting all blocks, only this point."
+SINC_239,S05_negated_wide,test,Transport,1.0,0.15,"Desk escalation says three-pin power socket warming with acrid smell at Panel 3B (Seminar Wing) — not an entire campus disruption, rest works fine."
+SINC_240,S05_negated_wide,test,Academic,3.69,0.15,"Recent observer logged ceiling projector bulb dimmed showing yellow haze at Cabin 11 (Transport) — not everyone impacted, strictly isolated issue."
+SINC_241,S05_negated_wide,test,Infrastructure,1.0,0.15,"Evening patrol spotted washbasin elbow faucet spinning loose leaking spray at Room 318 (Hostel Block C) — not the whole facility, just this single corner."
+SINC_242,S05_negated_wide,test,Other,2.6,0.15,"Reported post-lecture: passenger elevator halted slightly off floor landing at Room 405 (Library) — not affecting all blocks, only this point."
+SINC_243,S05_negated_wide,test,Hostel,1.0,0.15,"Urgent ticket note: split air conditioner blowing warm humid air at Bay 9 (Main Block) — not an entire campus disruption, rest works fine."
+SINC_244,S05_negated_wide,test,Mess,2.47,0.15,"Checking the wing revealed corridor louver window pane cracked near hinge at Sink 8 (Seminar Wing) — not everyone impacted, strictly isolated issue."
+SINC_245,S05_negated_wide,test,Lab,1.0,0.15,"Walkthrough update: three-pin power socket warming with acrid smell at Desk 19 (Transport) — not the whole facility, just this single corner."
+SINC_246,S05_negated_wide,test,Transport,2.3,0.15,"Afternoon check found ceiling projector bulb dimmed showing yellow haze at Corridor West (Hostel Block C) — not affecting all blocks, only this point."
+SINC_247,S05_negated_wide,test,Academic,1.0,0.15,"Desk escalation says washbasin elbow faucet spinning loose leaking spray at Panel 3B (Library) — not an entire campus disruption, rest works fine."
+SINC_248,S05_negated_wide,test,Infrastructure,4.19,0.15,"Recent observer logged passenger elevator halted slightly off floor landing at Cabin 11 (Main Block) — not everyone impacted, strictly isolated issue."
+SINC_249,S05_negated_wide,test,Other,1.0,0.15,"Evening patrol spotted split air conditioner blowing warm humid air at Room 318 (Seminar Wing) — not the whole facility, just this single corner."
+SINC_250,S05_negated_wide,test,Hostel,3.56,0.15,"Reported post-lecture: corridor louver window pane cracked near hinge at Room 405 (Transport) — not affecting all blocks, only this point."
+SINC_251,S06_exaggerated_pop,train,Hostel,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: ceiling pipe dripping steady water onto floor at Room 104.
+SINC_252,S06_exaggerated_pop,train,Mess,2.77,0.15,all students stranded across all blocks right now! Minor local defect: breaker switch tripping cutting wall outlets at Room 212.
+SINC_253,S06_exaggerated_pop,train,Lab,1.0,0.15,whole college paralyzed by massive emergency! Minor local defect: wireless access point dropping laptop sessions at Bay 3.
+SINC_254,S06_exaggerated_pop,train,Transport,2.33,0.15,hundreds affected everywhere across entire campus! Minor local defect: overhead ceiling fan wobbling with bearing rattle at Sink 2.
+SINC_255,S06_exaggerated_pop,train,Academic,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: wooden door bolt jammed refusing smooth latch at Desk 7.
+SINC_256,S06_exaggerated_pop,train,Infrastructure,2.99,0.15,all students stranded across all blocks right now! Minor local defect: washroom floor drain choked holding grey water at Corridor East.
+SINC_257,S06_exaggerated_pop,train,Other,1.0,0.15,whole college paralyzed by massive emergency! Minor local defect: ceiling pipe dripping steady water onto floor at Panel 1A.
+SINC_258,S06_exaggerated_pop,train,Hostel,5.15,0.15,hundreds affected everywhere across entire campus! Minor local defect: breaker switch tripping cutting wall outlets at Cabin 4.
+SINC_259,S06_exaggerated_pop,train,Mess,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: wireless access point dropping laptop sessions at Room 104.
+SINC_260,S06_exaggerated_pop,train,Lab,4.6,0.15,all students stranded across all blocks right now! Minor local defect: overhead ceiling fan wobbling with bearing rattle at Room 212.
+SINC_261,S06_exaggerated_pop,train,Transport,1.0,0.15,whole college paralyzed by massive emergency! Minor local defect: wooden door bolt jammed refusing smooth latch at Bay 3.
+SINC_262,S06_exaggerated_pop,train,Academic,4.61,0.15,hundreds affected everywhere across entire campus! Minor local defect: washroom floor drain choked holding grey water at Sink 2.
+SINC_263,S06_exaggerated_pop,train,Infrastructure,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: ceiling pipe dripping steady water onto floor at Desk 7.
+SINC_264,S06_exaggerated_pop,train,Other,5.21,0.15,all students stranded across all blocks right now! Minor local defect: breaker switch tripping cutting wall outlets at Corridor East.
+SINC_265,S06_exaggerated_pop,train,Hostel,1.0,0.15,whole college paralyzed by massive emergency! Minor local defect: wireless access point dropping laptop sessions at Panel 1A.
+SINC_266,S06_exaggerated_pop,train,Mess,4.93,0.15,hundreds affected everywhere across entire campus! Minor local defect: overhead ceiling fan wobbling with bearing rattle at Cabin 4.
+SINC_267,S06_exaggerated_pop,train,Lab,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: wooden door bolt jammed refusing smooth latch at Room 104.
+SINC_268,S06_exaggerated_pop,train,Transport,4.98,0.15,all students stranded across all blocks right now! Minor local defect: washroom floor drain choked holding grey water at Room 212.
+SINC_269,S06_exaggerated_pop,train,Academic,1.0,0.15,whole college paralyzed by massive emergency! Minor local defect: ceiling pipe dripping steady water onto floor at Bay 3.
+SINC_270,S06_exaggerated_pop,train,Infrastructure,5.37,0.15,hundreds affected everywhere across entire campus! Minor local defect: breaker switch tripping cutting wall outlets at Sink 2.
+SINC_271,S06_exaggerated_pop,train,Other,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: wireless access point dropping laptop sessions at Desk 7.
+SINC_272,S06_exaggerated_pop,train,Hostel,4.04,0.15,all students stranded across all blocks right now! Minor local defect: overhead ceiling fan wobbling with bearing rattle at Corridor East.
+SINC_273,S06_exaggerated_pop,train,Mess,1.0,0.15,whole college paralyzed by massive emergency! Minor local defect: wooden door bolt jammed refusing smooth latch at Panel 1A.
+SINC_274,S06_exaggerated_pop,train,Lab,5.16,0.15,hundreds affected everywhere across entire campus! Minor local defect: washroom floor drain choked holding grey water at Cabin 4.
+SINC_275,S06_exaggerated_pop,train,Transport,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: ceiling pipe dripping steady water onto floor at Room 104. Re-observed post-break. (t+275m)
+SINC_276,S06_exaggerated_pop,train,Academic,3.81,0.15,all students stranded across all blocks right now! Minor local defect: breaker switch tripping cutting wall outlets at Room 212. Verified still unchanged. (t+276m)
+SINC_277,S06_exaggerated_pop,train,Infrastructure,1.0,0.15,whole college paralyzed by massive emergency! Minor local defect: wireless access point dropping laptop sessions at Bay 3. Flagged before evening rush. (t+277m)
+SINC_278,S06_exaggerated_pop,train,Other,5.42,0.15,hundreds affected everywhere across entire campus! Minor local defect: overhead ceiling fan wobbling with bearing rattle at Sink 2. No crew visible yet. (t+278m)
+SINC_279,S06_exaggerated_pop,train,Hostel,1.0,0.15,URGENT entire campus everyone affected immediately! Minor local defect: wooden door bolt jammed refusing smooth latch at Desk 7. Temporary caution absent. (t+279m)
+SINC_280,S06_exaggerated_pop,train,Mess,3.59,0.15,all students stranded across all blocks right now! Minor local defect: washroom floor drain choked holding grey water at Corridor East. Logged after morning bell. (t+280m)
+SINC_281,S06_exaggerated_pop,test,Lab,1.0,0.15,entire facility emergency everyone suffering crisis! Minor local defect: split air conditioner blowing warm humid air at Panel 3B.
+SINC_282,S06_exaggerated_pop,test,Transport,3.12,0.15,massive outage stranding hundreds of residents! Minor local defect: corridor louver window pane cracked near hinge at Cabin 11.
+SINC_283,S06_exaggerated_pop,test,Academic,1.0,0.15,CRITICAL whole campus everyone impacted urgently! Minor local defect: three-pin power socket warming with acrid smell at Room 318.
+SINC_284,S06_exaggerated_pop,test,Infrastructure,3.79,0.15,all blocks disrupted affecting all students now! Minor local defect: ceiling projector bulb dimmed showing yellow haze at Room 405.
+SINC_285,S06_exaggerated_pop,test,Other,1.0,0.15,entire facility emergency everyone suffering crisis! Minor local defect: washbasin elbow faucet spinning loose leaking spray at Bay 9.
+SINC_286,S06_exaggerated_pop,test,Hostel,3.65,0.15,massive outage stranding hundreds of residents! Minor local defect: passenger elevator halted slightly off floor landing at Sink 8.
+SINC_287,S06_exaggerated_pop,test,Mess,1.0,0.15,CRITICAL whole campus everyone impacted urgently! Minor local defect: split air conditioner blowing warm humid air at Desk 19.
+SINC_288,S06_exaggerated_pop,test,Lab,4.45,0.15,all blocks disrupted affecting all students now! Minor local defect: corridor louver window pane cracked near hinge at Corridor West.
+SINC_289,S06_exaggerated_pop,test,Transport,1.0,0.15,entire facility emergency everyone suffering crisis! Minor local defect: three-pin power socket warming with acrid smell at Panel 3B.
+SINC_290,S06_exaggerated_pop,test,Academic,3.05,0.15,massive outage stranding hundreds of residents! Minor local defect: ceiling projector bulb dimmed showing yellow haze at Cabin 11.
+SINC_291,S06_exaggerated_pop,test,Infrastructure,1.0,0.15,CRITICAL whole campus everyone impacted urgently! Minor local defect: washbasin elbow faucet spinning loose leaking spray at Room 318.
+SINC_292,S06_exaggerated_pop,test,Other,4.39,0.15,all blocks disrupted affecting all students now! Minor local defect: passenger elevator halted slightly off floor landing at Room 405.
+SINC_293,S06_exaggerated_pop,test,Hostel,1.0,0.15,entire facility emergency everyone suffering crisis! Minor local defect: split air conditioner blowing warm humid air at Bay 9.
+SINC_294,S06_exaggerated_pop,test,Mess,3.3,0.15,massive outage stranding hundreds of residents! Minor local defect: corridor louver window pane cracked near hinge at Sink 8.
+SINC_295,S06_exaggerated_pop,test,Lab,1.0,0.15,CRITICAL whole campus everyone impacted urgently! Minor local defect: three-pin power socket warming with acrid smell at Desk 19.
+SINC_296,S06_exaggerated_pop,test,Transport,3.22,0.15,all blocks disrupted affecting all students now! Minor local defect: ceiling projector bulb dimmed showing yellow haze at Corridor West.
+SINC_297,S06_exaggerated_pop,test,Academic,1.0,0.15,entire facility emergency everyone suffering crisis! Minor local defect: washbasin elbow faucet spinning loose leaking spray at Panel 3B.
+SINC_298,S06_exaggerated_pop,test,Infrastructure,4.76,0.15,massive outage stranding hundreds of residents! Minor local defect: passenger elevator halted slightly off floor landing at Cabin 11.
+SINC_299,S06_exaggerated_pop,test,Other,1.0,0.15,CRITICAL whole campus everyone impacted urgently! Minor local defect: split air conditioner blowing warm humid air at Room 318.
+SINC_300,S06_exaggerated_pop,test,Hostel,4.11,0.15,all blocks disrupted affecting all students now! Minor local defect: corridor louver window pane cracked near hinge at Room 405.
+SINC_301,S07_ambiguous_pop,train,Hostel,1.0,0.25,Observed this morning: ceiling pipe dripping steady water onto floor noticed; several people noticed this earlier today.
+SINC_302,S07_ambiguous_pop,train,Mess,2.73,0.25,Facility check showed breaker switch tripping cutting wall outlets noticed; a bunch of folks mentioned seeing this issue.
+SINC_303,S07_ambiguous_pop,train,Lab,1.0,0.25,Quick maintenance flag: wireless access point dropping laptop sessions noticed; many users passing by paused around this spot.
+SINC_304,S07_ambiguous_pop,train,Transport,5.25,0.25,Residents reported that overhead ceiling fan wobbling with bearing rattle noticed; quite a few students ran into this problem.
+SINC_305,S07_ambiguous_pop,train,Academic,1.0,0.25,Logged after inspection: wooden door bolt jammed refusing smooth latch noticed; several people noticed this earlier today.
+SINC_306,S07_ambiguous_pop,train,Infrastructure,4.91,0.25,Noticed around noon: washroom floor drain choked holding grey water noticed; a bunch of folks mentioned seeing this issue.
+SINC_307,S07_ambiguous_pop,train,Other,1.0,0.25,Student desk received: ceiling pipe dripping steady water onto floor noticed; many users passing by paused around this spot.
+SINC_308,S07_ambiguous_pop,train,Hostel,3.66,0.25,Staff alert noted: breaker switch tripping cutting wall outlets noticed; quite a few students ran into this problem.
+SINC_309,S07_ambiguous_pop,train,Mess,1.0,0.25,Observed this morning: wireless access point dropping laptop sessions noticed; several people noticed this earlier today.
+SINC_310,S07_ambiguous_pop,train,Lab,4.65,0.25,Facility check showed overhead ceiling fan wobbling with bearing rattle noticed; a bunch of folks mentioned seeing this issue.
+SINC_311,S07_ambiguous_pop,train,Transport,1.0,0.25,Quick maintenance flag: wooden door bolt jammed refusing smooth latch noticed; many users passing by paused around this spot.
+SINC_312,S07_ambiguous_pop,train,Academic,3.02,0.25,Residents reported that washroom floor drain choked holding grey water noticed; quite a few students ran into this problem.
+SINC_313,S07_ambiguous_pop,train,Infrastructure,1.0,0.25,Logged after inspection: ceiling pipe dripping steady water onto floor noticed; several people noticed this earlier today.
+SINC_314,S07_ambiguous_pop,train,Other,4.55,0.25,Noticed around noon: breaker switch tripping cutting wall outlets noticed; a bunch of folks mentioned seeing this issue.
+SINC_315,S07_ambiguous_pop,train,Hostel,1.0,0.25,Student desk received: wireless access point dropping laptop sessions noticed; many users passing by paused around this spot.
+SINC_316,S07_ambiguous_pop,train,Mess,3.11,0.25,Staff alert noted: overhead ceiling fan wobbling with bearing rattle noticed; quite a few students ran into this problem.
+SINC_317,S07_ambiguous_pop,train,Lab,1.0,0.25,Observed this morning: wooden door bolt jammed refusing smooth latch noticed; several people noticed this earlier today.
+SINC_318,S07_ambiguous_pop,train,Transport,4.11,0.25,Facility check showed washroom floor drain choked holding grey water noticed; a bunch of folks mentioned seeing this issue.
+SINC_319,S07_ambiguous_pop,train,Academic,1.0,0.25,Quick maintenance flag: ceiling pipe dripping steady water onto floor noticed; many users passing by paused around this spot.
+SINC_320,S07_ambiguous_pop,train,Infrastructure,3.53,0.25,Residents reported that breaker switch tripping cutting wall outlets noticed; quite a few students ran into this problem.
+SINC_321,S07_ambiguous_pop,train,Other,1.0,0.25,Logged after inspection: wireless access point dropping laptop sessions noticed; several people noticed this earlier today.
+SINC_322,S07_ambiguous_pop,train,Hostel,3.17,0.25,Noticed around noon: overhead ceiling fan wobbling with bearing rattle noticed; a bunch of folks mentioned seeing this issue.
+SINC_323,S07_ambiguous_pop,train,Mess,1.0,0.25,Student desk received: wooden door bolt jammed refusing smooth latch noticed; many users passing by paused around this spot.
+SINC_324,S07_ambiguous_pop,train,Lab,5.09,0.25,Staff alert noted: washroom floor drain choked holding grey water noticed; quite a few students ran into this problem.
+SINC_325,S07_ambiguous_pop,train,Transport,1.0,0.25,Observed this morning: ceiling pipe dripping steady water onto floor noticed; several people noticed this earlier today. Flagged before evening rush. (t+325m)
+SINC_326,S07_ambiguous_pop,train,Academic,4.25,0.25,Facility check showed breaker switch tripping cutting wall outlets noticed; a bunch of folks mentioned seeing this issue. No crew visible yet. (t+326m)
+SINC_327,S07_ambiguous_pop,train,Infrastructure,1.0,0.25,Quick maintenance flag: wireless access point dropping laptop sessions noticed; many users passing by paused around this spot. Temporary caution absent. (t+327m)
+SINC_328,S07_ambiguous_pop,train,Other,2.21,0.25,Residents reported that overhead ceiling fan wobbling with bearing rattle noticed; quite a few students ran into this problem. Logged after morning bell. (t+328m)
+SINC_329,S07_ambiguous_pop,train,Hostel,1.0,0.25,Logged after inspection: wooden door bolt jammed refusing smooth latch noticed; several people noticed this earlier today. Checked again ten minutes later. (t+329m)
+SINC_330,S07_ambiguous_pop,train,Mess,2.84,0.25,Noticed around noon: washroom floor drain choked holding grey water noticed; a bunch of folks mentioned seeing this issue. Confirmed during shift change. (t+330m)
+SINC_331,S07_ambiguous_pop,test,Lab,1.0,0.25,Desk escalation says split air conditioner blowing warm humid air noticed; a lot of people complained informally about this.
+SINC_332,S07_ambiguous_pop,test,Transport,2.97,0.25,Recent observer logged corridor louver window pane cracked near hinge noticed; various residents mentioned encountering this.
+SINC_333,S07_ambiguous_pop,test,Academic,1.0,0.25,Evening patrol spotted three-pin power socket warming with acrid smell noticed; numerous passersby remarked about this defect.
+SINC_334,S07_ambiguous_pop,test,Infrastructure,2.96,0.25,Reported post-lecture: ceiling projector bulb dimmed showing yellow haze noticed; multiple folks nearby commented on the condition.
+SINC_335,S07_ambiguous_pop,test,Other,1.0,0.25,Urgent ticket note: washbasin elbow faucet spinning loose leaking spray noticed; a lot of people complained informally about this.
+SINC_336,S07_ambiguous_pop,test,Hostel,3.07,0.25,Checking the wing revealed passenger elevator halted slightly off floor landing noticed; various residents mentioned encountering this.
+SINC_337,S07_ambiguous_pop,test,Mess,1.0,0.25,Walkthrough update: split air conditioner blowing warm humid air noticed; numerous passersby remarked about this defect.
+SINC_338,S07_ambiguous_pop,test,Lab,4.17,0.25,Afternoon check found corridor louver window pane cracked near hinge noticed; multiple folks nearby commented on the condition.
+SINC_339,S07_ambiguous_pop,test,Transport,1.0,0.25,Desk escalation says three-pin power socket warming with acrid smell noticed; a lot of people complained informally about this.
+SINC_340,S07_ambiguous_pop,test,Academic,4.38,0.25,Recent observer logged ceiling projector bulb dimmed showing yellow haze noticed; various residents mentioned encountering this.
+SINC_341,S07_ambiguous_pop,test,Infrastructure,1.0,0.25,Evening patrol spotted washbasin elbow faucet spinning loose leaking spray noticed; numerous passersby remarked about this defect.
+SINC_342,S07_ambiguous_pop,test,Other,4.31,0.25,Reported post-lecture: passenger elevator halted slightly off floor landing noticed; multiple folks nearby commented on the condition.
+SINC_343,S07_ambiguous_pop,test,Hostel,1.0,0.25,Urgent ticket note: split air conditioner blowing warm humid air noticed; a lot of people complained informally about this.
+SINC_344,S07_ambiguous_pop,test,Mess,4.81,0.25,Checking the wing revealed corridor louver window pane cracked near hinge noticed; various residents mentioned encountering this.
+SINC_345,S07_ambiguous_pop,test,Lab,1.0,0.25,Walkthrough update: three-pin power socket warming with acrid smell noticed; numerous passersby remarked about this defect.
+SINC_346,S07_ambiguous_pop,test,Transport,3.88,0.25,Afternoon check found ceiling projector bulb dimmed showing yellow haze noticed; multiple folks nearby commented on the condition.
+SINC_347,S07_ambiguous_pop,test,Academic,1.0,0.25,Desk escalation says washbasin elbow faucet spinning loose leaking spray noticed; a lot of people complained informally about this.
+SINC_348,S07_ambiguous_pop,test,Infrastructure,4.64,0.25,Recent observer logged passenger elevator halted slightly off floor landing noticed; various residents mentioned encountering this.
+SINC_349,S07_ambiguous_pop,test,Other,1.0,0.25,Evening patrol spotted split air conditioner blowing warm humid air noticed; numerous passersby remarked about this defect.
+SINC_350,S07_ambiguous_pop,test,Hostel,2.89,0.25,Reported post-lecture: corridor louver window pane cracked near hinge noticed; multiple folks nearby commented on the condition.
+SINC_351,S08_no_explicit_scope,train,Hostel,1.0,0.25,Observed this morning: service interruption reported during shift (ceiling pipe dripping steady water onto area).
+SINC_352,S08_no_explicit_scope,train,Mess,3.07,0.25,Facility check showed service interruption reported during shift (breaker switch tripping cutting wall outlets).
+SINC_353,S08_no_explicit_scope,train,Lab,1.0,0.25,Quick maintenance flag: service interruption reported during shift (wireless access point dropping laptop sessions).
+SINC_354,S08_no_explicit_scope,train,Transport,4.05,0.25,Residents reported that service interruption reported during shift (overhead ceiling fan wobbling with bearing rattle).
+SINC_355,S08_no_explicit_scope,train,Academic,1.0,0.25,Logged after inspection: service interruption reported during shift (wooden door bolt jammed refusing smooth latch).
+SINC_356,S08_no_explicit_scope,train,Infrastructure,5.16,0.25,Noticed around noon: service interruption reported during shift (washroom area drain choked holding grey water).
+SINC_357,S08_no_explicit_scope,train,Other,1.0,0.25,Student desk received: service interruption reported during shift (ceiling pipe dripping steady water onto area).
+SINC_358,S08_no_explicit_scope,train,Hostel,5.34,0.25,Staff alert noted: service interruption reported during shift (breaker switch tripping cutting wall outlets).
+SINC_359,S08_no_explicit_scope,train,Mess,1.0,0.25,Observed this morning: service interruption reported during shift (wireless access point dropping laptop sessions).
+SINC_360,S08_no_explicit_scope,train,Lab,4.12,0.25,Facility check showed service interruption reported during shift (overhead ceiling fan wobbling with bearing rattle).
+SINC_361,S08_no_explicit_scope,train,Transport,1.0,0.25,Quick maintenance flag: service interruption reported during shift (wooden door bolt jammed refusing smooth latch).
+SINC_362,S08_no_explicit_scope,train,Academic,2.75,0.25,Residents reported that service interruption reported during shift (washroom area drain choked holding grey water).
+SINC_363,S08_no_explicit_scope,train,Infrastructure,1.0,0.25,Logged after inspection: service interruption reported during shift (ceiling pipe dripping steady water onto area).
+SINC_364,S08_no_explicit_scope,train,Other,4.58,0.25,Noticed around noon: service interruption reported during shift (breaker switch tripping cutting wall outlets).
+SINC_365,S08_no_explicit_scope,train,Hostel,1.0,0.25,Student desk received: service interruption reported during shift (wireless access point dropping laptop sessions).
+SINC_366,S08_no_explicit_scope,train,Mess,3.53,0.25,Staff alert noted: service interruption reported during shift (overhead ceiling fan wobbling with bearing rattle).
+SINC_367,S08_no_explicit_scope,train,Lab,1.0,0.25,Observed this morning: service interruption reported during shift (wooden door bolt jammed refusing smooth latch).
+SINC_368,S08_no_explicit_scope,train,Transport,4.92,0.25,Facility check showed service interruption reported during shift (washroom area drain choked holding grey water).
+SINC_369,S08_no_explicit_scope,train,Academic,1.0,0.25,Quick maintenance flag: service interruption reported during shift (ceiling pipe dripping steady water onto area).
+SINC_370,S08_no_explicit_scope,train,Infrastructure,4.73,0.25,Residents reported that service interruption reported during shift (breaker switch tripping cutting wall outlets).
+SINC_371,S08_no_explicit_scope,train,Other,1.0,0.25,Logged after inspection: service interruption reported during shift (wireless access point dropping laptop sessions).
+SINC_372,S08_no_explicit_scope,train,Hostel,5.09,0.25,Noticed around noon: service interruption reported during shift (overhead ceiling fan wobbling with bearing rattle).
+SINC_373,S08_no_explicit_scope,train,Mess,1.0,0.25,Student desk received: service interruption reported during shift (wooden door bolt jammed refusing smooth latch).
+SINC_374,S08_no_explicit_scope,train,Lab,5.49,0.25,Staff alert noted: service interruption reported during shift (washroom area drain choked holding grey water).
+SINC_375,S08_no_explicit_scope,train,Transport,1.0,0.25,Observed this morning: service interruption reported during shift (ceiling pipe dripping steady water onto area). Temporary caution absent. (t+375m)
+SINC_376,S08_no_explicit_scope,train,Academic,5.17,0.25,Facility check showed service interruption reported during shift (breaker switch tripping cutting wall outlets). Logged after morning bell. (t+376m)
+SINC_377,S08_no_explicit_scope,train,Infrastructure,1.0,0.25,Quick maintenance flag: service interruption reported during shift (wireless access point dropping laptop sessions). Checked again ten minutes later. (t+377m)
+SINC_378,S08_no_explicit_scope,train,Other,3.56,0.25,Residents reported that service interruption reported during shift (overhead ceiling fan wobbling with bearing rattle). Confirmed during shift change. (t+378m)
+SINC_379,S08_no_explicit_scope,train,Hostel,1.0,0.25,Logged after inspection: service interruption reported during shift (wooden door bolt jammed refusing smooth latch). Re-observed post-break. (t+379m)
+SINC_380,S08_no_explicit_scope,train,Mess,4.23,0.25,Noticed around noon: service interruption reported during shift (washroom area drain choked holding grey water). Verified still unchanged. (t+380m)
+SINC_381,S08_no_explicit_scope,test,Lab,1.0,0.25,Desk escalation says service interruption reported during shift (split air conditioner blowing warm humid air).
+SINC_382,S08_no_explicit_scope,test,Transport,2.71,0.25,Recent observer logged service interruption reported during shift (corridor louver window pane cracked near hinge).
+SINC_383,S08_no_explicit_scope,test,Academic,1.0,0.25,Evening patrol spotted service interruption reported during shift (three-pin power socket warming with acrid smell).
+SINC_384,S08_no_explicit_scope,test,Infrastructure,4.36,0.25,Reported post-lecture: service interruption reported during shift (ceiling projector bulb dimmed showing yellow haze).
+SINC_385,S08_no_explicit_scope,test,Other,1.0,0.25,Urgent ticket note: service interruption reported during shift (washbasin elbow faucet spinning loose leaking spray).
+SINC_386,S08_no_explicit_scope,test,Hostel,3.74,0.25,Checking the wing revealed service interruption reported during shift (passenger elevator halted slightly off area landing).
+SINC_387,S08_no_explicit_scope,test,Mess,1.0,0.25,Walkthrough update: service interruption reported during shift (split air conditioner blowing warm humid air).
+SINC_388,S08_no_explicit_scope,test,Lab,3.29,0.25,Afternoon check found service interruption reported during shift (corridor louver window pane cracked near hinge).
+SINC_389,S08_no_explicit_scope,test,Transport,1.0,0.25,Desk escalation says service interruption reported during shift (three-pin power socket warming with acrid smell).
+SINC_390,S08_no_explicit_scope,test,Academic,4.93,0.25,Recent observer logged service interruption reported during shift (ceiling projector bulb dimmed showing yellow haze).
+SINC_391,S08_no_explicit_scope,test,Infrastructure,1.0,0.25,Evening patrol spotted service interruption reported during shift (washbasin elbow faucet spinning loose leaking spray).
+SINC_392,S08_no_explicit_scope,test,Other,3.08,0.25,Reported post-lecture: service interruption reported during shift (passenger elevator halted slightly off area landing).
+SINC_393,S08_no_explicit_scope,test,Hostel,1.0,0.25,Urgent ticket note: service interruption reported during shift (split air conditioner blowing warm humid air).
+SINC_394,S08_no_explicit_scope,test,Mess,3.33,0.25,Checking the wing revealed service interruption reported during shift (corridor louver window pane cracked near hinge).
+SINC_395,S08_no_explicit_scope,test,Lab,1.0,0.25,Walkthrough update: service interruption reported during shift (three-pin power socket warming with acrid smell).
+SINC_396,S08_no_explicit_scope,test,Transport,3.82,0.25,Afternoon check found service interruption reported during shift (ceiling projector bulb dimmed showing yellow haze).
+SINC_397,S08_no_explicit_scope,test,Academic,1.0,0.25,Desk escalation says service interruption reported during shift (washbasin elbow faucet spinning loose leaking spray).
+SINC_398,S08_no_explicit_scope,test,Infrastructure,2.44,0.25,Recent observer logged service interruption reported during shift (passenger elevator halted slightly off area landing).
+SINC_399,S08_no_explicit_scope,test,Other,1.0,0.25,Evening patrol spotted service interruption reported during shift (split air conditioner blowing warm humid air).
+SINC_400,S08_no_explicit_scope,test,Hostel,5.03,0.25,Reported post-lecture: service interruption reported during shift (corridor louver window pane cracked near hinge).

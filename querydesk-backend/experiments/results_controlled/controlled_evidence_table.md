@@ -1,0 +1,10 @@
+# Controlled Robustness Evidence Table (Shortcut-Free Challenge Suite)
+
+> **Separate Controlled Suite Notice:** Kept strictly separate from `results_expanded/expanded_evidence_table.md`. All records are **synthetic controlled challenge cases** (seed `20261229`). Zero repeated-seed inflation; all CIs use paired incident/pair-level bootstrap.
+
+| Research Question | Controlled Finding | Evidence Status | Key Limitation Exposed |
+|---|---|---|---|
+| **Dependency (shortcut-free)** | `sem+loc+sub (csv)`: PR-AUC `0.8835`, F1 `0.7573` vs. `lex_temp`: PR-AUC `0.3748`, F1 `0.6062` (regex-only: `0.7660`). | Controlled Synthetic | Look at `D01` (`same loc+sub+issue, diff inc`): ALL estimators suffer high FPR when metadata collides! |
+| **EN–Tanglish cross-lingual** | `D07 vs D08` PR-AUC: `lex_temp = 0.9954` (`F1 = 0.9750`) vs. `sem+loc+sub (csv) = 1.0000` (`F1 = 0.6885`, regex: `1.0000` / `F1 = 0.6667`). | Controlled Synthetic | Shared location/subunit tokens gave `lex_temp` near-perfect ranking on `D07 vs D08`; meanwhile `D07` recall dropped to `0.500–0.575` under MiniLM embeddings because English–Tanglish cosine similarity lags monolingual pairs. |
+| **Scope capping trade-off** | Overall MAE: `PROD` → `CAP` `Δ = -0.0484` `[-0.0655, -0.0319]` (excludes 0: `True`). | Controlled Synthetic | Cuts `S05` negated (`0.508→0.261`), `S06` exaggerated (`0.515→0.260`), and `S03` building (`0.200→0.075`) MAE, **but** suppresses `S04` genuine campus-wide incidents (`0.000→0.275`, `100%` suppressed). |
+| **SLA aging across horizons** | `CONTINUOUS_BOUNDED` caps aging at `<= 0.7000` (vs. `STEP` up to `27.98` at `672h`), removes the `0.2333` jump at `B = 0.55`, lowers safety mean rank at **all 5 horizons** (`6.57→6.29` at `24h`, `9.00→6.71` at `336h`, `11.29→9.86` at `672h`), and improves `PWAcc` at **`672h` (`+0.0333`, 95% CI `[+0.0034, +0.0767]`)**. | Controlled Synthetic | `Δ NDCG@5 = 0.0000` at all 5 horizons (top-5 stayed saturated with Critical incidents); `PWAcc` gain emerges only on multi-week (`336–672h`) backlogs. |
