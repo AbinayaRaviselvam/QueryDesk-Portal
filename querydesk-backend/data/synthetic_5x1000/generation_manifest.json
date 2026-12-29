@@ -1,0 +1,175 @@
+{
+  "datasets": [
+    {
+      "dataset_id": "dataset_01",
+      "seed": 20291001,
+      "month_window": "2026-01",
+      "n_complaints": 1000,
+      "n_incidents": 200,
+      "unique_descriptions": 1000,
+      "incident_split_counts": {
+        "test": 30,
+        "validation": 30,
+        "train": 140
+      },
+      "incident_split_leakage": 0,
+      "priority_counts": {
+        "Critical": 22,
+        "Low": 49,
+        "Medium": 76,
+        "High": 53
+      },
+      "style_counts": {
+        "incomplete": 85,
+        "informal": 197,
+        "typo": 84,
+        "abbrev": 114,
+        "formal": 212,
+        "dup": 30,
+        "coord": 110,
+        "tanglish": 168
+      },
+      "sha256_complaints_csv": "02d6735105daea0e",
+      "is_synthetic": true
+    },
+    {
+      "dataset_id": "dataset_02",
+      "seed": 20292002,
+      "month_window": "2026-02",
+      "n_complaints": 1000,
+      "n_incidents": 200,
+      "unique_descriptions": 1000,
+      "incident_split_counts": {
+        "test": 30,
+        "validation": 30,
+        "train": 140
+      },
+      "incident_split_leakage": 0,
+      "priority_counts": {
+        "Critical": 20,
+        "Medium": 89,
+        "Low": 43,
+        "High": 48
+      },
+      "style_counts": {
+        "abbrev": 108,
+        "informal": 185,
+        "formal": 200,
+        "dup": 30,
+        "coord": 110,
+        "incomplete": 107,
+        "tanglish": 158,
+        "typo": 102
+      },
+      "sha256_complaints_csv": "932faf2ce4e300fe",
+      "is_synthetic": true
+    },
+    {
+      "dataset_id": "dataset_03",
+      "seed": 20293003,
+      "month_window": "2026-03",
+      "n_complaints": 1000,
+      "n_incidents": 200,
+      "unique_descriptions": 1000,
+      "incident_split_counts": {
+        "test": 30,
+        "validation": 30,
+        "train": 140
+      },
+      "incident_split_leakage": 0,
+      "priority_counts": {
+        "Critical": 19,
+        "Medium": 67,
+        "High": 58,
+        "Low": 56
+      },
+      "style_counts": {
+        "formal": 206,
+        "informal": 197,
+        "incomplete": 99,
+        "abbrev": 102,
+        "dup": 30,
+        "coord": 110,
+        "tanglish": 147,
+        "typo": 109
+      },
+      "sha256_complaints_csv": "88afecd424e5128f",
+      "is_synthetic": true
+    },
+    {
+      "dataset_id": "dataset_04",
+      "seed": 20294004,
+      "month_window": "2026-04",
+      "n_complaints": 1000,
+      "n_incidents": 200,
+      "unique_descriptions": 1000,
+      "incident_split_counts": {
+        "test": 30,
+        "validation": 30,
+        "train": 140
+      },
+      "incident_split_leakage": 0,
+      "priority_counts": {
+        "Critical": 17,
+        "High": 67,
+        "Medium": 74,
+        "Low": 42
+      },
+      "style_counts": {
+        "informal": 193,
+        "formal": 218,
+        "abbrev": 109,
+        "typo": 80,
+        "tanglish": 149,
+        "dup": 30,
+        "coord": 110,
+        "incomplete": 111
+      },
+      "sha256_complaints_csv": "8cb609654c3fe75d",
+      "is_synthetic": true
+    },
+    {
+      "dataset_id": "dataset_05",
+      "seed": 20295005,
+      "month_window": "2026-05",
+      "n_complaints": 1000,
+      "n_incidents": 200,
+      "unique_descriptions": 1000,
+      "incident_split_counts": {
+        "test": 30,
+        "validation": 30,
+        "train": 140
+      },
+      "incident_split_leakage": 0,
+      "priority_counts": {
+        "Critical": 22,
+        "Low": 50,
+        "Medium": 73,
+        "High": 55
+      },
+      "style_counts": {
+        "abbrev": 106,
+        "incomplete": 101,
+        "tanglish": 156,
+        "formal": 221,
+        "dup": 30,
+        "coord": 110,
+        "informal": 190,
+        "typo": 86
+      },
+      "sha256_complaints_csv": "72b9c7144fd40fad",
+      "is_synthetic": true
+    }
+  ],
+  "hard_negatives": {
+    "HN1_pairs": 200,
+    "HN2_pairs": 200,
+    "HN3_pairs": 150,
+    "HN4_pairs": 150,
+    "HN5_pairs": 100,
+    "HN6_incidents": 100,
+    "HN7_incidents": 100,
+    "HN8_incidents": 100
+  },
+  "total_unique_texts_across_all": 6900
+}

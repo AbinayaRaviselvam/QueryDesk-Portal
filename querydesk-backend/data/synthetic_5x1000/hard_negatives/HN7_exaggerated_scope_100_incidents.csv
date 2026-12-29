@@ -1,0 +1,101 @@
+incident_id,category,n_eff,gt_scope,text
+HN7_001,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#1).
+HN7_002,Mess,2.84,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#2).
+HN7_003,Lab,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#3).
+HN7_004,Transport,2.35,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#4).
+HN7_005,Academic,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#5).
+HN7_006,Infrastructure,4.64,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#6).
+HN7_007,Other,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#7).
+HN7_008,Hostel,2.55,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#8).
+HN7_009,Mess,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#9).
+HN7_010,Lab,2.87,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#10).
+HN7_011,Transport,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#11).
+HN7_012,Academic,2.83,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#12).
+HN7_013,Infrastructure,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#13).
+HN7_014,Other,2.78,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#14).
+HN7_015,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#15).
+HN7_016,Mess,3.94,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#16).
+HN7_017,Lab,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#17).
+HN7_018,Transport,3.55,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#18).
+HN7_019,Academic,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#19).
+HN7_020,Infrastructure,2.94,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#20).
+HN7_021,Other,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#21).
+HN7_022,Hostel,3.95,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#22).
+HN7_023,Mess,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#23).
+HN7_024,Lab,2.76,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#24).
+HN7_025,Transport,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#25).
+HN7_026,Academic,2.94,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#26).
+HN7_027,Infrastructure,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#27).
+HN7_028,Other,2.82,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#28).
+HN7_029,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#29).
+HN7_030,Mess,3.28,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#30).
+HN7_031,Lab,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#31).
+HN7_032,Transport,4.12,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#32).
+HN7_033,Academic,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#33).
+HN7_034,Infrastructure,3.56,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#34).
+HN7_035,Other,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#35).
+HN7_036,Hostel,2.79,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#36).
+HN7_037,Mess,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#37).
+HN7_038,Lab,4.79,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#38).
+HN7_039,Transport,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#39).
+HN7_040,Academic,3.82,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#40).
+HN7_041,Infrastructure,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#41).
+HN7_042,Other,3.84,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#42).
+HN7_043,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#43).
+HN7_044,Mess,2.82,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#44).
+HN7_045,Lab,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#45).
+HN7_046,Transport,3.31,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#46).
+HN7_047,Academic,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#47).
+HN7_048,Infrastructure,4.03,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#48).
+HN7_049,Other,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#49).
+HN7_050,Hostel,2.92,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#50).
+HN7_051,Mess,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#51).
+HN7_052,Lab,4.68,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#52).
+HN7_053,Transport,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#53).
+HN7_054,Academic,4.38,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#54).
+HN7_055,Infrastructure,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#55).
+HN7_056,Other,3.37,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#56).
+HN7_057,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#57).
+HN7_058,Mess,2.57,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#58).
+HN7_059,Lab,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#59).
+HN7_060,Transport,3.23,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#60).
+HN7_061,Academic,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#61).
+HN7_062,Infrastructure,4.48,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#62).
+HN7_063,Other,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#63).
+HN7_064,Hostel,4.11,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#64).
+HN7_065,Mess,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#65).
+HN7_066,Lab,4.16,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#66).
+HN7_067,Transport,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#67).
+HN7_068,Academic,4.69,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#68).
+HN7_069,Infrastructure,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#69).
+HN7_070,Other,3.17,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#70).
+HN7_071,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#71).
+HN7_072,Mess,2.66,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#72).
+HN7_073,Lab,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#73).
+HN7_074,Transport,3.87,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#74).
+HN7_075,Academic,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#75).
+HN7_076,Infrastructure,3.68,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#76).
+HN7_077,Other,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#77).
+HN7_078,Hostel,2.85,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#78).
+HN7_079,Mess,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#79).
+HN7_080,Lab,2.77,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#80).
+HN7_081,Transport,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#81).
+HN7_082,Academic,2.42,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#82).
+HN7_083,Infrastructure,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#83).
+HN7_084,Other,3.7,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#84).
+HN7_085,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#85).
+HN7_086,Mess,3.68,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#86).
+HN7_087,Lab,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#87).
+HN7_088,Transport,3.89,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#88).
+HN7_089,Academic,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#89).
+HN7_090,Infrastructure,4.36,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#90).
+HN7_091,Other,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#91).
+HN7_092,Hostel,3.75,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#92).
+HN7_093,Mess,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: ceiling lamp flickering dimly in Unit 54 (#93).
+HN7_094,Lab,2.47,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: desk drawer runner jammed in Unit 65 (#94).
+HN7_095,Transport,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: door lock sticking firmly in Unit 76 (#95).
+HN7_096,Academic,2.28,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: network port dead zero link in Unit 87 (#96).
+HN7_097,Infrastructure,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: air vent rattling loudly in Unit 10 (#97).
+HN7_098,Other,2.46,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: water pipe weeping steadily in Unit 21 (#98).
+HN7_099,Hostel,1.0,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: breaker tripping on load in Unit 32 (#99).
+HN7_100,Mess,3.22,0.15,URGENT entire campus everyone affected all blocks! Minor local issue: window hinge loose on frame in Unit 43 (#100).

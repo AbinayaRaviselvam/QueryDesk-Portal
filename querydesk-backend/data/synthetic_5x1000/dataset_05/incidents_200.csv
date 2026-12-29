@@ -1,0 +1,201 @@
+incident_id,category,location,subunit,complaint_count,distinct_reporters,severity,urgency,safety_risk,ground_truth_scope,ground_truth_priority,ranking_relevance,scenario_type,split,is_synthetic
+D5_INC_001,Infrastructure,Central Plaza,Room 144C,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,test,True
+D5_INC_002,Infrastructure,Cedar Block,Bay 7C,1,1,Low,Medium,False,0.15,Low,0,standard_singleton,test,True
+D5_INC_003,Infrastructure,Central Plaza,Sink 4C,2,2,High,Low,False,0.25,Medium,1,same_loc_diff_issue,test,True
+D5_INC_004,Infrastructure,Plaza Kitchenette,,2,2,Medium,High,False,0.65,High,2,missing_subunit,validation,True
+D5_INC_005,Infrastructure,Ring Road Bay C,Counter 4C,3,3,Low,Low,False,0.65,Medium,1,dup_exact_like,validation,True
+D5_INC_006,Infrastructure,Heritage Stacks C,Room 144C,4,4,Low,High,False,0.35,Medium,1,coord_flood,validation,True
+D5_INC_007,Infrastructure,Colloquium Hall C,Bay 7C,4,4,Low,High,False,0.25,Medium,1,similar_diff_inc,train,True
+D5_INC_008,Infrastructure,Parking Deck C,Sink 4C,4,4,Low,Medium,False,0.15,Low,0,negated_scope,train,True
+D5_INC_009,Infrastructure,Central Plaza,Rack 9C,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D5_INC_010,Infrastructure,Cedar Block,Counter 4C,5,5,Medium,Medium,False,0.35,Medium,1,diff_vocab_same,train,True
+D5_INC_011,Infrastructure,Science Pavilion C5,Room 144C,5,5,Critical,Medium,False,0.15,High,2,en_tanglish_same,train,True
+D5_INC_012,Infrastructure,Plaza Kitchenette,Bay 7C,6,1,Medium,High,False,0.65,High,2,repeated_reporter,train,True
+D5_INC_013,Infrastructure,Ring Road Bay C,Sink 4C,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D5_INC_014,Infrastructure,Heritage Stacks C,Rack 9C,6,6,Medium,Medium,False,0.35,Medium,1,standard_multi,train,True
+D5_INC_015,Infrastructure,Colloquium Hall C,Counter 4C,7,7,High,High,False,0.25,High,2,similar_diff_inc,train,True
+D5_INC_016,Infrastructure,Parking Deck C,Room 144C,7,7,High,High,False,0.35,High,2,coord_flood,train,True
+D5_INC_017,Infrastructure,Central Plaza,Bay 7C,7,7,Low,High,False,0.25,Medium,1,diff_vocab_same,train,True
+D5_INC_018,Infrastructure,Cedar Block,Sink 4C,8,8,Low,Medium,False,0.5,Medium,1,standard_multi,train,True
+D5_INC_019,Infrastructure,Science Pavilion C5,Rack 9C,8,8,Low,High,False,0.65,Medium,1,en_tanglish_same,train,True
+D5_INC_020,Infrastructure,Plaza Kitchenette,Counter 4C,9,9,Medium,Critical,False,0.15,Medium,1,standard_multi,train,True
+D5_INC_021,Electrical,Cedar Block,Room 601C,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D5_INC_022,Electrical,Science Pavilion C5,Desk 31C,1,1,Low,High,False,0.15,Low,0,standard_singleton,train,True
+D5_INC_023,Electrical,Cedar Block,Zone E5,2,2,Medium,Medium,False,0.5,Medium,1,same_loc_diff_issue,train,True
+D5_INC_024,Electrical,Ring Road Bay C,,2,2,Low,Medium,False,0.5,Medium,1,missing_subunit,test,True
+D5_INC_025,Electrical,Heritage Stacks C,Stairwell C,3,3,Low,Medium,False,0.35,Low,0,dup_exact_like,test,True
+D5_INC_026,Electrical,Colloquium Hall C,Room 601C,4,4,Low,High,False,0.15,Low,0,coord_flood,test,True
+D5_INC_027,Electrical,Parking Deck C,Desk 31C,4,4,High,Critical,False,0.65,Critical,3,similar_diff_inc,validation,True
+D5_INC_028,Electrical,Central Plaza,Zone E5,4,4,Medium,Low,False,0.15,Low,0,negated_scope,validation,True
+D5_INC_029,Electrical,Cedar Block,Corridor C6,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D5_INC_030,Electrical,Science Pavilion C5,Stairwell C,5,5,Low,Medium,False,0.35,Low,0,diff_vocab_same,train,True
+D5_INC_031,Electrical,Plaza Kitchenette,Room 601C,5,5,Medium,High,False,0.25,Medium,1,en_tanglish_same,train,True
+D5_INC_032,Electrical,Ring Road Bay C,Desk 31C,6,1,Medium,High,False,0.5,High,2,repeated_reporter,train,True
+D5_INC_033,Electrical,Heritage Stacks C,Zone E5,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D5_INC_034,Electrical,Colloquium Hall C,Corridor C6,6,6,Critical,Medium,False,0.35,High,2,standard_multi,train,True
+D5_INC_035,Electrical,Parking Deck C,Stairwell C,7,7,Medium,Medium,False,0.65,High,2,similar_diff_inc,train,True
+D5_INC_036,Electrical,Central Plaza,Room 601C,7,7,High,Low,False,0.65,High,2,coord_flood,train,True
+D5_INC_037,Electrical,Cedar Block,Desk 31C,7,7,High,Medium,False,0.15,Medium,1,diff_vocab_same,train,True
+D5_INC_038,Electrical,Science Pavilion C5,Zone E5,8,8,High,Medium,False,0.15,Medium,1,standard_multi,train,True
+D5_INC_039,Electrical,Plaza Kitchenette,Corridor C6,8,8,Low,High,False,0.5,Medium,1,en_tanglish_same,train,True
+D5_INC_040,Electrical,Ring Road Bay C,Stairwell C,9,9,Medium,Low,False,0.35,Medium,1,standard_multi,train,True
+D5_INC_041,Network,Science Pavilion C5,Bay 7C,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D5_INC_042,Network,Plaza Kitchenette,Sink 4C,1,1,Medium,Low,False,0.5,Medium,1,standard_singleton,train,True
+D5_INC_043,Network,Science Pavilion C5,Rack 9C,2,2,High,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D5_INC_044,Network,Heritage Stacks C,,2,2,High,Medium,False,0.25,High,2,missing_subunit,train,True
+D5_INC_045,Network,Colloquium Hall C,Room 144C,3,3,Low,Medium,False,0.65,Medium,1,dup_exact_like,train,True
+D5_INC_046,Network,Parking Deck C,Bay 7C,4,4,Low,Low,False,0.65,Medium,1,coord_flood,train,True
+D5_INC_047,Network,Central Plaza,Sink 4C,4,4,Critical,Critical,False,0.25,Critical,3,similar_diff_inc,test,True
+D5_INC_048,Network,Cedar Block,Rack 9C,4,4,Low,Low,False,0.15,Low,0,negated_scope,test,True
+D5_INC_049,Network,Science Pavilion C5,Counter 4C,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D5_INC_050,Network,Plaza Kitchenette,Room 144C,5,5,Low,High,False,0.35,Medium,1,diff_vocab_same,validation,True
+D5_INC_051,Network,Ring Road Bay C,Bay 7C,5,5,Low,Low,False,0.25,Low,0,en_tanglish_same,validation,True
+D5_INC_052,Network,Heritage Stacks C,Sink 4C,6,1,Medium,Critical,False,0.35,High,2,repeated_reporter,validation,True
+D5_INC_053,Network,Colloquium Hall C,Rack 9C,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D5_INC_054,Network,Parking Deck C,Counter 4C,6,6,High,High,False,0.7,Critical,3,standard_multi,train,True
+D5_INC_055,Network,Central Plaza,Room 144C,7,7,Medium,High,False,0.25,Medium,1,similar_diff_inc,train,True
+D5_INC_056,Network,Cedar Block,Bay 7C,7,7,High,Medium,False,0.5,High,2,coord_flood,train,True
+D5_INC_057,Network,Science Pavilion C5,Sink 4C,7,7,Low,Medium,False,0.25,Low,0,diff_vocab_same,train,True
+D5_INC_058,Network,Plaza Kitchenette,Rack 9C,8,8,High,High,False,0.55,High,2,standard_multi,train,True
+D5_INC_059,Network,Ring Road Bay C,Counter 4C,8,8,Medium,Medium,False,0.15,Medium,1,en_tanglish_same,train,True
+D5_INC_060,Network,Heritage Stacks C,Room 144C,9,9,High,High,False,0.55,High,2,standard_multi,train,True
+D5_INC_061,Sanitation,Plaza Kitchenette,Desk 31C,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D5_INC_062,Sanitation,Ring Road Bay C,Zone E5,1,1,Medium,High,False,0.35,Medium,1,standard_singleton,train,True
+D5_INC_063,Sanitation,Plaza Kitchenette,Corridor C6,2,2,Low,High,False,0.65,Medium,1,same_loc_diff_issue,train,True
+D5_INC_064,Sanitation,Colloquium Hall C,,2,2,High,High,False,0.5,High,2,missing_subunit,train,True
+D5_INC_065,Sanitation,Parking Deck C,Room 601C,3,3,Low,Medium,False,0.15,Low,0,dup_exact_like,train,True
+D5_INC_066,Sanitation,Central Plaza,Desk 31C,4,4,High,Medium,False,0.25,High,2,coord_flood,train,True
+D5_INC_067,Sanitation,Cedar Block,Zone E5,4,4,Medium,High,False,0.65,High,2,similar_diff_inc,train,True
+D5_INC_068,Sanitation,Science Pavilion C5,Corridor C6,4,4,Medium,Medium,False,0.15,Medium,1,negated_scope,train,True
+D5_INC_069,Sanitation,Plaza Kitchenette,Stairwell C,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D5_INC_070,Sanitation,Ring Road Bay C,Room 601C,5,5,Medium,Medium,False,0.35,Medium,1,diff_vocab_same,test,True
+D5_INC_071,Sanitation,Heritage Stacks C,Desk 31C,5,5,High,Medium,False,0.5,High,2,en_tanglish_same,test,True
+D5_INC_072,Sanitation,Colloquium Hall C,Zone E5,6,1,Low,Low,False,0.65,Medium,1,repeated_reporter,test,True
+D5_INC_073,Sanitation,Parking Deck C,Corridor C6,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,validation,True
+D5_INC_074,Sanitation,Central Plaza,Stairwell C,6,6,Medium,Low,False,0.15,Low,0,standard_multi,validation,True
+D5_INC_075,Sanitation,Cedar Block,Room 601C,7,7,Low,Medium,False,0.5,Medium,1,similar_diff_inc,validation,True
+D5_INC_076,Sanitation,Science Pavilion C5,Desk 31C,7,7,Medium,Low,False,0.5,Medium,1,coord_flood,train,True
+D5_INC_077,Sanitation,Plaza Kitchenette,Zone E5,7,7,Low,Low,False,0.25,Low,0,diff_vocab_same,train,True
+D5_INC_078,Sanitation,Ring Road Bay C,Corridor C6,8,8,High,Low,False,0.5,Medium,1,standard_multi,train,True
+D5_INC_079,Sanitation,Heritage Stacks C,Stairwell C,8,8,High,High,False,0.5,High,2,en_tanglish_same,train,True
+D5_INC_080,Sanitation,Colloquium Hall C,Room 601C,9,9,Low,Medium,False,0.15,Low,0,standard_multi,train,True
+D5_INC_081,Transport,Ring Road Bay C,Sink 4C,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D5_INC_082,Transport,Heritage Stacks C,Rack 9C,1,1,Medium,Low,False,0.65,Medium,1,standard_singleton,train,True
+D5_INC_083,Transport,Ring Road Bay C,Counter 4C,2,2,Low,Low,False,0.35,Low,0,same_loc_diff_issue,train,True
+D5_INC_084,Transport,Parking Deck C,,2,2,High,High,False,0.15,High,2,missing_subunit,train,True
+D5_INC_085,Transport,Central Plaza,Bay 7C,3,3,Medium,Medium,False,0.35,Medium,1,dup_exact_like,train,True
+D5_INC_086,Transport,Cedar Block,Sink 4C,4,4,Medium,Low,False,0.15,Low,0,coord_flood,train,True
+D5_INC_087,Transport,Science Pavilion C5,Rack 9C,4,4,Critical,Critical,False,0.5,Critical,3,similar_diff_inc,train,True
+D5_INC_088,Transport,Plaza Kitchenette,Counter 4C,4,4,Medium,Low,False,0.15,Low,0,negated_scope,train,True
+D5_INC_089,Transport,Ring Road Bay C,Room 144C,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D5_INC_090,Transport,Heritage Stacks C,Bay 7C,5,5,Critical,High,False,0.25,High,2,diff_vocab_same,train,True
+D5_INC_091,Transport,Colloquium Hall C,Sink 4C,5,5,Medium,Low,False,0.5,Medium,1,en_tanglish_same,train,True
+D5_INC_092,Transport,Parking Deck C,Rack 9C,6,1,Medium,Medium,False,0.35,Medium,1,repeated_reporter,train,True
+D5_INC_093,Transport,Central Plaza,Counter 4C,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,test,True
+D5_INC_094,Transport,Cedar Block,Room 144C,6,6,High,High,False,0.7,Critical,3,standard_multi,test,True
+D5_INC_095,Transport,Science Pavilion C5,Bay 7C,7,7,High,Medium,False,0.25,High,2,similar_diff_inc,test,True
+D5_INC_096,Transport,Plaza Kitchenette,Sink 4C,7,7,High,Medium,False,0.5,High,2,coord_flood,validation,True
+D5_INC_097,Transport,Ring Road Bay C,Rack 9C,7,7,Low,Medium,False,0.25,Low,0,diff_vocab_same,validation,True
+D5_INC_098,Transport,Heritage Stacks C,Counter 4C,8,8,High,Medium,False,0.7,High,2,standard_multi,validation,True
+D5_INC_099,Transport,Colloquium Hall C,Room 144C,8,8,High,High,False,0.25,High,2,en_tanglish_same,train,True
+D5_INC_100,Transport,Parking Deck C,Bay 7C,9,9,High,Medium,False,0.55,High,2,standard_multi,train,True
+D5_INC_101,Mess,Heritage Stacks C,Zone E5,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,validation,True
+D5_INC_102,Mess,Colloquium Hall C,Corridor C6,1,1,Medium,Medium,False,0.5,Medium,1,standard_singleton,train,True
+D5_INC_103,Mess,Heritage Stacks C,Stairwell C,2,2,Medium,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D5_INC_104,Mess,Central Plaza,,2,2,Medium,High,False,0.35,Medium,1,missing_subunit,train,True
+D5_INC_105,Mess,Cedar Block,Desk 31C,3,3,High,Medium,False,0.25,High,2,dup_exact_like,train,True
+D5_INC_106,Mess,Science Pavilion C5,Zone E5,4,4,Low,Critical,False,0.25,Medium,1,coord_flood,train,True
+D5_INC_107,Mess,Plaza Kitchenette,Corridor C6,4,4,High,Medium,False,0.35,High,2,similar_diff_inc,train,True
+D5_INC_108,Mess,Ring Road Bay C,Stairwell C,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D5_INC_109,Mess,Heritage Stacks C,Room 601C,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D5_INC_110,Mess,Colloquium Hall C,Desk 31C,5,5,Low,Medium,False,0.35,Low,0,diff_vocab_same,train,True
+D5_INC_111,Mess,Parking Deck C,Zone E5,5,5,Medium,Medium,False,0.35,Medium,1,en_tanglish_same,train,True
+D5_INC_112,Mess,Central Plaza,Corridor C6,6,1,Medium,Medium,False,0.35,Medium,1,repeated_reporter,train,True
+D5_INC_113,Mess,Cedar Block,Stairwell C,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D5_INC_114,Mess,Science Pavilion C5,Room 601C,6,6,High,High,False,0.7,Critical,3,standard_multi,train,True
+D5_INC_115,Mess,Plaza Kitchenette,Desk 31C,7,7,High,Low,False,0.65,High,2,similar_diff_inc,train,True
+D5_INC_116,Mess,Ring Road Bay C,Zone E5,7,7,Low,Low,False,0.25,Low,0,coord_flood,test,True
+D5_INC_117,Mess,Heritage Stacks C,Corridor C6,7,7,High,Low,False,0.65,High,2,diff_vocab_same,test,True
+D5_INC_118,Mess,Colloquium Hall C,Stairwell C,8,8,High,High,False,0.7,Critical,3,standard_multi,test,True
+D5_INC_119,Mess,Parking Deck C,Room 601C,8,8,Medium,Low,False,0.25,Medium,1,en_tanglish_same,validation,True
+D5_INC_120,Mess,Central Plaza,Desk 31C,9,9,High,High,False,0.55,High,2,standard_multi,validation,True
+D5_INC_121,Safety,Colloquium Hall C,Rack 9C,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,test,True
+D5_INC_122,Safety,Parking Deck C,Counter 4C,1,1,Critical,Critical,True,0.65,Critical,3,standard_singleton,validation,True
+D5_INC_123,Safety,Colloquium Hall C,Room 144C,2,2,Critical,Critical,True,0.65,Critical,3,same_loc_diff_issue,validation,True
+D5_INC_124,Safety,Cedar Block,,2,2,Medium,Medium,False,0.65,High,2,missing_subunit,validation,True
+D5_INC_125,Safety,Science Pavilion C5,Sink 4C,3,3,Medium,Medium,False,0.65,High,2,dup_exact_like,train,True
+D5_INC_126,Safety,Plaza Kitchenette,Rack 9C,4,4,Low,High,False,0.5,Medium,1,coord_flood,train,True
+D5_INC_127,Safety,Ring Road Bay C,Counter 4C,4,4,Low,Medium,False,0.65,Medium,1,similar_diff_inc,train,True
+D5_INC_128,Safety,Heritage Stacks C,Room 144C,4,4,Medium,Low,False,0.15,Low,0,negated_scope,train,True
+D5_INC_129,Safety,Colloquium Hall C,Bay 7C,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D5_INC_130,Safety,Parking Deck C,Sink 4C,5,5,Critical,Critical,True,0.5,Critical,3,diff_vocab_same,train,True
+D5_INC_131,Safety,Central Plaza,Rack 9C,5,5,Medium,Medium,False,0.35,Medium,1,en_tanglish_same,train,True
+D5_INC_132,Safety,Cedar Block,Counter 4C,6,1,Medium,High,False,0.5,High,2,repeated_reporter,train,True
+D5_INC_133,Safety,Science Pavilion C5,Room 144C,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,train,True
+D5_INC_134,Safety,Plaza Kitchenette,Bay 7C,6,6,High,Medium,False,0.65,High,2,standard_multi,train,True
+D5_INC_135,Safety,Ring Road Bay C,Sink 4C,7,7,High,High,False,0.15,High,2,similar_diff_inc,train,True
+D5_INC_136,Safety,Heritage Stacks C,Rack 9C,7,7,Critical,High,False,0.15,High,2,coord_flood,train,True
+D5_INC_137,Safety,Colloquium Hall C,Counter 4C,7,7,Medium,Low,False,0.25,Medium,1,diff_vocab_same,train,True
+D5_INC_138,Safety,Parking Deck C,Room 144C,8,8,Critical,Medium,False,0.65,Critical,3,standard_multi,train,True
+D5_INC_139,Safety,Central Plaza,Bay 7C,8,8,Medium,High,False,0.25,Medium,1,en_tanglish_same,test,True
+D5_INC_140,Safety,Cedar Block,Sink 4C,9,9,Critical,High,False,0.15,High,2,standard_multi,test,True
+D5_INC_141,Classroom,Parking Deck C,Corridor C6,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D5_INC_142,Classroom,Central Plaza,Stairwell C,1,1,Low,Medium,False,0.35,Low,0,standard_singleton,test,True
+D5_INC_143,Classroom,Parking Deck C,Room 601C,2,2,High,Medium,False,0.65,High,2,same_loc_diff_issue,test,True
+D5_INC_144,Classroom,Science Pavilion C5,,2,2,High,Low,False,0.15,Medium,1,missing_subunit,test,True
+D5_INC_145,Classroom,Plaza Kitchenette,Zone E5,3,3,Medium,High,False,0.5,High,2,dup_exact_like,validation,True
+D5_INC_146,Classroom,Ring Road Bay C,Corridor C6,4,4,Medium,Critical,False,0.5,High,2,coord_flood,validation,True
+D5_INC_147,Classroom,Heritage Stacks C,Stairwell C,4,4,Medium,Critical,False,0.25,High,2,similar_diff_inc,validation,True
+D5_INC_148,Classroom,Colloquium Hall C,Room 601C,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D5_INC_149,Classroom,Parking Deck C,Desk 31C,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D5_INC_150,Classroom,Central Plaza,Zone E5,5,5,Medium,Medium,False,0.25,Medium,1,diff_vocab_same,train,True
+D5_INC_151,Classroom,Cedar Block,Corridor C6,5,5,Medium,High,False,0.5,High,2,en_tanglish_same,train,True
+D5_INC_152,Classroom,Science Pavilion C5,Stairwell C,6,1,High,Medium,False,0.5,High,2,repeated_reporter,train,True
+D5_INC_153,Classroom,Plaza Kitchenette,Room 601C,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D5_INC_154,Classroom,Ring Road Bay C,Desk 31C,6,6,Medium,Low,False,0.35,Medium,1,standard_multi,train,True
+D5_INC_155,Classroom,Heritage Stacks C,Zone E5,7,7,Low,Medium,False,0.15,Low,0,similar_diff_inc,train,True
+D5_INC_156,Classroom,Colloquium Hall C,Corridor C6,7,7,Medium,Low,False,0.25,Medium,1,coord_flood,train,True
+D5_INC_157,Classroom,Parking Deck C,Stairwell C,7,7,Medium,High,False,0.5,High,2,diff_vocab_same,train,True
+D5_INC_158,Classroom,Central Plaza,Room 601C,8,8,Medium,High,False,0.65,High,2,standard_multi,train,True
+D5_INC_159,Classroom,Cedar Block,Desk 31C,8,8,High,Low,False,0.15,Medium,1,en_tanglish_same,train,True
+D5_INC_160,Classroom,Science Pavilion C5,Zone E5,9,9,Critical,Medium,False,0.35,High,2,standard_multi,train,True
+D5_INC_161,Hostel,Central Plaza,Counter 4C,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D5_INC_162,Hostel,Cedar Block,Room 144C,1,1,Medium,Medium,False,0.5,Medium,1,standard_singleton,train,True
+D5_INC_163,Hostel,Central Plaza,Bay 7C,2,2,Medium,Medium,False,0.35,Medium,1,same_loc_diff_issue,train,True
+D5_INC_164,Hostel,Plaza Kitchenette,,2,2,Medium,High,False,0.25,Medium,1,missing_subunit,train,True
+D5_INC_165,Hostel,Ring Road Bay C,Rack 9C,3,3,Low,High,False,0.35,Medium,1,dup_exact_like,test,True
+D5_INC_166,Hostel,Heritage Stacks C,Counter 4C,4,4,Medium,Medium,False,0.15,Medium,1,coord_flood,test,True
+D5_INC_167,Hostel,Colloquium Hall C,Room 144C,4,4,High,Medium,False,0.35,High,2,similar_diff_inc,test,True
+D5_INC_168,Hostel,Parking Deck C,Bay 7C,4,4,Low,Low,False,0.15,Low,0,negated_scope,validation,True
+D5_INC_169,Hostel,Central Plaza,Sink 4C,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D5_INC_170,Hostel,Cedar Block,Rack 9C,5,5,High,High,False,0.35,High,2,diff_vocab_same,validation,True
+D5_INC_171,Hostel,Science Pavilion C5,Counter 4C,5,5,Medium,High,False,0.35,Medium,1,en_tanglish_same,train,True
+D5_INC_172,Hostel,Plaza Kitchenette,Room 144C,6,1,High,Medium,False,0.65,High,2,repeated_reporter,train,True
+D5_INC_173,Hostel,Ring Road Bay C,Bay 7C,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D5_INC_174,Hostel,Heritage Stacks C,Sink 4C,6,6,High,Low,False,0.35,Medium,1,standard_multi,train,True
+D5_INC_175,Hostel,Colloquium Hall C,Rack 9C,7,7,Medium,Low,False,0.5,Medium,1,similar_diff_inc,train,True
+D5_INC_176,Hostel,Parking Deck C,Counter 4C,7,7,Medium,Critical,False,0.15,Medium,1,coord_flood,train,True
+D5_INC_177,Hostel,Central Plaza,Room 144C,7,7,Medium,Medium,False,0.5,Medium,1,diff_vocab_same,train,True
+D5_INC_178,Hostel,Cedar Block,Bay 7C,8,8,Medium,High,False,0.35,Medium,1,standard_multi,train,True
+D5_INC_179,Hostel,Science Pavilion C5,Sink 4C,8,8,Critical,Medium,False,0.5,High,2,en_tanglish_same,train,True
+D5_INC_180,Hostel,Plaza Kitchenette,Rack 9C,9,9,Low,Medium,False,0.15,Low,0,standard_multi,train,True
+D5_INC_181,Library,Cedar Block,Stairwell C,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D5_INC_182,Library,Science Pavilion C5,Room 601C,1,1,Critical,Low,False,0.5,High,2,standard_singleton,train,True
+D5_INC_183,Library,Cedar Block,Desk 31C,2,2,Medium,Medium,False,0.5,Medium,1,same_loc_diff_issue,train,True
+D5_INC_184,Library,Ring Road Bay C,,2,2,Low,Low,False,0.65,Medium,1,missing_subunit,train,True
+D5_INC_185,Library,Heritage Stacks C,Corridor C6,3,3,Low,Medium,False,0.35,Low,0,dup_exact_like,train,True
+D5_INC_186,Library,Colloquium Hall C,Stairwell C,4,4,Low,Medium,False,0.5,Medium,1,coord_flood,train,True
+D5_INC_187,Library,Parking Deck C,Room 601C,4,4,Medium,Medium,False,0.15,Medium,1,similar_diff_inc,train,True
+D5_INC_188,Library,Central Plaza,Desk 31C,4,4,Medium,Medium,False,0.15,Medium,1,negated_scope,test,True
+D5_INC_189,Library,Cedar Block,Zone E5,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D5_INC_190,Library,Science Pavilion C5,Corridor C6,5,5,Low,Medium,False,0.35,Low,0,diff_vocab_same,test,True
+D5_INC_191,Library,Plaza Kitchenette,Stairwell C,5,5,Medium,High,False,0.35,Medium,1,en_tanglish_same,validation,True
+D5_INC_192,Library,Ring Road Bay C,Room 601C,6,1,High,High,False,0.5,High,2,repeated_reporter,validation,True
+D5_INC_193,Library,Heritage Stacks C,Desk 31C,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,validation,True
+D5_INC_194,Library,Colloquium Hall C,Zone E5,6,6,Medium,Medium,False,0.65,High,2,standard_multi,train,True
+D5_INC_195,Library,Parking Deck C,Corridor C6,7,7,Critical,Medium,False,0.5,High,2,similar_diff_inc,train,True
+D5_INC_196,Library,Central Plaza,Stairwell C,7,7,Low,Low,False,0.65,Medium,1,coord_flood,train,True
+D5_INC_197,Library,Cedar Block,Room 601C,7,7,High,Critical,False,0.65,Critical,3,diff_vocab_same,train,True
+D5_INC_198,Library,Science Pavilion C5,Desk 31C,8,8,Medium,Medium,False,0.25,Medium,1,standard_multi,train,True
+D5_INC_199,Library,Plaza Kitchenette,Zone E5,8,8,Low,Medium,False,0.35,Low,0,en_tanglish_same,train,True
+D5_INC_200,Library,Ring Road Bay C,Corridor C6,9,9,Low,High,False,0.35,Medium,1,standard_multi,train,True

@@ -1,0 +1,32 @@
+{
+  "dataset_id": "dataset_05",
+  "seed": 20295005,
+  "month_window": "2026-05",
+  "n_complaints": 1000,
+  "n_incidents": 200,
+  "unique_descriptions": 1000,
+  "incident_split_counts": {
+    "test": 30,
+    "validation": 30,
+    "train": 140
+  },
+  "incident_split_leakage": 0,
+  "priority_counts": {
+    "Critical": 22,
+    "Low": 50,
+    "Medium": 73,
+    "High": 55
+  },
+  "style_counts": {
+    "abbrev": 106,
+    "incomplete": 101,
+    "tanglish": 156,
+    "formal": 221,
+    "dup": 30,
+    "coord": 110,
+    "informal": 190,
+    "typo": 86
+  },
+  "sha256_complaints_csv": "72b9c7144fd40fad",
+  "is_synthetic": true
+}

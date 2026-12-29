@@ -1,0 +1,2 @@
+anonymous_complaint_id,redacted_description,category,location,subunit,submission_timestamp,verified_incident_cluster,annotator_1_id,annotator_1_severity,annotator_1_scope,annotator_1_priority,annotator_2_id,annotator_2_severity,annotator_2_scope,annotator_2_priority,disagreement_flag,adjudicator_id,adjudicated_severity,adjudicated_scope,adjudicated_priority,adjudication_notes
+,,,,,,,,,,,,,,,,,,,,

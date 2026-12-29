@@ -1,0 +1,201 @@
+incident_id,category,location,subunit,complaint_count,distinct_reporters,severity,urgency,safety_risk,ground_truth_scope,ground_truth_priority,ranking_relevance,scenario_type,split,is_synthetic
+D4_INC_001,Infrastructure,West Court,Room 130W,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,test,True
+D4_INC_002,Infrastructure,Maple Hostel,Bay 4W,1,1,Critical,Medium,False,0.15,High,2,standard_singleton,test,True
+D4_INC_003,Infrastructure,West Court,Sink 9W,2,2,High,Medium,False,0.15,Medium,1,same_loc_diff_issue,test,True
+D4_INC_004,Infrastructure,West Mess Pavilion,,2,2,Medium,Low,False,0.25,Medium,1,missing_subunit,validation,True
+D4_INC_005,Infrastructure,West Gate Stand,Counter 2W,3,3,Medium,Low,False,0.65,Medium,1,dup_exact_like,validation,True
+D4_INC_006,Infrastructure,Reading Rotunda W,Room 130W,4,4,High,Medium,False,0.5,High,2,coord_flood,validation,True
+D4_INC_007,Infrastructure,Gallery Hall W,Bay 4W,4,4,High,High,False,0.5,High,2,similar_diff_inc,train,True
+D4_INC_008,Infrastructure,Service Apron W,Sink 9W,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D4_INC_009,Infrastructure,West Court,Rack 6W,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D4_INC_010,Infrastructure,Maple Hostel,Counter 2W,5,5,Critical,Low,False,0.35,High,2,diff_vocab_same,train,True
+D4_INC_011,Infrastructure,Innovation Ctr W4,Room 130W,5,5,High,High,False,0.35,High,2,en_tanglish_same,train,True
+D4_INC_012,Infrastructure,West Mess Pavilion,Bay 4W,6,1,Critical,High,False,0.65,Critical,3,repeated_reporter,train,True
+D4_INC_013,Infrastructure,West Gate Stand,Sink 9W,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D4_INC_014,Infrastructure,Reading Rotunda W,Rack 6W,6,6,Critical,Low,False,0.5,High,2,standard_multi,train,True
+D4_INC_015,Infrastructure,Gallery Hall W,Counter 2W,7,7,Medium,Medium,False,0.65,High,2,similar_diff_inc,train,True
+D4_INC_016,Infrastructure,Service Apron W,Room 130W,7,7,Medium,Low,False,0.5,Medium,1,coord_flood,train,True
+D4_INC_017,Infrastructure,West Court,Bay 4W,7,7,Medium,Medium,False,0.5,Medium,1,diff_vocab_same,train,True
+D4_INC_018,Infrastructure,Maple Hostel,Sink 9W,8,8,Medium,Medium,False,0.35,Medium,1,standard_multi,train,True
+D4_INC_019,Infrastructure,Innovation Ctr W4,Rack 6W,8,8,High,Medium,False,0.25,High,2,en_tanglish_same,train,True
+D4_INC_020,Infrastructure,West Mess Pavilion,Counter 2W,9,9,Medium,Critical,False,0.35,High,2,standard_multi,train,True
+D4_INC_021,Electrical,Maple Hostel,Room 506W,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D4_INC_022,Electrical,Innovation Ctr W4,Desk 22W,1,1,Medium,Medium,False,0.5,Medium,1,standard_singleton,train,True
+D4_INC_023,Electrical,Maple Hostel,Zone D2,2,2,Medium,High,False,0.35,Medium,1,same_loc_diff_issue,train,True
+D4_INC_024,Electrical,West Gate Stand,,2,2,Low,High,False,0.65,Medium,1,missing_subunit,test,True
+D4_INC_025,Electrical,Reading Rotunda W,Stairwell W,3,3,Critical,High,False,0.35,High,2,dup_exact_like,test,True
+D4_INC_026,Electrical,Gallery Hall W,Room 506W,4,4,Medium,Medium,False,0.15,Medium,1,coord_flood,test,True
+D4_INC_027,Electrical,Service Apron W,Desk 22W,4,4,Critical,Low,False,0.65,High,2,similar_diff_inc,validation,True
+D4_INC_028,Electrical,West Court,Zone D2,4,4,Low,Low,False,0.15,Low,0,negated_scope,validation,True
+D4_INC_029,Electrical,Maple Hostel,Corridor W4,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D4_INC_030,Electrical,Innovation Ctr W4,Stairwell W,5,5,High,Medium,False,0.15,Medium,1,diff_vocab_same,train,True
+D4_INC_031,Electrical,West Mess Pavilion,Room 506W,5,5,Low,Medium,False,0.65,Medium,1,en_tanglish_same,train,True
+D4_INC_032,Electrical,West Gate Stand,Desk 22W,6,1,Critical,High,False,0.15,High,2,repeated_reporter,train,True
+D4_INC_033,Electrical,Reading Rotunda W,Zone D2,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D4_INC_034,Electrical,Gallery Hall W,Corridor W4,6,6,High,Low,False,0.65,High,2,standard_multi,train,True
+D4_INC_035,Electrical,Service Apron W,Stairwell W,7,7,Medium,Medium,False,0.5,Medium,1,similar_diff_inc,train,True
+D4_INC_036,Electrical,West Court,Room 506W,7,7,Medium,Medium,False,0.5,Medium,1,coord_flood,train,True
+D4_INC_037,Electrical,Maple Hostel,Desk 22W,7,7,Low,Low,False,0.15,Low,0,diff_vocab_same,train,True
+D4_INC_038,Electrical,Innovation Ctr W4,Zone D2,8,8,High,Low,False,0.65,High,2,standard_multi,train,True
+D4_INC_039,Electrical,West Mess Pavilion,Corridor W4,8,8,Medium,Low,False,0.65,Medium,1,en_tanglish_same,train,True
+D4_INC_040,Electrical,West Gate Stand,Stairwell W,9,9,Low,High,False,0.25,Medium,1,standard_multi,train,True
+D4_INC_041,Network,Innovation Ctr W4,Bay 4W,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D4_INC_042,Network,West Mess Pavilion,Sink 9W,1,1,Medium,High,False,0.35,Medium,1,standard_singleton,train,True
+D4_INC_043,Network,Innovation Ctr W4,Rack 6W,2,2,Critical,Medium,False,0.65,Critical,3,same_loc_diff_issue,train,True
+D4_INC_044,Network,Reading Rotunda W,,2,2,High,High,False,0.35,High,2,missing_subunit,train,True
+D4_INC_045,Network,Gallery Hall W,Room 130W,3,3,High,Medium,False,0.35,High,2,dup_exact_like,train,True
+D4_INC_046,Network,Service Apron W,Bay 4W,4,4,Low,Critical,False,0.35,Medium,1,coord_flood,train,True
+D4_INC_047,Network,West Court,Sink 9W,4,4,Critical,Low,False,0.25,High,2,similar_diff_inc,test,True
+D4_INC_048,Network,Maple Hostel,Rack 6W,4,4,Medium,Low,False,0.15,Low,0,negated_scope,test,True
+D4_INC_049,Network,Innovation Ctr W4,Counter 2W,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D4_INC_050,Network,West Mess Pavilion,Room 130W,5,5,Medium,Critical,False,0.5,High,2,diff_vocab_same,validation,True
+D4_INC_051,Network,West Gate Stand,Bay 4W,5,5,High,Low,False,0.15,Medium,1,en_tanglish_same,validation,True
+D4_INC_052,Network,Reading Rotunda W,Sink 9W,6,1,Medium,Low,False,0.65,Medium,1,repeated_reporter,validation,True
+D4_INC_053,Network,Gallery Hall W,Rack 6W,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,train,True
+D4_INC_054,Network,Service Apron W,Counter 2W,6,6,High,Medium,False,0.55,High,2,standard_multi,train,True
+D4_INC_055,Network,West Court,Room 130W,7,7,Medium,High,False,0.35,Medium,1,similar_diff_inc,train,True
+D4_INC_056,Network,Maple Hostel,Bay 4W,7,7,Low,High,False,0.25,Medium,1,coord_flood,train,True
+D4_INC_057,Network,Innovation Ctr W4,Sink 9W,7,7,High,Low,False,0.35,Medium,1,diff_vocab_same,train,True
+D4_INC_058,Network,West Mess Pavilion,Rack 6W,8,8,High,High,False,0.55,High,2,standard_multi,train,True
+D4_INC_059,Network,West Gate Stand,Counter 2W,8,8,Critical,Medium,False,0.5,High,2,en_tanglish_same,train,True
+D4_INC_060,Network,Reading Rotunda W,Room 130W,9,9,High,Medium,False,0.7,High,2,standard_multi,train,True
+D4_INC_061,Sanitation,West Mess Pavilion,Desk 22W,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D4_INC_062,Sanitation,West Gate Stand,Zone D2,1,1,Low,High,False,0.15,Low,0,standard_singleton,train,True
+D4_INC_063,Sanitation,West Mess Pavilion,Corridor W4,2,2,Medium,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D4_INC_064,Sanitation,Gallery Hall W,,2,2,Medium,High,False,0.65,High,2,missing_subunit,train,True
+D4_INC_065,Sanitation,Service Apron W,Room 506W,3,3,Critical,Critical,False,0.5,Critical,3,dup_exact_like,train,True
+D4_INC_066,Sanitation,West Court,Desk 22W,4,4,High,High,False,0.5,High,2,coord_flood,train,True
+D4_INC_067,Sanitation,Maple Hostel,Zone D2,4,4,Medium,High,False,0.15,Medium,1,similar_diff_inc,train,True
+D4_INC_068,Sanitation,Innovation Ctr W4,Corridor W4,4,4,Medium,Low,False,0.15,Low,0,negated_scope,train,True
+D4_INC_069,Sanitation,West Mess Pavilion,Stairwell W,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D4_INC_070,Sanitation,West Gate Stand,Room 506W,5,5,Critical,Medium,False,0.25,High,2,diff_vocab_same,test,True
+D4_INC_071,Sanitation,Reading Rotunda W,Desk 22W,5,5,High,Medium,False,0.15,Medium,1,en_tanglish_same,test,True
+D4_INC_072,Sanitation,Gallery Hall W,Zone D2,6,1,High,Medium,False,0.15,Medium,1,repeated_reporter,test,True
+D4_INC_073,Sanitation,Service Apron W,Corridor W4,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,validation,True
+D4_INC_074,Sanitation,West Court,Stairwell W,6,6,High,Medium,False,0.15,Medium,1,standard_multi,validation,True
+D4_INC_075,Sanitation,Maple Hostel,Room 506W,7,7,Medium,Low,False,0.65,Medium,1,similar_diff_inc,validation,True
+D4_INC_076,Sanitation,Innovation Ctr W4,Desk 22W,7,7,Medium,Low,False,0.25,Medium,1,coord_flood,train,True
+D4_INC_077,Sanitation,West Mess Pavilion,Zone D2,7,7,Medium,Medium,False,0.65,High,2,diff_vocab_same,train,True
+D4_INC_078,Sanitation,West Gate Stand,Corridor W4,8,8,Medium,Low,False,0.15,Low,0,standard_multi,train,True
+D4_INC_079,Sanitation,Reading Rotunda W,Stairwell W,8,8,Low,High,False,0.35,Medium,1,en_tanglish_same,train,True
+D4_INC_080,Sanitation,Gallery Hall W,Room 506W,9,9,Low,Medium,False,0.5,Medium,1,standard_multi,train,True
+D4_INC_081,Transport,West Gate Stand,Sink 9W,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D4_INC_082,Transport,Reading Rotunda W,Rack 6W,1,1,Critical,Medium,False,0.25,High,2,standard_singleton,train,True
+D4_INC_083,Transport,West Gate Stand,Counter 2W,2,2,Medium,Medium,False,0.5,Medium,1,same_loc_diff_issue,train,True
+D4_INC_084,Transport,Service Apron W,,2,2,Medium,Low,False,0.5,Medium,1,missing_subunit,train,True
+D4_INC_085,Transport,West Court,Bay 4W,3,3,Critical,Medium,False,0.35,High,2,dup_exact_like,train,True
+D4_INC_086,Transport,Maple Hostel,Sink 9W,4,4,Medium,Low,False,0.5,Medium,1,coord_flood,train,True
+D4_INC_087,Transport,Innovation Ctr W4,Rack 6W,4,4,High,Low,False,0.5,Medium,1,similar_diff_inc,train,True
+D4_INC_088,Transport,West Mess Pavilion,Counter 2W,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D4_INC_089,Transport,West Gate Stand,Room 130W,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D4_INC_090,Transport,Reading Rotunda W,Bay 4W,5,5,Medium,Medium,False,0.35,Medium,1,diff_vocab_same,train,True
+D4_INC_091,Transport,Gallery Hall W,Sink 9W,5,5,Medium,Low,False,0.25,Medium,1,en_tanglish_same,train,True
+D4_INC_092,Transport,Service Apron W,Rack 6W,6,1,High,Medium,False,0.15,Medium,1,repeated_reporter,train,True
+D4_INC_093,Transport,West Court,Counter 2W,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,test,True
+D4_INC_094,Transport,Maple Hostel,Room 130W,6,6,High,Medium,False,0.7,High,2,standard_multi,test,True
+D4_INC_095,Transport,Innovation Ctr W4,Bay 4W,7,7,Medium,High,False,0.5,High,2,similar_diff_inc,test,True
+D4_INC_096,Transport,West Mess Pavilion,Sink 9W,7,7,Medium,Low,False,0.65,Medium,1,coord_flood,validation,True
+D4_INC_097,Transport,West Gate Stand,Rack 6W,7,7,Critical,Low,False,0.25,High,2,diff_vocab_same,validation,True
+D4_INC_098,Transport,Reading Rotunda W,Counter 2W,8,8,High,High,False,0.55,High,2,standard_multi,validation,True
+D4_INC_099,Transport,Gallery Hall W,Room 130W,8,8,Low,Medium,False,0.65,Medium,1,en_tanglish_same,train,True
+D4_INC_100,Transport,Service Apron W,Bay 4W,9,9,High,High,False,0.55,High,2,standard_multi,train,True
+D4_INC_101,Mess,Reading Rotunda W,Zone D2,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,validation,True
+D4_INC_102,Mess,Gallery Hall W,Corridor W4,1,1,High,High,False,0.65,Critical,3,standard_singleton,train,True
+D4_INC_103,Mess,Reading Rotunda W,Stairwell W,2,2,Medium,Low,False,0.15,Low,0,same_loc_diff_issue,train,True
+D4_INC_104,Mess,West Court,,2,2,High,Critical,False,0.25,High,2,missing_subunit,train,True
+D4_INC_105,Mess,Maple Hostel,Desk 22W,3,3,High,Medium,False,0.35,High,2,dup_exact_like,train,True
+D4_INC_106,Mess,Innovation Ctr W4,Zone D2,4,4,Medium,High,False,0.65,High,2,coord_flood,train,True
+D4_INC_107,Mess,West Mess Pavilion,Corridor W4,4,4,Medium,High,False,0.25,Medium,1,similar_diff_inc,train,True
+D4_INC_108,Mess,West Gate Stand,Stairwell W,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D4_INC_109,Mess,Reading Rotunda W,Room 506W,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D4_INC_110,Mess,Gallery Hall W,Desk 22W,5,5,Low,High,False,0.5,Medium,1,diff_vocab_same,train,True
+D4_INC_111,Mess,Service Apron W,Zone D2,5,5,Medium,High,False,0.65,High,2,en_tanglish_same,train,True
+D4_INC_112,Mess,West Court,Corridor W4,6,1,Critical,Medium,False,0.35,High,2,repeated_reporter,train,True
+D4_INC_113,Mess,Maple Hostel,Stairwell W,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D4_INC_114,Mess,Innovation Ctr W4,Room 506W,6,6,High,Medium,False,0.7,High,2,standard_multi,train,True
+D4_INC_115,Mess,West Mess Pavilion,Desk 22W,7,7,High,High,False,0.5,High,2,similar_diff_inc,train,True
+D4_INC_116,Mess,West Gate Stand,Zone D2,7,7,Low,Medium,False,0.15,Low,0,coord_flood,test,True
+D4_INC_117,Mess,Reading Rotunda W,Corridor W4,7,7,High,Medium,False,0.65,High,2,diff_vocab_same,test,True
+D4_INC_118,Mess,Gallery Hall W,Stairwell W,8,8,High,High,False,0.55,High,2,standard_multi,test,True
+D4_INC_119,Mess,Service Apron W,Room 506W,8,8,Low,Low,False,0.15,Low,0,en_tanglish_same,validation,True
+D4_INC_120,Mess,West Court,Desk 22W,9,9,High,Medium,False,0.55,High,2,standard_multi,validation,True
+D4_INC_121,Safety,Gallery Hall W,Rack 6W,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,test,True
+D4_INC_122,Safety,Service Apron W,Counter 2W,1,1,Critical,Critical,True,0.65,Critical,3,standard_singleton,validation,True
+D4_INC_123,Safety,Gallery Hall W,Room 130W,2,2,Critical,Critical,True,0.35,Critical,3,same_loc_diff_issue,validation,True
+D4_INC_124,Safety,Maple Hostel,,2,2,Low,Low,False,0.65,Medium,1,missing_subunit,validation,True
+D4_INC_125,Safety,Innovation Ctr W4,Sink 9W,3,3,Low,High,False,0.25,Medium,1,dup_exact_like,train,True
+D4_INC_126,Safety,West Mess Pavilion,Rack 6W,4,4,High,High,False,0.15,High,2,coord_flood,train,True
+D4_INC_127,Safety,West Gate Stand,Counter 2W,4,4,High,High,False,0.25,High,2,similar_diff_inc,train,True
+D4_INC_128,Safety,Reading Rotunda W,Room 130W,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D4_INC_129,Safety,Gallery Hall W,Bay 4W,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D4_INC_130,Safety,Service Apron W,Sink 9W,5,5,Critical,Critical,True,0.35,Critical,3,diff_vocab_same,train,True
+D4_INC_131,Safety,West Court,Rack 6W,5,5,High,High,False,0.35,High,2,en_tanglish_same,train,True
+D4_INC_132,Safety,Maple Hostel,Counter 2W,6,1,Medium,Medium,False,0.35,Medium,1,repeated_reporter,train,True
+D4_INC_133,Safety,Innovation Ctr W4,Room 130W,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D4_INC_134,Safety,West Mess Pavilion,Bay 4W,6,6,Low,Critical,False,0.15,Medium,1,standard_multi,train,True
+D4_INC_135,Safety,West Gate Stand,Sink 9W,7,7,Medium,High,False,0.25,Medium,1,similar_diff_inc,train,True
+D4_INC_136,Safety,Reading Rotunda W,Rack 6W,7,7,High,Medium,False,0.35,High,2,coord_flood,train,True
+D4_INC_137,Safety,Gallery Hall W,Counter 2W,7,7,High,Medium,False,0.5,High,2,diff_vocab_same,train,True
+D4_INC_138,Safety,Service Apron W,Room 130W,8,8,Medium,Low,False,0.15,Low,0,standard_multi,train,True
+D4_INC_139,Safety,West Court,Bay 4W,8,8,Critical,Medium,False,0.5,High,2,en_tanglish_same,test,True
+D4_INC_140,Safety,Maple Hostel,Sink 9W,9,9,Medium,Medium,False,0.35,Medium,1,standard_multi,test,True
+D4_INC_141,Classroom,Service Apron W,Corridor W4,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D4_INC_142,Classroom,West Court,Stairwell W,1,1,Critical,Medium,False,0.5,High,2,standard_singleton,test,True
+D4_INC_143,Classroom,Service Apron W,Room 506W,2,2,High,Medium,False,0.35,High,2,same_loc_diff_issue,test,True
+D4_INC_144,Classroom,Innovation Ctr W4,,2,2,High,Medium,False,0.15,Medium,1,missing_subunit,test,True
+D4_INC_145,Classroom,West Mess Pavilion,Zone D2,3,3,High,Low,False,0.15,Medium,1,dup_exact_like,validation,True
+D4_INC_146,Classroom,West Gate Stand,Corridor W4,4,4,Low,Medium,False,0.35,Low,0,coord_flood,validation,True
+D4_INC_147,Classroom,Reading Rotunda W,Stairwell W,4,4,Medium,Low,False,0.35,Medium,1,similar_diff_inc,validation,True
+D4_INC_148,Classroom,Gallery Hall W,Room 506W,4,4,Medium,Medium,False,0.15,Medium,1,negated_scope,train,True
+D4_INC_149,Classroom,Service Apron W,Desk 22W,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D4_INC_150,Classroom,West Court,Zone D2,5,5,High,Medium,False,0.15,Medium,1,diff_vocab_same,train,True
+D4_INC_151,Classroom,Maple Hostel,Corridor W4,5,5,Medium,Low,False,0.25,Medium,1,en_tanglish_same,train,True
+D4_INC_152,Classroom,Innovation Ctr W4,Stairwell W,6,1,Medium,High,False,0.65,High,2,repeated_reporter,train,True
+D4_INC_153,Classroom,West Mess Pavilion,Room 506W,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D4_INC_154,Classroom,West Gate Stand,Desk 22W,6,6,Low,High,False,0.65,Medium,1,standard_multi,train,True
+D4_INC_155,Classroom,Reading Rotunda W,Zone D2,7,7,High,Medium,False,0.25,High,2,similar_diff_inc,train,True
+D4_INC_156,Classroom,Gallery Hall W,Corridor W4,7,7,High,High,False,0.25,High,2,coord_flood,train,True
+D4_INC_157,Classroom,Service Apron W,Stairwell W,7,7,Medium,Low,False,0.35,Medium,1,diff_vocab_same,train,True
+D4_INC_158,Classroom,West Court,Room 506W,8,8,Medium,Low,False,0.35,Medium,1,standard_multi,train,True
+D4_INC_159,Classroom,Maple Hostel,Desk 22W,8,8,Medium,Low,False,0.5,Medium,1,en_tanglish_same,train,True
+D4_INC_160,Classroom,Innovation Ctr W4,Zone D2,9,9,High,High,False,0.5,High,2,standard_multi,train,True
+D4_INC_161,Hostel,West Court,Counter 2W,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D4_INC_162,Hostel,Maple Hostel,Room 130W,1,1,Medium,Low,False,0.25,Medium,1,standard_singleton,train,True
+D4_INC_163,Hostel,West Court,Bay 4W,2,2,Medium,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D4_INC_164,Hostel,West Mess Pavilion,,2,2,Low,Medium,False,0.35,Low,0,missing_subunit,train,True
+D4_INC_165,Hostel,West Gate Stand,Rack 6W,3,3,Medium,High,False,0.5,High,2,dup_exact_like,test,True
+D4_INC_166,Hostel,Reading Rotunda W,Counter 2W,4,4,High,High,False,0.5,High,2,coord_flood,test,True
+D4_INC_167,Hostel,Gallery Hall W,Room 130W,4,4,Low,High,False,0.35,Medium,1,similar_diff_inc,test,True
+D4_INC_168,Hostel,Service Apron W,Bay 4W,4,4,Medium,Medium,False,0.15,Medium,1,negated_scope,validation,True
+D4_INC_169,Hostel,West Court,Sink 9W,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D4_INC_170,Hostel,Maple Hostel,Rack 6W,5,5,High,Medium,False,0.35,High,2,diff_vocab_same,validation,True
+D4_INC_171,Hostel,Innovation Ctr W4,Counter 2W,5,5,Low,Medium,False,0.65,Medium,1,en_tanglish_same,train,True
+D4_INC_172,Hostel,West Mess Pavilion,Room 130W,6,1,High,Medium,False,0.35,High,2,repeated_reporter,train,True
+D4_INC_173,Hostel,West Gate Stand,Bay 4W,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D4_INC_174,Hostel,Reading Rotunda W,Sink 9W,6,6,Low,High,False,0.5,Medium,1,standard_multi,train,True
+D4_INC_175,Hostel,Gallery Hall W,Rack 6W,7,7,Low,Low,False,0.25,Low,0,similar_diff_inc,train,True
+D4_INC_176,Hostel,Service Apron W,Counter 2W,7,7,Low,Medium,False,0.25,Low,0,coord_flood,train,True
+D4_INC_177,Hostel,West Court,Room 130W,7,7,Low,Medium,False,0.15,Low,0,diff_vocab_same,train,True
+D4_INC_178,Hostel,Maple Hostel,Bay 4W,8,8,Medium,Medium,False,0.25,Medium,1,standard_multi,train,True
+D4_INC_179,Hostel,Innovation Ctr W4,Sink 9W,8,8,Medium,Medium,False,0.65,High,2,en_tanglish_same,train,True
+D4_INC_180,Hostel,West Mess Pavilion,Rack 6W,9,9,Critical,Low,False,0.65,High,2,standard_multi,train,True
+D4_INC_181,Library,Maple Hostel,Stairwell W,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D4_INC_182,Library,Innovation Ctr W4,Room 506W,1,1,Critical,Low,False,0.65,High,2,standard_singleton,train,True
+D4_INC_183,Library,Maple Hostel,Desk 22W,2,2,Critical,Medium,False,0.25,High,2,same_loc_diff_issue,train,True
+D4_INC_184,Library,West Gate Stand,,2,2,Critical,Low,False,0.25,High,2,missing_subunit,train,True
+D4_INC_185,Library,Reading Rotunda W,Corridor W4,3,3,Low,High,False,0.65,Medium,1,dup_exact_like,train,True
+D4_INC_186,Library,Gallery Hall W,Stairwell W,4,4,Medium,Medium,False,0.25,Medium,1,coord_flood,train,True
+D4_INC_187,Library,Service Apron W,Room 506W,4,4,Medium,Low,False,0.15,Low,0,similar_diff_inc,train,True
+D4_INC_188,Library,West Court,Desk 22W,4,4,Low,Low,False,0.15,Low,0,negated_scope,test,True
+D4_INC_189,Library,Maple Hostel,Zone D2,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D4_INC_190,Library,Innovation Ctr W4,Corridor W4,5,5,Medium,High,False,0.35,Medium,1,diff_vocab_same,test,True
+D4_INC_191,Library,West Mess Pavilion,Stairwell W,5,5,Medium,High,False,0.25,Medium,1,en_tanglish_same,validation,True
+D4_INC_192,Library,West Gate Stand,Room 506W,6,1,Medium,Low,False,0.65,Medium,1,repeated_reporter,validation,True
+D4_INC_193,Library,Reading Rotunda W,Desk 22W,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,validation,True
+D4_INC_194,Library,Gallery Hall W,Zone D2,6,6,Medium,High,False,0.15,Medium,1,standard_multi,train,True
+D4_INC_195,Library,Service Apron W,Corridor W4,7,7,Medium,Low,False,0.25,Medium,1,similar_diff_inc,train,True
+D4_INC_196,Library,West Court,Stairwell W,7,7,Medium,Medium,False,0.65,High,2,coord_flood,train,True
+D4_INC_197,Library,Maple Hostel,Room 506W,7,7,Medium,Medium,False,0.25,Medium,1,diff_vocab_same,train,True
+D4_INC_198,Library,Innovation Ctr W4,Desk 22W,8,8,Medium,Low,False,0.15,Low,0,standard_multi,train,True
+D4_INC_199,Library,West Mess Pavilion,Zone D2,8,8,High,Medium,False,0.35,High,2,en_tanglish_same,train,True
+D4_INC_200,Library,West Gate Stand,Corridor W4,9,9,Medium,High,False,0.5,High,2,standard_multi,train,True

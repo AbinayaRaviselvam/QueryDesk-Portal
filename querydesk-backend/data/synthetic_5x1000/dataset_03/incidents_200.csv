@@ -1,0 +1,201 @@
+incident_id,category,location,subunit,complaint_count,distinct_reporters,severity,urgency,safety_risk,ground_truth_scope,ground_truth_priority,ranking_relevance,scenario_type,split,is_synthetic
+D3_INC_001,Infrastructure,South Quad,Room 220S,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,test,True
+D3_INC_002,Infrastructure,Scholars Tower,Bay 9S,1,1,Medium,Medium,False,0.5,Medium,1,standard_singleton,test,True
+D3_INC_003,Infrastructure,South Quad,Sink 5S,2,2,Critical,High,False,0.15,High,2,same_loc_diff_issue,test,True
+D3_INC_004,Infrastructure,South Canteen,,2,2,Low,Medium,False,0.15,Low,0,missing_subunit,validation,True
+D3_INC_005,Infrastructure,South Depot,Counter 5S,3,3,Medium,Medium,False,0.65,High,2,dup_exact_like,validation,True
+D3_INC_006,Infrastructure,Periodicals Wing S,Room 220S,4,4,Medium,Medium,False,0.5,Medium,1,coord_flood,validation,True
+D3_INC_007,Infrastructure,Auditorium S,Bay 9S,4,4,Low,Medium,False,0.25,Low,0,similar_diff_inc,train,True
+D3_INC_008,Infrastructure,Generator Yard S,Sink 5S,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D3_INC_009,Infrastructure,South Quad,Rack 2S,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D3_INC_010,Infrastructure,Scholars Tower,Counter 5S,5,5,High,High,False,0.25,High,2,diff_vocab_same,train,True
+D3_INC_011,Infrastructure,Research Hub S3,Room 220S,5,5,Medium,Low,False,0.35,Medium,1,en_tanglish_same,train,True
+D3_INC_012,Infrastructure,South Canteen,Bay 9S,6,1,High,High,False,0.5,High,2,repeated_reporter,train,True
+D3_INC_013,Infrastructure,South Depot,Sink 5S,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D3_INC_014,Infrastructure,Periodicals Wing S,Rack 2S,6,6,Low,High,False,0.5,Medium,1,standard_multi,train,True
+D3_INC_015,Infrastructure,Auditorium S,Counter 5S,7,7,High,Medium,False,0.35,High,2,similar_diff_inc,train,True
+D3_INC_016,Infrastructure,Generator Yard S,Room 220S,7,7,High,High,False,0.35,High,2,coord_flood,train,True
+D3_INC_017,Infrastructure,South Quad,Bay 9S,7,7,Medium,Medium,False,0.65,High,2,diff_vocab_same,train,True
+D3_INC_018,Infrastructure,Scholars Tower,Sink 5S,8,8,Medium,Low,False,0.25,Medium,1,standard_multi,train,True
+D3_INC_019,Infrastructure,Research Hub S3,Rack 2S,8,8,Critical,Medium,False,0.35,High,2,en_tanglish_same,train,True
+D3_INC_020,Infrastructure,South Canteen,Counter 5S,9,9,Critical,Medium,False,0.5,High,2,standard_multi,train,True
+D3_INC_021,Electrical,Scholars Tower,Room 412S,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D3_INC_022,Electrical,Research Hub S3,Desk 18S,1,1,High,Medium,False,0.5,High,2,standard_singleton,train,True
+D3_INC_023,Electrical,Scholars Tower,Zone C7,2,2,Medium,Low,False,0.25,Medium,1,same_loc_diff_issue,train,True
+D3_INC_024,Electrical,South Depot,,2,2,Medium,Medium,False,0.35,Medium,1,missing_subunit,test,True
+D3_INC_025,Electrical,Periodicals Wing S,Stairwell S,3,3,Medium,Medium,False,0.65,High,2,dup_exact_like,test,True
+D3_INC_026,Electrical,Auditorium S,Room 412S,4,4,Low,Medium,False,0.35,Low,0,coord_flood,test,True
+D3_INC_027,Electrical,Generator Yard S,Desk 18S,4,4,Low,Low,False,0.35,Low,0,similar_diff_inc,validation,True
+D3_INC_028,Electrical,South Quad,Zone C7,4,4,Low,Medium,False,0.15,Low,0,negated_scope,validation,True
+D3_INC_029,Electrical,Scholars Tower,Corridor S1,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D3_INC_030,Electrical,Research Hub S3,Stairwell S,5,5,Medium,High,False,0.25,Medium,1,diff_vocab_same,train,True
+D3_INC_031,Electrical,South Canteen,Room 412S,5,5,Low,Medium,False,0.15,Low,0,en_tanglish_same,train,True
+D3_INC_032,Electrical,South Depot,Desk 18S,6,1,Medium,Medium,False,0.65,High,2,repeated_reporter,train,True
+D3_INC_033,Electrical,Periodicals Wing S,Zone C7,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D3_INC_034,Electrical,Auditorium S,Corridor S1,6,6,Medium,Medium,False,0.15,Medium,1,standard_multi,train,True
+D3_INC_035,Electrical,Generator Yard S,Stairwell S,7,7,Critical,Medium,False,0.15,High,2,similar_diff_inc,train,True
+D3_INC_036,Electrical,South Quad,Room 412S,7,7,Low,Low,False,0.25,Low,0,coord_flood,train,True
+D3_INC_037,Electrical,Scholars Tower,Desk 18S,7,7,Medium,Medium,False,0.25,Medium,1,diff_vocab_same,train,True
+D3_INC_038,Electrical,Research Hub S3,Zone C7,8,8,High,Low,False,0.35,Medium,1,standard_multi,train,True
+D3_INC_039,Electrical,South Canteen,Corridor S1,8,8,High,Low,False,0.65,High,2,en_tanglish_same,train,True
+D3_INC_040,Electrical,South Depot,Stairwell S,9,9,High,Medium,False,0.25,High,2,standard_multi,train,True
+D3_INC_041,Network,Research Hub S3,Bay 9S,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D3_INC_042,Network,South Canteen,Sink 5S,1,1,Critical,Medium,False,0.35,High,2,standard_singleton,train,True
+D3_INC_043,Network,Research Hub S3,Rack 2S,2,2,Critical,Medium,False,0.15,High,2,same_loc_diff_issue,train,True
+D3_INC_044,Network,Periodicals Wing S,,2,2,Low,High,False,0.25,Medium,1,missing_subunit,train,True
+D3_INC_045,Network,Auditorium S,Room 220S,3,3,High,High,False,0.5,High,2,dup_exact_like,train,True
+D3_INC_046,Network,Generator Yard S,Bay 9S,4,4,High,Low,False,0.25,Medium,1,coord_flood,train,True
+D3_INC_047,Network,South Quad,Sink 5S,4,4,High,Low,False,0.15,Medium,1,similar_diff_inc,test,True
+D3_INC_048,Network,Scholars Tower,Rack 2S,4,4,Low,Medium,False,0.15,Low,0,negated_scope,test,True
+D3_INC_049,Network,Research Hub S3,Counter 5S,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D3_INC_050,Network,South Canteen,Room 220S,5,5,High,Low,False,0.5,Medium,1,diff_vocab_same,validation,True
+D3_INC_051,Network,South Depot,Bay 9S,5,5,Low,Medium,False,0.65,Medium,1,en_tanglish_same,validation,True
+D3_INC_052,Network,Periodicals Wing S,Sink 5S,6,1,High,Medium,False,0.65,High,2,repeated_reporter,validation,True
+D3_INC_053,Network,Auditorium S,Rack 2S,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D3_INC_054,Network,Generator Yard S,Counter 5S,6,6,High,Medium,False,0.55,High,2,standard_multi,train,True
+D3_INC_055,Network,South Quad,Room 220S,7,7,High,High,False,0.25,High,2,similar_diff_inc,train,True
+D3_INC_056,Network,Scholars Tower,Bay 9S,7,7,High,Low,False,0.25,Medium,1,coord_flood,train,True
+D3_INC_057,Network,Research Hub S3,Sink 5S,7,7,Medium,High,False,0.25,Medium,1,diff_vocab_same,train,True
+D3_INC_058,Network,South Canteen,Rack 2S,8,8,High,High,False,0.55,High,2,standard_multi,train,True
+D3_INC_059,Network,South Depot,Counter 5S,8,8,High,Medium,False,0.35,High,2,en_tanglish_same,train,True
+D3_INC_060,Network,Periodicals Wing S,Room 220S,9,9,High,High,False,0.55,High,2,standard_multi,train,True
+D3_INC_061,Sanitation,South Canteen,Desk 18S,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D3_INC_062,Sanitation,South Depot,Zone C7,1,1,Medium,High,False,0.25,Medium,1,standard_singleton,train,True
+D3_INC_063,Sanitation,South Canteen,Corridor S1,2,2,Medium,Low,False,0.15,Low,0,same_loc_diff_issue,train,True
+D3_INC_064,Sanitation,Auditorium S,,2,2,Medium,High,False,0.35,Medium,1,missing_subunit,train,True
+D3_INC_065,Sanitation,Generator Yard S,Room 412S,3,3,Critical,Medium,False,0.25,High,2,dup_exact_like,train,True
+D3_INC_066,Sanitation,South Quad,Desk 18S,4,4,Low,Low,False,0.25,Low,0,coord_flood,train,True
+D3_INC_067,Sanitation,Scholars Tower,Zone C7,4,4,Critical,Medium,False,0.25,High,2,similar_diff_inc,train,True
+D3_INC_068,Sanitation,Research Hub S3,Corridor S1,4,4,Medium,Low,False,0.15,Low,0,negated_scope,train,True
+D3_INC_069,Sanitation,South Canteen,Stairwell S,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D3_INC_070,Sanitation,South Depot,Room 412S,5,5,Medium,Medium,False,0.15,Medium,1,diff_vocab_same,test,True
+D3_INC_071,Sanitation,Periodicals Wing S,Desk 18S,5,5,Medium,Medium,False,0.15,Medium,1,en_tanglish_same,test,True
+D3_INC_072,Sanitation,Auditorium S,Zone C7,6,1,Medium,Low,False,0.15,Low,0,repeated_reporter,test,True
+D3_INC_073,Sanitation,Generator Yard S,Corridor S1,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,validation,True
+D3_INC_074,Sanitation,South Quad,Stairwell S,6,6,Low,Medium,False,0.35,Low,0,standard_multi,validation,True
+D3_INC_075,Sanitation,Scholars Tower,Room 412S,7,7,Medium,High,False,0.65,High,2,similar_diff_inc,validation,True
+D3_INC_076,Sanitation,Research Hub S3,Desk 18S,7,7,Medium,High,False,0.15,Medium,1,coord_flood,train,True
+D3_INC_077,Sanitation,South Canteen,Zone C7,7,7,Medium,High,False,0.5,High,2,diff_vocab_same,train,True
+D3_INC_078,Sanitation,South Depot,Corridor S1,8,8,Medium,Medium,False,0.35,Medium,1,standard_multi,train,True
+D3_INC_079,Sanitation,Periodicals Wing S,Stairwell S,8,8,Medium,Low,False,0.65,Medium,1,en_tanglish_same,train,True
+D3_INC_080,Sanitation,Auditorium S,Room 412S,9,9,High,Low,False,0.25,Medium,1,standard_multi,train,True
+D3_INC_081,Transport,South Depot,Sink 5S,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D3_INC_082,Transport,Periodicals Wing S,Rack 2S,1,1,Low,High,False,0.25,Medium,1,standard_singleton,train,True
+D3_INC_083,Transport,South Depot,Counter 5S,2,2,Medium,Medium,False,0.65,High,2,same_loc_diff_issue,train,True
+D3_INC_084,Transport,Generator Yard S,,2,2,High,High,False,0.35,High,2,missing_subunit,train,True
+D3_INC_085,Transport,South Quad,Bay 9S,3,3,High,Medium,False,0.35,High,2,dup_exact_like,train,True
+D3_INC_086,Transport,Scholars Tower,Sink 5S,4,4,Critical,Critical,False,0.65,Critical,3,coord_flood,train,True
+D3_INC_087,Transport,Research Hub S3,Rack 2S,4,4,High,Medium,False,0.25,High,2,similar_diff_inc,train,True
+D3_INC_088,Transport,South Canteen,Counter 5S,4,4,Medium,Medium,False,0.15,Medium,1,negated_scope,train,True
+D3_INC_089,Transport,South Depot,Room 220S,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D3_INC_090,Transport,Periodicals Wing S,Bay 9S,5,5,Medium,High,False,0.15,Medium,1,diff_vocab_same,train,True
+D3_INC_091,Transport,Auditorium S,Sink 5S,5,5,High,Medium,False,0.35,High,2,en_tanglish_same,train,True
+D3_INC_092,Transport,Generator Yard S,Rack 2S,6,1,Medium,High,False,0.65,High,2,repeated_reporter,train,True
+D3_INC_093,Transport,South Quad,Counter 5S,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,test,True
+D3_INC_094,Transport,Scholars Tower,Room 220S,6,6,High,Medium,False,0.7,High,2,standard_multi,test,True
+D3_INC_095,Transport,Research Hub S3,Bay 9S,7,7,Critical,High,False,0.5,Critical,3,similar_diff_inc,test,True
+D3_INC_096,Transport,South Canteen,Sink 5S,7,7,Low,Medium,False,0.25,Low,0,coord_flood,validation,True
+D3_INC_097,Transport,South Depot,Rack 2S,7,7,High,Low,False,0.35,Medium,1,diff_vocab_same,validation,True
+D3_INC_098,Transport,Periodicals Wing S,Counter 5S,8,8,High,High,False,0.55,High,2,standard_multi,validation,True
+D3_INC_099,Transport,Auditorium S,Room 220S,8,8,Medium,Medium,False,0.25,Medium,1,en_tanglish_same,train,True
+D3_INC_100,Transport,Generator Yard S,Bay 9S,9,9,High,High,False,0.55,High,2,standard_multi,train,True
+D3_INC_101,Mess,Periodicals Wing S,Zone C7,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,validation,True
+D3_INC_102,Mess,Auditorium S,Corridor S1,1,1,Low,Medium,False,0.25,Low,0,standard_singleton,train,True
+D3_INC_103,Mess,Periodicals Wing S,Stairwell S,2,2,High,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D3_INC_104,Mess,South Quad,,2,2,Medium,Medium,False,0.65,High,2,missing_subunit,train,True
+D3_INC_105,Mess,Scholars Tower,Desk 18S,3,3,High,Low,False,0.15,Medium,1,dup_exact_like,train,True
+D3_INC_106,Mess,Research Hub S3,Zone C7,4,4,Critical,Medium,False,0.25,High,2,coord_flood,train,True
+D3_INC_107,Mess,South Canteen,Corridor S1,4,4,Medium,Low,False,0.35,Medium,1,similar_diff_inc,train,True
+D3_INC_108,Mess,South Depot,Stairwell S,4,4,Medium,Low,False,0.15,Low,0,negated_scope,train,True
+D3_INC_109,Mess,Periodicals Wing S,Room 412S,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D3_INC_110,Mess,Auditorium S,Desk 18S,5,5,High,Low,False,0.15,Medium,1,diff_vocab_same,train,True
+D3_INC_111,Mess,Generator Yard S,Zone C7,5,5,Medium,Low,False,0.15,Low,0,en_tanglish_same,train,True
+D3_INC_112,Mess,South Quad,Corridor S1,6,1,Medium,Low,False,0.25,Medium,1,repeated_reporter,train,True
+D3_INC_113,Mess,Scholars Tower,Stairwell S,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,train,True
+D3_INC_114,Mess,Research Hub S3,Room 412S,6,6,High,Medium,False,0.7,High,2,standard_multi,train,True
+D3_INC_115,Mess,South Canteen,Desk 18S,7,7,High,Medium,False,0.65,High,2,similar_diff_inc,train,True
+D3_INC_116,Mess,South Depot,Zone C7,7,7,High,Low,False,0.35,Medium,1,coord_flood,test,True
+D3_INC_117,Mess,Periodicals Wing S,Corridor S1,7,7,Low,Medium,False,0.5,Medium,1,diff_vocab_same,test,True
+D3_INC_118,Mess,Auditorium S,Stairwell S,8,8,High,Medium,False,0.55,High,2,standard_multi,test,True
+D3_INC_119,Mess,Generator Yard S,Room 412S,8,8,Low,Medium,False,0.25,Low,0,en_tanglish_same,validation,True
+D3_INC_120,Mess,South Quad,Desk 18S,9,9,High,Medium,False,0.55,High,2,standard_multi,validation,True
+D3_INC_121,Safety,Auditorium S,Rack 2S,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,test,True
+D3_INC_122,Safety,Generator Yard S,Counter 5S,1,1,Critical,Critical,True,0.65,Critical,3,standard_singleton,validation,True
+D3_INC_123,Safety,Auditorium S,Room 220S,2,2,Critical,Critical,True,0.35,Critical,3,same_loc_diff_issue,validation,True
+D3_INC_124,Safety,Scholars Tower,,2,2,Low,Medium,False,0.35,Low,0,missing_subunit,validation,True
+D3_INC_125,Safety,Research Hub S3,Sink 5S,3,3,Medium,Low,False,0.25,Medium,1,dup_exact_like,train,True
+D3_INC_126,Safety,South Canteen,Rack 2S,4,4,Low,Low,False,0.15,Low,0,coord_flood,train,True
+D3_INC_127,Safety,South Depot,Counter 5S,4,4,Critical,Medium,False,0.35,High,2,similar_diff_inc,train,True
+D3_INC_128,Safety,Periodicals Wing S,Room 220S,4,4,Low,Medium,False,0.15,Low,0,negated_scope,train,True
+D3_INC_129,Safety,Auditorium S,Bay 9S,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D3_INC_130,Safety,Generator Yard S,Sink 5S,5,5,Critical,Critical,True,0.65,Critical,3,diff_vocab_same,train,True
+D3_INC_131,Safety,South Quad,Rack 2S,5,5,High,High,False,0.25,High,2,en_tanglish_same,train,True
+D3_INC_132,Safety,Scholars Tower,Counter 5S,6,1,Low,Low,False,0.15,Low,0,repeated_reporter,train,True
+D3_INC_133,Safety,Research Hub S3,Room 220S,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,train,True
+D3_INC_134,Safety,South Canteen,Bay 9S,6,6,Medium,Medium,False,0.25,Medium,1,standard_multi,train,True
+D3_INC_135,Safety,South Depot,Sink 5S,7,7,Medium,Low,False,0.25,Medium,1,similar_diff_inc,train,True
+D3_INC_136,Safety,Periodicals Wing S,Rack 2S,7,7,Low,Low,False,0.25,Low,0,coord_flood,train,True
+D3_INC_137,Safety,Auditorium S,Counter 5S,7,7,Medium,Medium,False,0.65,High,2,diff_vocab_same,train,True
+D3_INC_138,Safety,Generator Yard S,Room 220S,8,8,Medium,High,False,0.25,Medium,1,standard_multi,train,True
+D3_INC_139,Safety,South Quad,Bay 9S,8,8,High,Low,False,0.15,Medium,1,en_tanglish_same,test,True
+D3_INC_140,Safety,Scholars Tower,Sink 5S,9,9,Critical,Medium,False,0.65,Critical,3,standard_multi,test,True
+D3_INC_141,Classroom,Generator Yard S,Corridor S1,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D3_INC_142,Classroom,South Quad,Stairwell S,1,1,Medium,Medium,False,0.25,Medium,1,standard_singleton,test,True
+D3_INC_143,Classroom,Generator Yard S,Room 412S,2,2,Medium,Low,False,0.25,Medium,1,same_loc_diff_issue,test,True
+D3_INC_144,Classroom,Research Hub S3,,2,2,Medium,Low,False,0.5,Medium,1,missing_subunit,test,True
+D3_INC_145,Classroom,South Canteen,Zone C7,3,3,High,Medium,False,0.5,High,2,dup_exact_like,validation,True
+D3_INC_146,Classroom,South Depot,Corridor S1,4,4,Low,Medium,False,0.35,Low,0,coord_flood,validation,True
+D3_INC_147,Classroom,Periodicals Wing S,Stairwell S,4,4,Medium,High,False,0.25,Medium,1,similar_diff_inc,validation,True
+D3_INC_148,Classroom,Auditorium S,Room 412S,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D3_INC_149,Classroom,Generator Yard S,Desk 18S,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D3_INC_150,Classroom,South Quad,Zone C7,5,5,Medium,Medium,False,0.25,Medium,1,diff_vocab_same,train,True
+D3_INC_151,Classroom,Scholars Tower,Corridor S1,5,5,Low,Medium,False,0.25,Low,0,en_tanglish_same,train,True
+D3_INC_152,Classroom,Research Hub S3,Stairwell S,6,1,Medium,Medium,False,0.15,Medium,1,repeated_reporter,train,True
+D3_INC_153,Classroom,South Canteen,Room 412S,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D3_INC_154,Classroom,South Depot,Desk 18S,6,6,Critical,Critical,False,0.25,Critical,3,standard_multi,train,True
+D3_INC_155,Classroom,Periodicals Wing S,Zone C7,7,7,Low,High,False,0.15,Low,0,similar_diff_inc,train,True
+D3_INC_156,Classroom,Auditorium S,Corridor S1,7,7,Medium,High,False,0.35,Medium,1,coord_flood,train,True
+D3_INC_157,Classroom,Generator Yard S,Stairwell S,7,7,High,Medium,False,0.5,High,2,diff_vocab_same,train,True
+D3_INC_158,Classroom,South Quad,Room 412S,8,8,Medium,Medium,False,0.15,Medium,1,standard_multi,train,True
+D3_INC_159,Classroom,Scholars Tower,Desk 18S,8,8,High,Medium,False,0.65,High,2,en_tanglish_same,train,True
+D3_INC_160,Classroom,Research Hub S3,Zone C7,9,9,High,High,False,0.15,High,2,standard_multi,train,True
+D3_INC_161,Hostel,South Quad,Counter 5S,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D3_INC_162,Hostel,Scholars Tower,Room 220S,1,1,Medium,Medium,False,0.15,Medium,1,standard_singleton,train,True
+D3_INC_163,Hostel,South Quad,Bay 9S,2,2,Medium,High,False,0.65,High,2,same_loc_diff_issue,train,True
+D3_INC_164,Hostel,South Canteen,,2,2,Medium,Low,False,0.25,Medium,1,missing_subunit,train,True
+D3_INC_165,Hostel,South Depot,Rack 2S,3,3,Critical,Low,False,0.25,High,2,dup_exact_like,test,True
+D3_INC_166,Hostel,Periodicals Wing S,Counter 5S,4,4,Critical,High,False,0.35,High,2,coord_flood,test,True
+D3_INC_167,Hostel,Auditorium S,Room 220S,4,4,Low,High,False,0.25,Medium,1,similar_diff_inc,test,True
+D3_INC_168,Hostel,Generator Yard S,Bay 9S,4,4,Low,Low,False,0.15,Low,0,negated_scope,validation,True
+D3_INC_169,Hostel,South Quad,Sink 5S,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D3_INC_170,Hostel,Scholars Tower,Rack 2S,5,5,Medium,Low,False,0.65,Medium,1,diff_vocab_same,validation,True
+D3_INC_171,Hostel,Research Hub S3,Counter 5S,5,5,Low,High,False,0.5,Medium,1,en_tanglish_same,train,True
+D3_INC_172,Hostel,South Canteen,Room 220S,6,1,Low,Medium,False,0.25,Low,0,repeated_reporter,train,True
+D3_INC_173,Hostel,South Depot,Bay 9S,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D3_INC_174,Hostel,Periodicals Wing S,Sink 5S,6,6,Low,Low,False,0.15,Low,0,standard_multi,train,True
+D3_INC_175,Hostel,Auditorium S,Rack 2S,7,7,Low,Medium,False,0.5,Medium,1,similar_diff_inc,train,True
+D3_INC_176,Hostel,Generator Yard S,Counter 5S,7,7,Medium,Medium,False,0.25,Medium,1,coord_flood,train,True
+D3_INC_177,Hostel,South Quad,Room 220S,7,7,Medium,High,False,0.65,High,2,diff_vocab_same,train,True
+D3_INC_178,Hostel,Scholars Tower,Bay 9S,8,8,Medium,Medium,False,0.5,Medium,1,standard_multi,train,True
+D3_INC_179,Hostel,Research Hub S3,Sink 5S,8,8,Medium,High,False,0.35,Medium,1,en_tanglish_same,train,True
+D3_INC_180,Hostel,South Canteen,Rack 2S,9,9,Critical,Medium,False,0.65,Critical,3,standard_multi,train,True
+D3_INC_181,Library,Scholars Tower,Stairwell S,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D3_INC_182,Library,Research Hub S3,Room 412S,1,1,Medium,Medium,False,0.5,Medium,1,standard_singleton,train,True
+D3_INC_183,Library,Scholars Tower,Desk 18S,2,2,Medium,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D3_INC_184,Library,South Depot,,2,2,Low,Medium,False,0.35,Low,0,missing_subunit,train,True
+D3_INC_185,Library,Periodicals Wing S,Corridor S1,3,3,Critical,High,False,0.5,Critical,3,dup_exact_like,train,True
+D3_INC_186,Library,Auditorium S,Stairwell S,4,4,High,Low,False,0.25,Medium,1,coord_flood,train,True
+D3_INC_187,Library,Generator Yard S,Room 412S,4,4,Medium,High,False,0.65,High,2,similar_diff_inc,train,True
+D3_INC_188,Library,South Quad,Desk 18S,4,4,Medium,Low,False,0.15,Low,0,negated_scope,test,True
+D3_INC_189,Library,Scholars Tower,Zone C7,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D3_INC_190,Library,Research Hub S3,Corridor S1,5,5,Medium,Low,False,0.15,Low,0,diff_vocab_same,test,True
+D3_INC_191,Library,South Canteen,Stairwell S,5,5,Low,High,False,0.15,Low,0,en_tanglish_same,validation,True
+D3_INC_192,Library,South Depot,Room 412S,6,1,Medium,Critical,False,0.35,High,2,repeated_reporter,validation,True
+D3_INC_193,Library,Periodicals Wing S,Desk 18S,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,validation,True
+D3_INC_194,Library,Auditorium S,Zone C7,6,6,High,High,False,0.5,High,2,standard_multi,train,True
+D3_INC_195,Library,Generator Yard S,Corridor S1,7,7,Low,Low,False,0.65,Medium,1,similar_diff_inc,train,True
+D3_INC_196,Library,South Quad,Stairwell S,7,7,Medium,Medium,False,0.35,Medium,1,coord_flood,train,True
+D3_INC_197,Library,Scholars Tower,Room 412S,7,7,Medium,Medium,False,0.65,High,2,diff_vocab_same,train,True
+D3_INC_198,Library,Research Hub S3,Desk 18S,8,8,Medium,Low,False,0.65,Medium,1,standard_multi,train,True
+D3_INC_199,Library,South Canteen,Zone C7,8,8,Low,Medium,False,0.15,Low,0,en_tanglish_same,train,True
+D3_INC_200,Library,South Depot,Corridor S1,9,9,High,Low,False,0.15,Medium,1,standard_multi,train,True

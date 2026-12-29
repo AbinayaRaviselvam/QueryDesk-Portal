@@ -1,0 +1,201 @@
+incident_id,category,location,subunit,complaint_count,distinct_reporters,severity,urgency,safety_risk,ground_truth_scope,ground_truth_priority,ranking_relevance,scenario_type,split,is_synthetic
+D1_INC_001,Infrastructure,North Wing,Room 101N,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,test,True
+D1_INC_002,Infrastructure,Block Alpha,Bay 1N,1,1,Low,Low,False,0.5,Low,0,standard_singleton,test,True
+D1_INC_003,Infrastructure,North Wing,Sink 2N,2,2,Medium,High,False,0.15,Medium,1,same_loc_diff_issue,test,True
+D1_INC_004,Infrastructure,Central Mess,,2,2,High,Medium,False,0.65,High,2,missing_subunit,validation,True
+D1_INC_005,Infrastructure,North Bus Bay,Counter 1N,3,3,High,Low,False,0.5,Medium,1,dup_exact_like,validation,True
+D1_INC_006,Infrastructure,Old Library,Room 101N,4,4,Critical,High,False,0.15,High,2,coord_flood,validation,True
+D1_INC_007,Infrastructure,Lecture Hall N,Bay 1N,4,4,Medium,Medium,False,0.25,Medium,1,similar_diff_inc,train,True
+D1_INC_008,Infrastructure,Utility Yard N,Sink 2N,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D1_INC_009,Infrastructure,North Wing,Rack 4N,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D1_INC_010,Infrastructure,Block Alpha,Counter 1N,5,5,Medium,Critical,False,0.35,High,2,diff_vocab_same,train,True
+D1_INC_011,Infrastructure,Computing Lab N1,Room 101N,5,5,Low,High,False,0.35,Medium,1,en_tanglish_same,train,True
+D1_INC_012,Infrastructure,Central Mess,Bay 1N,6,1,Medium,High,False,0.15,Medium,1,repeated_reporter,train,True
+D1_INC_013,Infrastructure,North Bus Bay,Sink 2N,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D1_INC_014,Infrastructure,Old Library,Rack 4N,6,6,Low,Medium,False,0.15,Low,0,standard_multi,train,True
+D1_INC_015,Infrastructure,Lecture Hall N,Counter 1N,7,7,Medium,High,False,0.35,Medium,1,similar_diff_inc,train,True
+D1_INC_016,Infrastructure,Utility Yard N,Room 101N,7,7,Low,Low,False,0.65,Medium,1,coord_flood,train,True
+D1_INC_017,Infrastructure,North Wing,Bay 1N,7,7,High,Low,False,0.65,High,2,diff_vocab_same,train,True
+D1_INC_018,Infrastructure,Block Alpha,Sink 2N,8,8,Medium,Low,False,0.35,Medium,1,standard_multi,train,True
+D1_INC_019,Infrastructure,Computing Lab N1,Rack 4N,8,8,Critical,High,False,0.25,High,2,en_tanglish_same,train,True
+D1_INC_020,Infrastructure,Central Mess,Counter 1N,9,9,Medium,High,False,0.65,High,2,standard_multi,train,True
+D1_INC_021,Electrical,Block Alpha,Room 204N,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D1_INC_022,Electrical,Computing Lab N1,Desk 3N,1,1,Low,High,False,0.25,Medium,1,standard_singleton,train,True
+D1_INC_023,Electrical,Block Alpha,Zone A1,2,2,Medium,Medium,False,0.35,Medium,1,same_loc_diff_issue,train,True
+D1_INC_024,Electrical,North Bus Bay,,2,2,High,Medium,False,0.25,High,2,missing_subunit,test,True
+D1_INC_025,Electrical,Old Library,Stairwell N,3,3,Low,Low,False,0.15,Low,0,dup_exact_like,test,True
+D1_INC_026,Electrical,Lecture Hall N,Room 204N,4,4,Low,High,False,0.5,Medium,1,coord_flood,test,True
+D1_INC_027,Electrical,Utility Yard N,Desk 3N,4,4,Critical,Critical,False,0.25,Critical,3,similar_diff_inc,validation,True
+D1_INC_028,Electrical,North Wing,Zone A1,4,4,Low,Medium,False,0.15,Low,0,negated_scope,validation,True
+D1_INC_029,Electrical,Block Alpha,Corridor N2,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D1_INC_030,Electrical,Computing Lab N1,Stairwell N,5,5,High,Low,False,0.65,High,2,diff_vocab_same,train,True
+D1_INC_031,Electrical,Central Mess,Room 204N,5,5,Low,Medium,False,0.15,Low,0,en_tanglish_same,train,True
+D1_INC_032,Electrical,North Bus Bay,Desk 3N,6,1,High,Low,False,0.35,Medium,1,repeated_reporter,train,True
+D1_INC_033,Electrical,Old Library,Zone A1,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D1_INC_034,Electrical,Lecture Hall N,Corridor N2,6,6,Medium,Medium,False,0.35,Medium,1,standard_multi,train,True
+D1_INC_035,Electrical,Utility Yard N,Stairwell N,7,7,High,Low,False,0.35,Medium,1,similar_diff_inc,train,True
+D1_INC_036,Electrical,North Wing,Room 204N,7,7,Low,Medium,False,0.5,Medium,1,coord_flood,train,True
+D1_INC_037,Electrical,Block Alpha,Desk 3N,7,7,High,High,False,0.25,High,2,diff_vocab_same,train,True
+D1_INC_038,Electrical,Computing Lab N1,Zone A1,8,8,Low,Medium,False,0.15,Low,0,standard_multi,train,True
+D1_INC_039,Electrical,Central Mess,Corridor N2,8,8,Low,High,False,0.65,Medium,1,en_tanglish_same,train,True
+D1_INC_040,Electrical,North Bus Bay,Stairwell N,9,9,Low,Low,False,0.65,Medium,1,standard_multi,train,True
+D1_INC_041,Network,Computing Lab N1,Bay 1N,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D1_INC_042,Network,Central Mess,Sink 2N,1,1,Medium,Critical,False,0.5,High,2,standard_singleton,train,True
+D1_INC_043,Network,Computing Lab N1,Rack 4N,2,2,High,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D1_INC_044,Network,Old Library,,2,2,Medium,High,False,0.25,Medium,1,missing_subunit,train,True
+D1_INC_045,Network,Lecture Hall N,Room 101N,3,3,Medium,Medium,False,0.25,Medium,1,dup_exact_like,train,True
+D1_INC_046,Network,Utility Yard N,Bay 1N,4,4,Low,High,False,0.65,Medium,1,coord_flood,train,True
+D1_INC_047,Network,North Wing,Sink 2N,4,4,High,High,False,0.25,High,2,similar_diff_inc,test,True
+D1_INC_048,Network,Block Alpha,Rack 4N,4,4,Medium,Medium,False,0.15,Medium,1,negated_scope,test,True
+D1_INC_049,Network,Computing Lab N1,Counter 1N,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D1_INC_050,Network,Central Mess,Room 101N,5,5,Medium,Low,False,0.65,Medium,1,diff_vocab_same,validation,True
+D1_INC_051,Network,North Bus Bay,Bay 1N,5,5,Medium,High,False,0.5,High,2,en_tanglish_same,validation,True
+D1_INC_052,Network,Old Library,Sink 2N,6,1,Medium,Low,False,0.65,Medium,1,repeated_reporter,validation,True
+D1_INC_053,Network,Lecture Hall N,Rack 4N,6,6,Low,Low,False,0.2,Low,0,low_sev_multi,train,True
+D1_INC_054,Network,Utility Yard N,Counter 1N,6,6,High,Medium,False,0.7,High,2,standard_multi,train,True
+D1_INC_055,Network,North Wing,Room 101N,7,7,Medium,Medium,False,0.35,Medium,1,similar_diff_inc,train,True
+D1_INC_056,Network,Block Alpha,Bay 1N,7,7,Critical,Low,False,0.35,High,2,coord_flood,train,True
+D1_INC_057,Network,Computing Lab N1,Sink 2N,7,7,Medium,Medium,False,0.5,Medium,1,diff_vocab_same,train,True
+D1_INC_058,Network,Central Mess,Rack 4N,8,8,High,Medium,False,0.7,High,2,standard_multi,train,True
+D1_INC_059,Network,North Bus Bay,Counter 1N,8,8,Critical,High,False,0.65,Critical,3,en_tanglish_same,train,True
+D1_INC_060,Network,Old Library,Room 101N,9,9,High,High,False,0.55,High,2,standard_multi,train,True
+D1_INC_061,Sanitation,Central Mess,Desk 3N,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,train,True
+D1_INC_062,Sanitation,North Bus Bay,Zone A1,1,1,Low,Low,False,0.35,Low,0,standard_singleton,train,True
+D1_INC_063,Sanitation,Central Mess,Corridor N2,2,2,Medium,Low,False,0.65,Medium,1,same_loc_diff_issue,train,True
+D1_INC_064,Sanitation,Lecture Hall N,,2,2,Low,Medium,False,0.25,Low,0,missing_subunit,train,True
+D1_INC_065,Sanitation,Utility Yard N,Room 204N,3,3,High,Medium,False,0.15,Medium,1,dup_exact_like,train,True
+D1_INC_066,Sanitation,North Wing,Desk 3N,4,4,Medium,Low,False,0.5,Medium,1,coord_flood,train,True
+D1_INC_067,Sanitation,Block Alpha,Zone A1,4,4,High,Medium,False,0.5,High,2,similar_diff_inc,train,True
+D1_INC_068,Sanitation,Computing Lab N1,Corridor N2,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D1_INC_069,Sanitation,Central Mess,Stairwell N,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D1_INC_070,Sanitation,North Bus Bay,Room 204N,5,5,Medium,Low,False,0.65,Medium,1,diff_vocab_same,test,True
+D1_INC_071,Sanitation,Old Library,Desk 3N,5,5,Medium,High,False,0.35,Medium,1,en_tanglish_same,test,True
+D1_INC_072,Sanitation,Lecture Hall N,Zone A1,6,1,Medium,Low,False,0.15,Low,0,repeated_reporter,test,True
+D1_INC_073,Sanitation,Utility Yard N,Corridor N2,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,validation,True
+D1_INC_074,Sanitation,North Wing,Stairwell N,6,6,Low,Medium,False,0.35,Low,0,standard_multi,validation,True
+D1_INC_075,Sanitation,Block Alpha,Room 204N,7,7,Low,Medium,False,0.35,Low,0,similar_diff_inc,validation,True
+D1_INC_076,Sanitation,Computing Lab N1,Desk 3N,7,7,Critical,Medium,False,0.35,High,2,coord_flood,train,True
+D1_INC_077,Sanitation,Central Mess,Zone A1,7,7,Low,Low,False,0.5,Low,0,diff_vocab_same,train,True
+D1_INC_078,Sanitation,North Bus Bay,Corridor N2,8,8,High,High,False,0.5,High,2,standard_multi,train,True
+D1_INC_079,Sanitation,Old Library,Stairwell N,8,8,Low,High,False,0.5,Medium,1,en_tanglish_same,train,True
+D1_INC_080,Sanitation,Lecture Hall N,Room 204N,9,9,High,Critical,False,0.5,Critical,3,standard_multi,train,True
+D1_INC_081,Transport,North Bus Bay,Sink 2N,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,train,True
+D1_INC_082,Transport,Old Library,Rack 4N,1,1,Low,Critical,False,0.15,Medium,1,standard_singleton,train,True
+D1_INC_083,Transport,North Bus Bay,Counter 1N,2,2,Medium,Medium,False,0.15,Medium,1,same_loc_diff_issue,train,True
+D1_INC_084,Transport,Utility Yard N,,2,2,Critical,Critical,False,0.5,Critical,3,missing_subunit,train,True
+D1_INC_085,Transport,North Wing,Bay 1N,3,3,High,Medium,False,0.25,High,2,dup_exact_like,train,True
+D1_INC_086,Transport,Block Alpha,Sink 2N,4,4,Medium,Low,False,0.15,Low,0,coord_flood,train,True
+D1_INC_087,Transport,Computing Lab N1,Rack 4N,4,4,Critical,Medium,False,0.25,High,2,similar_diff_inc,train,True
+D1_INC_088,Transport,Central Mess,Counter 1N,4,4,Medium,Medium,False,0.15,Medium,1,negated_scope,train,True
+D1_INC_089,Transport,North Bus Bay,Room 101N,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D1_INC_090,Transport,Old Library,Bay 1N,5,5,Low,Low,False,0.5,Low,0,diff_vocab_same,train,True
+D1_INC_091,Transport,Lecture Hall N,Sink 2N,5,5,Critical,Low,False,0.25,High,2,en_tanglish_same,train,True
+D1_INC_092,Transport,Utility Yard N,Rack 4N,6,1,Low,Critical,False,0.15,Medium,1,repeated_reporter,train,True
+D1_INC_093,Transport,North Wing,Counter 1N,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,test,True
+D1_INC_094,Transport,Block Alpha,Room 101N,6,6,High,High,False,0.55,High,2,standard_multi,test,True
+D1_INC_095,Transport,Computing Lab N1,Bay 1N,7,7,High,Medium,False,0.5,High,2,similar_diff_inc,test,True
+D1_INC_096,Transport,Central Mess,Sink 2N,7,7,High,Low,False,0.65,High,2,coord_flood,validation,True
+D1_INC_097,Transport,North Bus Bay,Rack 4N,7,7,Medium,Medium,False,0.25,Medium,1,diff_vocab_same,validation,True
+D1_INC_098,Transport,Old Library,Counter 1N,8,8,High,High,False,0.7,Critical,3,standard_multi,validation,True
+D1_INC_099,Transport,Lecture Hall N,Room 101N,8,8,Medium,High,False,0.15,Medium,1,en_tanglish_same,train,True
+D1_INC_100,Transport,Utility Yard N,Bay 1N,9,9,High,High,False,0.7,Critical,3,standard_multi,train,True
+D1_INC_101,Mess,Old Library,Zone A1,1,1,Critical,Critical,True,0.65,Critical,3,safety_singleton,validation,True
+D1_INC_102,Mess,Lecture Hall N,Corridor N2,1,1,Medium,High,False,0.35,Medium,1,standard_singleton,train,True
+D1_INC_103,Mess,Old Library,Stairwell N,2,2,Low,Medium,False,0.15,Low,0,same_loc_diff_issue,train,True
+D1_INC_104,Mess,North Wing,,2,2,Medium,Medium,False,0.5,Medium,1,missing_subunit,train,True
+D1_INC_105,Mess,Block Alpha,Desk 3N,3,3,Medium,High,False,0.25,Medium,1,dup_exact_like,train,True
+D1_INC_106,Mess,Computing Lab N1,Zone A1,4,4,Medium,Medium,False,0.15,Medium,1,coord_flood,train,True
+D1_INC_107,Mess,Central Mess,Corridor N2,4,4,High,High,False,0.25,High,2,similar_diff_inc,train,True
+D1_INC_108,Mess,North Bus Bay,Stairwell N,4,4,Low,Medium,False,0.15,Low,0,negated_scope,train,True
+D1_INC_109,Mess,Old Library,Room 204N,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D1_INC_110,Mess,Lecture Hall N,Desk 3N,5,5,Medium,High,False,0.65,High,2,diff_vocab_same,train,True
+D1_INC_111,Mess,Utility Yard N,Zone A1,5,5,High,Medium,False,0.5,High,2,en_tanglish_same,train,True
+D1_INC_112,Mess,North Wing,Corridor N2,6,1,High,Critical,False,0.5,Critical,3,repeated_reporter,train,True
+D1_INC_113,Mess,Block Alpha,Stairwell N,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,train,True
+D1_INC_114,Mess,Computing Lab N1,Room 204N,6,6,High,High,False,0.55,High,2,standard_multi,train,True
+D1_INC_115,Mess,Central Mess,Desk 3N,7,7,Medium,Medium,False,0.5,Medium,1,similar_diff_inc,train,True
+D1_INC_116,Mess,North Bus Bay,Zone A1,7,7,Critical,High,False,0.15,High,2,coord_flood,test,True
+D1_INC_117,Mess,Old Library,Corridor N2,7,7,Medium,Medium,False,0.65,High,2,diff_vocab_same,test,True
+D1_INC_118,Mess,Lecture Hall N,Stairwell N,8,8,High,High,False,0.7,Critical,3,standard_multi,test,True
+D1_INC_119,Mess,Utility Yard N,Room 204N,8,8,Medium,High,False,0.5,High,2,en_tanglish_same,validation,True
+D1_INC_120,Mess,North Wing,Desk 3N,9,9,High,Medium,False,0.55,High,2,standard_multi,validation,True
+D1_INC_121,Safety,Lecture Hall N,Rack 4N,1,1,Critical,Critical,True,0.5,Critical,3,safety_singleton,test,True
+D1_INC_122,Safety,Utility Yard N,Counter 1N,1,1,Critical,Critical,True,0.5,Critical,3,standard_singleton,validation,True
+D1_INC_123,Safety,Lecture Hall N,Room 101N,2,2,Critical,Critical,True,0.65,Critical,3,same_loc_diff_issue,validation,True
+D1_INC_124,Safety,Block Alpha,,2,2,Low,High,False,0.35,Medium,1,missing_subunit,validation,True
+D1_INC_125,Safety,Computing Lab N1,Sink 2N,3,3,Low,Low,False,0.15,Low,0,dup_exact_like,train,True
+D1_INC_126,Safety,Central Mess,Rack 4N,4,4,Medium,High,False,0.25,Medium,1,coord_flood,train,True
+D1_INC_127,Safety,North Bus Bay,Counter 1N,4,4,Low,Medium,False,0.5,Medium,1,similar_diff_inc,train,True
+D1_INC_128,Safety,Old Library,Room 101N,4,4,Low,Medium,False,0.15,Low,0,negated_scope,train,True
+D1_INC_129,Safety,Lecture Hall N,Bay 1N,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D1_INC_130,Safety,Utility Yard N,Sink 2N,5,5,Critical,Critical,True,0.35,Critical,3,diff_vocab_same,train,True
+D1_INC_131,Safety,North Wing,Rack 4N,5,5,High,Low,False,0.25,Medium,1,en_tanglish_same,train,True
+D1_INC_132,Safety,Block Alpha,Counter 1N,6,1,High,Medium,False,0.65,High,2,repeated_reporter,train,True
+D1_INC_133,Safety,Computing Lab N1,Room 101N,6,6,Low,Low,False,0.25,Low,0,low_sev_multi,train,True
+D1_INC_134,Safety,Central Mess,Bay 1N,6,6,Low,Low,False,0.15,Low,0,standard_multi,train,True
+D1_INC_135,Safety,North Bus Bay,Sink 2N,7,7,High,Medium,False,0.65,High,2,similar_diff_inc,train,True
+D1_INC_136,Safety,Old Library,Rack 4N,7,7,Medium,Medium,False,0.25,Medium,1,coord_flood,train,True
+D1_INC_137,Safety,Lecture Hall N,Counter 1N,7,7,Low,Medium,False,0.5,Medium,1,diff_vocab_same,train,True
+D1_INC_138,Safety,Utility Yard N,Room 101N,8,8,Medium,Low,False,0.5,Medium,1,standard_multi,train,True
+D1_INC_139,Safety,North Wing,Bay 1N,8,8,Medium,Low,False,0.35,Medium,1,en_tanglish_same,test,True
+D1_INC_140,Safety,Block Alpha,Sink 2N,9,9,High,Low,False,0.65,High,2,standard_multi,test,True
+D1_INC_141,Classroom,Utility Yard N,Corridor N2,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D1_INC_142,Classroom,North Wing,Stairwell N,1,1,Low,High,False,0.35,Medium,1,standard_singleton,test,True
+D1_INC_143,Classroom,Utility Yard N,Room 204N,2,2,High,Low,False,0.15,Medium,1,same_loc_diff_issue,test,True
+D1_INC_144,Classroom,Computing Lab N1,,2,2,Critical,Medium,False,0.25,High,2,missing_subunit,test,True
+D1_INC_145,Classroom,Central Mess,Zone A1,3,3,Medium,Medium,False,0.65,High,2,dup_exact_like,validation,True
+D1_INC_146,Classroom,North Bus Bay,Corridor N2,4,4,High,High,False,0.35,High,2,coord_flood,validation,True
+D1_INC_147,Classroom,Old Library,Stairwell N,4,4,Critical,High,False,0.15,High,2,similar_diff_inc,validation,True
+D1_INC_148,Classroom,Lecture Hall N,Room 204N,4,4,Low,Low,False,0.15,Low,0,negated_scope,train,True
+D1_INC_149,Classroom,Utility Yard N,Desk 3N,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,train,True
+D1_INC_150,Classroom,North Wing,Zone A1,5,5,Medium,Low,False,0.5,Medium,1,diff_vocab_same,train,True
+D1_INC_151,Classroom,Block Alpha,Corridor N2,5,5,Medium,Medium,False,0.35,Medium,1,en_tanglish_same,train,True
+D1_INC_152,Classroom,Computing Lab N1,Stairwell N,6,1,Medium,Low,False,0.65,Medium,1,repeated_reporter,train,True
+D1_INC_153,Classroom,Central Mess,Room 204N,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,train,True
+D1_INC_154,Classroom,North Bus Bay,Desk 3N,6,6,Medium,Medium,False,0.5,Medium,1,standard_multi,train,True
+D1_INC_155,Classroom,Old Library,Zone A1,7,7,Medium,Medium,False,0.15,Medium,1,similar_diff_inc,train,True
+D1_INC_156,Classroom,Lecture Hall N,Corridor N2,7,7,Medium,Low,False,0.15,Low,0,coord_flood,train,True
+D1_INC_157,Classroom,Utility Yard N,Stairwell N,7,7,Low,Medium,False,0.65,Medium,1,diff_vocab_same,train,True
+D1_INC_158,Classroom,North Wing,Room 204N,8,8,Critical,Medium,False,0.25,High,2,standard_multi,train,True
+D1_INC_159,Classroom,Block Alpha,Desk 3N,8,8,Low,High,False,0.5,Medium,1,en_tanglish_same,train,True
+D1_INC_160,Classroom,Computing Lab N1,Zone A1,9,9,Low,Medium,False,0.15,Low,0,standard_multi,train,True
+D1_INC_161,Hostel,North Wing,Counter 1N,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D1_INC_162,Hostel,Block Alpha,Room 101N,1,1,Low,Critical,False,0.5,Medium,1,standard_singleton,train,True
+D1_INC_163,Hostel,North Wing,Bay 1N,2,2,Medium,Medium,False,0.65,High,2,same_loc_diff_issue,train,True
+D1_INC_164,Hostel,Central Mess,,2,2,Critical,Medium,False,0.35,High,2,missing_subunit,train,True
+D1_INC_165,Hostel,North Bus Bay,Rack 4N,3,3,Low,Low,False,0.65,Medium,1,dup_exact_like,test,True
+D1_INC_166,Hostel,Old Library,Counter 1N,4,4,Medium,Critical,False,0.25,High,2,coord_flood,test,True
+D1_INC_167,Hostel,Lecture Hall N,Room 101N,4,4,Low,Low,False,0.65,Medium,1,similar_diff_inc,test,True
+D1_INC_168,Hostel,Utility Yard N,Bay 1N,4,4,Low,Medium,False,0.15,Low,0,negated_scope,validation,True
+D1_INC_169,Hostel,North Wing,Sink 2N,5,5,Medium,Low,False,0.15,Low,0,exaggerated_scope,validation,True
+D1_INC_170,Hostel,Block Alpha,Rack 4N,5,5,Low,High,False,0.15,Low,0,diff_vocab_same,validation,True
+D1_INC_171,Hostel,Computing Lab N1,Counter 1N,5,5,Medium,Medium,False,0.35,Medium,1,en_tanglish_same,train,True
+D1_INC_172,Hostel,Central Mess,Room 101N,6,1,Medium,High,False,0.35,Medium,1,repeated_reporter,train,True
+D1_INC_173,Hostel,North Bus Bay,Bay 1N,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,train,True
+D1_INC_174,Hostel,Old Library,Sink 2N,6,6,Medium,High,False,0.65,High,2,standard_multi,train,True
+D1_INC_175,Hostel,Lecture Hall N,Rack 4N,7,7,Medium,Medium,False,0.35,Medium,1,similar_diff_inc,train,True
+D1_INC_176,Hostel,Utility Yard N,Counter 1N,7,7,Low,Medium,False,0.65,Medium,1,coord_flood,train,True
+D1_INC_177,Hostel,North Wing,Room 101N,7,7,Medium,Medium,False,0.15,Medium,1,diff_vocab_same,train,True
+D1_INC_178,Hostel,Block Alpha,Bay 1N,8,8,Critical,Low,False,0.15,Medium,1,standard_multi,train,True
+D1_INC_179,Hostel,Computing Lab N1,Sink 2N,8,8,High,Medium,False,0.25,High,2,en_tanglish_same,train,True
+D1_INC_180,Hostel,Central Mess,Rack 4N,9,9,Low,High,False,0.15,Low,0,standard_multi,train,True
+D1_INC_181,Library,Block Alpha,Stairwell N,1,1,Critical,Critical,True,0.35,Critical,3,safety_singleton,train,True
+D1_INC_182,Library,Computing Lab N1,Room 204N,1,1,Medium,High,False,0.65,High,2,standard_singleton,train,True
+D1_INC_183,Library,Block Alpha,Desk 3N,2,2,Critical,Medium,False,0.35,High,2,same_loc_diff_issue,train,True
+D1_INC_184,Library,North Bus Bay,,2,2,Critical,Critical,False,0.15,Critical,3,missing_subunit,train,True
+D1_INC_185,Library,Old Library,Corridor N2,3,3,Low,Low,False,0.35,Low,0,dup_exact_like,train,True
+D1_INC_186,Library,Lecture Hall N,Stairwell N,4,4,Medium,Critical,False,0.15,Medium,1,coord_flood,train,True
+D1_INC_187,Library,Utility Yard N,Room 204N,4,4,Critical,Medium,False,0.25,High,2,similar_diff_inc,train,True
+D1_INC_188,Library,North Wing,Desk 3N,4,4,Low,Medium,False,0.15,Low,0,negated_scope,test,True
+D1_INC_189,Library,Block Alpha,Zone A1,5,5,Low,Low,False,0.15,Low,0,exaggerated_scope,test,True
+D1_INC_190,Library,Computing Lab N1,Corridor N2,5,5,Low,Low,False,0.65,Medium,1,diff_vocab_same,test,True
+D1_INC_191,Library,Central Mess,Stairwell N,5,5,High,Medium,False,0.25,High,2,en_tanglish_same,validation,True
+D1_INC_192,Library,North Bus Bay,Room 204N,6,1,Critical,Low,False,0.25,High,2,repeated_reporter,validation,True
+D1_INC_193,Library,Old Library,Desk 3N,6,6,Low,Low,False,0.15,Low,0,low_sev_multi,validation,True
+D1_INC_194,Library,Lecture Hall N,Zone A1,6,6,Medium,Medium,False,0.65,High,2,standard_multi,train,True
+D1_INC_195,Library,Utility Yard N,Corridor N2,7,7,Medium,Medium,False,0.35,Medium,1,similar_diff_inc,train,True
+D1_INC_196,Library,North Wing,Stairwell N,7,7,High,Low,False,0.25,Medium,1,coord_flood,train,True
+D1_INC_197,Library,Block Alpha,Room 204N,7,7,Medium,Medium,False,0.65,High,2,diff_vocab_same,train,True
+D1_INC_198,Library,Computing Lab N1,Desk 3N,8,8,Low,Critical,False,0.25,Medium,1,standard_multi,train,True
+D1_INC_199,Library,Central Mess,Zone A1,8,8,Medium,Medium,False,0.25,Medium,1,en_tanglish_same,train,True
+D1_INC_200,Library,North Bus Bay,Corridor N2,9,9,Low,Medium,False,0.65,Medium,1,standard_multi,train,True

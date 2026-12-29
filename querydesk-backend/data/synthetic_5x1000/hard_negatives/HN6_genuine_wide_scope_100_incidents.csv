@@ -1,0 +1,101 @@
+incident_id,category,n_eff,gt_scope,text
+HN6_001,Hostel,1.0,0.5,Outage impacting entire building block at Quad North: air vent rattling loudly (case 1).
+HN6_002,Mess,2.43,0.5,Outage impacting entire building block at Quad East: water pipe weeping steadily (case 2).
+HN6_003,Lab,1.0,0.5,Outage impacting entire building block at Quad South: breaker tripping on load (case 3).
+HN6_004,Transport,3.86,0.5,Outage impacting entire building block at Quad West: window hinge loose on frame (case 4).
+HN6_005,Academic,1.0,0.5,Outage impacting entire building block at Atrium Hall: ceiling lamp flickering dimly (case 5).
+HN6_006,Infrastructure,2.46,0.5,Outage impacting entire building block at Annex Block: desk drawer runner jammed (case 6).
+HN6_007,Other,1.0,0.5,Outage impacting entire building block at Foundry Wing: door lock sticking firmly (case 7).
+HN6_008,Hostel,2.91,0.5,Outage impacting entire building block at Pavilion B: network port dead zero link (case 8).
+HN6_009,Mess,1.0,0.5,Outage impacting entire building block at Quad North: air vent rattling loudly (case 9).
+HN6_010,Lab,4.2,0.5,Outage impacting entire building block at Quad East: water pipe weeping steadily (case 10).
+HN6_011,Transport,1.0,0.5,Outage impacting entire building block at Quad South: breaker tripping on load (case 11).
+HN6_012,Academic,3.53,0.5,Outage impacting entire building block at Quad West: window hinge loose on frame (case 12).
+HN6_013,Infrastructure,1.0,0.5,Outage impacting entire building block at Atrium Hall: ceiling lamp flickering dimly (case 13).
+HN6_014,Other,4.58,0.5,Outage impacting entire building block at Annex Block: desk drawer runner jammed (case 14).
+HN6_015,Hostel,1.0,0.5,Outage impacting entire building block at Foundry Wing: door lock sticking firmly (case 15).
+HN6_016,Mess,4.94,0.5,Outage impacting entire building block at Pavilion B: network port dead zero link (case 16).
+HN6_017,Lab,1.0,0.5,Outage impacting entire building block at Quad North: air vent rattling loudly (case 17).
+HN6_018,Transport,3.94,0.5,Outage impacting entire building block at Quad East: water pipe weeping steadily (case 18).
+HN6_019,Academic,1.0,0.5,Outage impacting entire building block at Quad South: breaker tripping on load (case 19).
+HN6_020,Infrastructure,2.46,0.5,Outage impacting entire building block at Quad West: window hinge loose on frame (case 20).
+HN6_021,Other,1.0,0.5,Outage impacting entire building block at Atrium Hall: ceiling lamp flickering dimly (case 21).
+HN6_022,Hostel,2.55,0.5,Outage impacting entire building block at Annex Block: desk drawer runner jammed (case 22).
+HN6_023,Mess,1.0,0.5,Outage impacting entire building block at Foundry Wing: door lock sticking firmly (case 23).
+HN6_024,Lab,4.79,0.5,Outage impacting entire building block at Pavilion B: network port dead zero link (case 24).
+HN6_025,Transport,1.0,0.5,Outage impacting entire building block at Quad North: air vent rattling loudly (case 25).
+HN6_026,Academic,4.57,0.5,Outage impacting entire building block at Quad East: water pipe weeping steadily (case 26).
+HN6_027,Infrastructure,1.0,0.5,Outage impacting entire building block at Quad South: breaker tripping on load (case 27).
+HN6_028,Other,3.41,0.5,Outage impacting entire building block at Quad West: window hinge loose on frame (case 28).
+HN6_029,Hostel,1.0,0.5,Outage impacting entire building block at Atrium Hall: ceiling lamp flickering dimly (case 29).
+HN6_030,Mess,3.59,0.5,Outage impacting entire building block at Annex Block: desk drawer runner jammed (case 30).
+HN6_031,Lab,1.0,0.5,Outage impacting entire building block at Foundry Wing: door lock sticking firmly (case 31).
+HN6_032,Transport,3.9,0.5,Outage impacting entire building block at Pavilion B: network port dead zero link (case 32).
+HN6_033,Academic,1.0,0.5,Outage impacting entire building block at Quad North: air vent rattling loudly (case 33).
+HN6_034,Infrastructure,3.8,0.5,Outage impacting entire building block at Quad East: water pipe weeping steadily (case 34).
+HN6_035,Other,1.0,0.5,Outage impacting entire building block at Quad South: breaker tripping on load (case 35).
+HN6_036,Hostel,2.81,0.5,Outage impacting entire building block at Quad West: window hinge loose on frame (case 36).
+HN6_037,Mess,1.0,0.5,Outage impacting entire building block at Atrium Hall: ceiling lamp flickering dimly (case 37).
+HN6_038,Lab,4.91,0.5,Outage impacting entire building block at Annex Block: desk drawer runner jammed (case 38).
+HN6_039,Transport,1.0,0.5,Outage impacting entire building block at Foundry Wing: door lock sticking firmly (case 39).
+HN6_040,Academic,3.08,0.5,Outage impacting entire building block at Pavilion B: network port dead zero link (case 40).
+HN6_041,Infrastructure,1.0,0.5,Outage impacting entire building block at Quad North: air vent rattling loudly (case 41).
+HN6_042,Other,3.71,0.5,Outage impacting entire building block at Quad East: water pipe weeping steadily (case 42).
+HN6_043,Hostel,1.0,0.5,Outage impacting entire building block at Quad South: breaker tripping on load (case 43).
+HN6_044,Mess,4.18,0.5,Outage impacting entire building block at Quad West: window hinge loose on frame (case 44).
+HN6_045,Lab,1.0,0.5,Outage impacting entire building block at Atrium Hall: ceiling lamp flickering dimly (case 45).
+HN6_046,Transport,3.43,0.5,Outage impacting entire building block at Annex Block: desk drawer runner jammed (case 46).
+HN6_047,Academic,1.0,0.5,Outage impacting entire building block at Foundry Wing: door lock sticking firmly (case 47).
+HN6_048,Infrastructure,4.04,0.5,Outage impacting entire building block at Pavilion B: network port dead zero link (case 48).
+HN6_049,Other,1.0,0.5,Outage impacting entire building block at Quad North: air vent rattling loudly (case 49).
+HN6_050,Hostel,4.99,0.5,Outage impacting entire building block at Quad East: water pipe weeping steadily (case 50).
+HN6_051,Mess,1.0,0.7,Campus-wide disruption affecting all students across whole campus: breaker tripping on load (case 51).
+HN6_052,Lab,3.32,0.7,Campus-wide disruption affecting all students across whole campus: window hinge loose on frame (case 52).
+HN6_053,Transport,1.0,0.7,Campus-wide disruption affecting all students across whole campus: ceiling lamp flickering dimly (case 53).
+HN6_054,Academic,3.81,0.7,Campus-wide disruption affecting all students across whole campus: desk drawer runner jammed (case 54).
+HN6_055,Infrastructure,1.0,0.7,Campus-wide disruption affecting all students across whole campus: door lock sticking firmly (case 55).
+HN6_056,Other,3.61,0.7,Campus-wide disruption affecting all students across whole campus: network port dead zero link (case 56).
+HN6_057,Hostel,1.0,0.7,Campus-wide disruption affecting all students across whole campus: air vent rattling loudly (case 57).
+HN6_058,Mess,4.52,0.7,Campus-wide disruption affecting all students across whole campus: water pipe weeping steadily (case 58).
+HN6_059,Lab,1.0,0.7,Campus-wide disruption affecting all students across whole campus: breaker tripping on load (case 59).
+HN6_060,Transport,2.31,0.7,Campus-wide disruption affecting all students across whole campus: window hinge loose on frame (case 60).
+HN6_061,Academic,1.0,0.7,Campus-wide disruption affecting all students across whole campus: ceiling lamp flickering dimly (case 61).
+HN6_062,Infrastructure,2.33,0.7,Campus-wide disruption affecting all students across whole campus: desk drawer runner jammed (case 62).
+HN6_063,Other,1.0,0.7,Campus-wide disruption affecting all students across whole campus: door lock sticking firmly (case 63).
+HN6_064,Hostel,4.15,0.7,Campus-wide disruption affecting all students across whole campus: network port dead zero link (case 64).
+HN6_065,Mess,1.0,0.7,Campus-wide disruption affecting all students across whole campus: air vent rattling loudly (case 65).
+HN6_066,Lab,2.32,0.7,Campus-wide disruption affecting all students across whole campus: water pipe weeping steadily (case 66).
+HN6_067,Transport,1.0,0.7,Campus-wide disruption affecting all students across whole campus: breaker tripping on load (case 67).
+HN6_068,Academic,4.46,0.7,Campus-wide disruption affecting all students across whole campus: window hinge loose on frame (case 68).
+HN6_069,Infrastructure,1.0,0.7,Campus-wide disruption affecting all students across whole campus: ceiling lamp flickering dimly (case 69).
+HN6_070,Other,4.06,0.7,Campus-wide disruption affecting all students across whole campus: desk drawer runner jammed (case 70).
+HN6_071,Hostel,1.0,0.7,Campus-wide disruption affecting all students across whole campus: door lock sticking firmly (case 71).
+HN6_072,Mess,3.52,0.7,Campus-wide disruption affecting all students across whole campus: network port dead zero link (case 72).
+HN6_073,Lab,1.0,0.7,Campus-wide disruption affecting all students across whole campus: air vent rattling loudly (case 73).
+HN6_074,Transport,2.3,0.7,Campus-wide disruption affecting all students across whole campus: water pipe weeping steadily (case 74).
+HN6_075,Academic,1.0,0.7,Campus-wide disruption affecting all students across whole campus: breaker tripping on load (case 75).
+HN6_076,Infrastructure,3.85,0.7,Campus-wide disruption affecting all students across whole campus: window hinge loose on frame (case 76).
+HN6_077,Other,1.0,0.7,Campus-wide disruption affecting all students across whole campus: ceiling lamp flickering dimly (case 77).
+HN6_078,Hostel,3.0,0.7,Campus-wide disruption affecting all students across whole campus: desk drawer runner jammed (case 78).
+HN6_079,Mess,1.0,0.7,Campus-wide disruption affecting all students across whole campus: door lock sticking firmly (case 79).
+HN6_080,Lab,3.64,0.7,Campus-wide disruption affecting all students across whole campus: network port dead zero link (case 80).
+HN6_081,Transport,1.0,0.7,Campus-wide disruption affecting all students across whole campus: air vent rattling loudly (case 81).
+HN6_082,Academic,3.52,0.7,Campus-wide disruption affecting all students across whole campus: water pipe weeping steadily (case 82).
+HN6_083,Infrastructure,1.0,0.7,Campus-wide disruption affecting all students across whole campus: breaker tripping on load (case 83).
+HN6_084,Other,3.38,0.7,Campus-wide disruption affecting all students across whole campus: window hinge loose on frame (case 84).
+HN6_085,Hostel,1.0,0.7,Campus-wide disruption affecting all students across whole campus: ceiling lamp flickering dimly (case 85).
+HN6_086,Mess,3.77,0.7,Campus-wide disruption affecting all students across whole campus: desk drawer runner jammed (case 86).
+HN6_087,Lab,1.0,0.7,Campus-wide disruption affecting all students across whole campus: door lock sticking firmly (case 87).
+HN6_088,Transport,3.23,0.7,Campus-wide disruption affecting all students across whole campus: network port dead zero link (case 88).
+HN6_089,Academic,1.0,0.7,Campus-wide disruption affecting all students across whole campus: air vent rattling loudly (case 89).
+HN6_090,Infrastructure,3.35,0.7,Campus-wide disruption affecting all students across whole campus: water pipe weeping steadily (case 90).
+HN6_091,Other,1.0,0.7,Campus-wide disruption affecting all students across whole campus: breaker tripping on load (case 91).
+HN6_092,Hostel,2.62,0.7,Campus-wide disruption affecting all students across whole campus: window hinge loose on frame (case 92).
+HN6_093,Mess,1.0,0.7,Campus-wide disruption affecting all students across whole campus: ceiling lamp flickering dimly (case 93).
+HN6_094,Lab,3.22,0.7,Campus-wide disruption affecting all students across whole campus: desk drawer runner jammed (case 94).
+HN6_095,Transport,1.0,0.7,Campus-wide disruption affecting all students across whole campus: door lock sticking firmly (case 95).
+HN6_096,Academic,3.76,0.7,Campus-wide disruption affecting all students across whole campus: network port dead zero link (case 96).
+HN6_097,Infrastructure,1.0,0.7,Campus-wide disruption affecting all students across whole campus: air vent rattling loudly (case 97).
+HN6_098,Other,3.61,0.7,Campus-wide disruption affecting all students across whole campus: water pipe weeping steadily (case 98).
+HN6_099,Hostel,1.0,0.7,Campus-wide disruption affecting all students across whole campus: breaker tripping on load (case 99).
+HN6_100,Mess,4.66,0.7,Campus-wide disruption affecting all students across whole campus: window hinge loose on frame (case 100).
