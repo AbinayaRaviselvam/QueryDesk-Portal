@@ -1,0 +1,73 @@
+{
+  "exact_overlaps": {
+    "dataset_01_vs_dataset_02": 0,
+    "dataset_01_vs_dataset_03": 0,
+    "dataset_01_vs_dataset_04": 0,
+    "dataset_01_vs_dataset_05": 0,
+    "dataset_02_vs_dataset_03": 0,
+    "dataset_02_vs_dataset_04": 0,
+    "dataset_02_vs_dataset_05": 0,
+    "dataset_03_vs_dataset_04": 0,
+    "dataset_03_vs_dataset_05": 0,
+    "dataset_04_vs_dataset_05": 0
+  },
+  "mean_max_cosine_sample": {
+    "dataset_01_vs_dataset_02": {
+      "mean_cosine": 0.2874,
+      "max_cosine": 0.7637,
+      "frac_ge_085": 0.0
+    },
+    "dataset_01_vs_dataset_03": {
+      "mean_cosine": 0.2751,
+      "max_cosine": 0.7338,
+      "frac_ge_085": 0.0
+    },
+    "dataset_01_vs_dataset_04": {
+      "mean_cosine": 0.2859,
+      "max_cosine": 0.7427,
+      "frac_ge_085": 0.0
+    },
+    "dataset_01_vs_dataset_05": {
+      "mean_cosine": 0.2977,
+      "max_cosine": 0.7334,
+      "frac_ge_085": 0.0
+    },
+    "dataset_02_vs_dataset_03": {
+      "mean_cosine": 0.2428,
+      "max_cosine": 0.7316,
+      "frac_ge_085": 0.0
+    },
+    "dataset_02_vs_dataset_04": {
+      "mean_cosine": 0.2829,
+      "max_cosine": 0.7601,
+      "frac_ge_085": 0.0
+    },
+    "dataset_02_vs_dataset_05": {
+      "mean_cosine": 0.2715,
+      "max_cosine": 0.7522,
+      "frac_ge_085": 0.0
+    },
+    "dataset_03_vs_dataset_04": {
+      "mean_cosine": 0.2613,
+      "max_cosine": 0.7758,
+      "frac_ge_085": 0.0
+    },
+    "dataset_03_vs_dataset_05": {
+      "mean_cosine": 0.2509,
+      "max_cosine": 0.7585,
+      "frac_ge_085": 0.0
+    },
+    "dataset_04_vs_dataset_05": {
+      "mean_cosine": 0.2536,
+      "max_cosine": 0.7454,
+      "frac_ge_085": 0.0
+    }
+  },
+  "datasets_checked": [
+    "dataset_01",
+    "dataset_02",
+    "dataset_03",
+    "dataset_04",
+    "dataset_05"
+  ]
+}

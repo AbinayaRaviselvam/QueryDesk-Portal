@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390" font-family="Segoe UI, Arial, sans-serif">
+<rect width="900" height="390" fill="#ffffff"/>
+<text x="68" y="28" font-size="16" font-weight="700" fill="#0f172a">Phase 4: Priority Score vs. Reporter Count (Independent vs. Copy Flood, rho=0.85)</text>
+<text x="68" y="48" font-size="11.5" fill="#475569">Exact production AHP weights (0.45, 0.25, 0.30), Medium severity, scope=0.25, age=12h, CONTINUOUS_BOUNDED.</text>
+<line x1="68" y1="310.0" x2="868" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="314.0" text-anchor="end" font-size="10.5" fill="#475569">0.40</text>
+<line x1="68" y1="262.8" x2="868" y2="262.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="266.8" text-anchor="end" font-size="10.5" fill="#475569">0.46</text>
+<line x1="68" y1="215.6" x2="868" y2="215.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="219.6" text-anchor="end" font-size="10.5" fill="#475569">0.53</text>
+<line x1="68" y1="168.4" x2="868" y2="168.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="172.4" text-anchor="end" font-size="10.5" fill="#475569">0.59</text>
+<line x1="68" y1="121.2" x2="868" y2="121.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="125.2" text-anchor="end" font-size="10.5" fill="#475569">0.66</text>
+<line x1="68" y1="74.0" x2="868" y2="74.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="78.0" text-anchor="end" font-size="10.5" fill="#475569">0.72</text>
+<text x="68.0" y="330" text-anchor="middle" font-size="10.5" fill="#0f172a">1</text>
+<text x="228.0" y="330" text-anchor="middle" font-size="10.5" fill="#0f172a">2</text>
+<text x="388.0" y="330" text-anchor="middle" font-size="10.5" fill="#0f172a">4</text>
+<text x="548.0" y="330" text-anchor="middle" font-size="10.5" fill="#0f172a">8</text>
+<text x="708.0" y="330" text-anchor="middle" font-size="10.5" fill="#0f172a">12</text>
+<text x="868.0" y="330" text-anchor="middle" font-size="10.5" fill="#0f172a">16</text>
+<polyline fill="none" stroke="#15803d" stroke-width="2.5" points="68.0,254.8 228.0,234.0 388.0,202.3 548.0,165.4 708.0,144.6 868.0,131.1"/>
+<circle cx="68.0" cy="254.8" r="3.6" fill="#15803d"/>
+<circle cx="228.0" cy="234.0" r="3.6" fill="#15803d"/>
+<circle cx="388.0" cy="202.3" r="3.6" fill="#15803d"/>
+<circle cx="548.0" cy="165.4" r="3.6" fill="#15803d"/>
+<circle cx="708.0" cy="144.6" r="3.6" fill="#15803d"/>
+<circle cx="868.0" cy="131.1" r="3.6" fill="#15803d"/>
+<polyline fill="none" stroke="#b91c1c" stroke-width="2.5" points="68.0,254.8 228.0,253.0 388.0,252.0 548.0,251.4 708.0,251.2 868.0,251.1"/>
+<circle cx="68.0" cy="254.8" r="3.6" fill="#b91c1c"/>
+<circle cx="228.0" cy="253.0" r="3.6" fill="#b91c1c"/>
+<circle cx="388.0" cy="252.0" r="3.6" fill="#b91c1c"/>
+<circle cx="548.0" cy="251.4" r="3.6" fill="#b91c1c"/>
+<circle cx="708.0" cy="251.2" r="3.6" fill="#b91c1c"/>
+<circle cx="868.0" cy="251.1" r="3.6" fill="#b91c1c"/>
+<rect x="68" y="362" width="12" height="12" fill="#15803d" rx="2"/>
+<text x="85" y="372" font-size="10.5" fill="#334155">Independent (rho=0.05)</text>
+<rect x="251.6" y="362" width="12" height="12" fill="#b91c1c" rx="2"/>
+<text x="268.6" y="372" font-size="10.5" fill="#334155">Copy flood (rho=0.85)</text>
+</svg>

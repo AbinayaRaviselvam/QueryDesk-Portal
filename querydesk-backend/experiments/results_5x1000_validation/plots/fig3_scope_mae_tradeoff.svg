@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" font-family="Segoe UI, Arial, sans-serif">
+<rect width="940" height="420" fill="#ffffff"/>
+<text x="68" y="30" font-size="16" font-weight="700" fill="#0f172a">Phase 2: Scope Estimation MAE Trade-off (HN6–HN8, n=100 Incidents Each)</text>
+<text x="68" y="50" font-size="11.5" fill="#475569">CAPPED_KEYWORD cuts exaggerated & negated error by ~50% while increasing MAE on genuine wide-scope incidents (HN6).</text>
+<line x1="68" y1="328.0" x2="912" y2="328.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="332.0" text-anchor="end" font-size="10.5" fill="#475569">0.00</text>
+<line x1="68" y1="278.0" x2="912" y2="278.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="282.0" text-anchor="end" font-size="10.5" fill="#475569">0.12</text>
+<line x1="68" y1="228.0" x2="912" y2="228.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="232.0" text-anchor="end" font-size="10.5" fill="#475569">0.24</text>
+<line x1="68" y1="178.0" x2="912" y2="178.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="182.0" text-anchor="end" font-size="10.5" fill="#475569">0.36</text>
+<line x1="68" y1="128.0" x2="912" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="132.0" text-anchor="end" font-size="10.5" fill="#475569">0.48</text>
+<line x1="68" y1="78.0" x2="912" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="60" y="82.0" text-anchor="end" font-size="10.5" fill="#475569">0.60</text>
+<rect x="170.7" y="286.3" width="36.0" height="41.7" fill="#dc2626" rx="2"/>
+<text x="188.7" y="282.3" text-anchor="middle" font-size="9" fill="#1e293b">0.10</text>
+<rect x="208.7" y="255.1" width="36.0" height="72.9" fill="#2563eb" rx="2"/>
+<text x="226.7" y="251.1" text-anchor="middle" font-size="9" fill="#1e293b">0.17</text>
+<text x="208.7" y="346" text-anchor="middle" font-size="10.5" fill="#0f172a">HN6 Genuine Wide</text>
+<rect x="452.0" y="98.8" width="36.0" height="229.2" fill="#dc2626" rx="2"/>
+<text x="470.0" y="94.8" text-anchor="middle" font-size="9" fill="#1e293b">0.55</text>
+<rect x="490.0" y="213.4" width="36.0" height="114.6" fill="#2563eb" rx="2"/>
+<text x="508.0" y="209.4" text-anchor="middle" font-size="9" fill="#1e293b">0.28</text>
+<text x="490.0" y="346" text-anchor="middle" font-size="10.5" fill="#0f172a">HN7 Exaggerated</text>
+<rect x="733.3" y="98.8" width="36.0" height="229.2" fill="#dc2626" rx="2"/>
+<text x="751.3" y="94.8" text-anchor="middle" font-size="9" fill="#1e293b">0.55</text>
+<rect x="771.3" y="213.4" width="36.0" height="114.6" fill="#2563eb" rx="2"/>
+<text x="789.3" y="209.4" text-anchor="middle" font-size="9" fill="#1e293b">0.28</text>
+<text x="771.3" y="346" text-anchor="middle" font-size="10.5" fill="#0f172a">HN8 Negated</text>
+<rect x="68" y="390" width="12" height="12" fill="#dc2626" rx="2"/>
+<text x="85" y="400" font-size="10.5" fill="#334155">PROD_KEYWORD (MAE)</text>
+<rect x="224.39999999999998" y="390" width="12" height="12" fill="#2563eb" rx="2"/>
+<text x="241.39999999999998" y="400" font-size="10.5" fill="#334155">CAPPED_KEYWORD (MAE)</text>
+</svg>
